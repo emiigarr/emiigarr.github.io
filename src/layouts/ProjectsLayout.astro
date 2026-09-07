@@ -1,0 +1,76 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import ProjectCard from '../components/projects/ProjectCard.astro';
+import type { ProjectItem } from '../components/projects/ProjectCard.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  intro?: string;
+  projects: ProjectItem[];
+}
+
+const { title, description, intro, projects } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <BaseHead title={title} description={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      main {
+        width: 1160px;
+        max-width: calc(100% - 2em);
+      }
+
+      .project-intro h1 {
+        margin-bottom: 0.3em;
+      }
+
+      .project-intro p {
+        color: rgb(var(--gray));
+        max-width: 640px;
+      }
+
+      .project-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px;
+        margin-top: 2em;
+      }
+
+      @media (max-width: 900px) {
+        .project-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 600px) {
+        .project-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <Header />
+    <main>
+      <div class="project-intro">
+        <h1>{title}</h1>
+        {intro && <p>{intro}</p>}
+      </div>
+
+      <div class="project-grid">
+        {projects.map((project, index) => <ProjectCard {...project} index={index} />)}
+      </div>
+    </main>
+    <Footer />
+  </body>
+</html>

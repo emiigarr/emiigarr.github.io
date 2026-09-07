@@ -1,0 +1,63 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    background-color: #000;
+    color: white;
+    font-family: sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+#ui-layer {
+    position: absolute;
+    top: 20px;
+    text-align: center;
+    z-index: 10;
+    pointer-events: none;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 15px;
+    border-radius: 10px;
+}
+
+#output_canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+    transform: scaleX(-1); /* Mirrors the video feed */
+}
+
+#webcam {
+    display: none; 
+}
+
+#startBtn {
+    pointer-events: auto;
+    padding: 10px 20px;
+    font-size: 1.2rem;
+    background-color: #ff00ff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#startBtn:hover {
+    background-color: #cc00cc;
+}
+
+#status {
+    margin-top: 10px;
+    font-size: 1.1rem;
+    color: #00ffcc;
+    font-weight: bold;
+}
+
+.ui-text {
+    /* This stays normal because it's not inside the mirrored canvas */
+}

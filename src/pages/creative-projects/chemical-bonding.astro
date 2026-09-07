@@ -1,0 +1,24 @@
+---
+import ProjectDetailLayout from '../../layouts/ProjectDetailLayout.astro';
+import ProjectEmbed from '../../components/projects/ProjectEmbed.astro';
+import { creativeProjects } from '../../data/creative-projects';
+
+const project = creativeProjects.find((p) => p.slug === 'chemical-bonding')!;
+---
+
+<ProjectDetailLayout
+  title={project.title}
+  tagline={project.tagline}
+  summary={project.summary}
+  stack={project.stack}
+  accent={project.accent}
+  secondary={project.secondary}
+  index={0}
+>
+  <ProjectEmbed
+    path={project.embed!.path}
+    title={project.title}
+    aspectRatio={project.embed!.aspectRatio}
+    requiresCamera={project.requiresCamera}
+  />
+</ProjectDetailLayout>

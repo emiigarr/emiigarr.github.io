@@ -1,0 +1,23 @@
+---
+import WorkLayout from '../../layouts/WorkLayout.astro';
+import { config as lonelinessAiAutonomy } from "../../scrolly/data/loneliness-ai-autonomy";
+import { config as numberNexus } from "../../scrolly/data/number-nexus";
+import { config as rapidFamilyCovid } from "../../scrolly/data/rapid-family-covid";
+import { config as clinicalMindAi } from "../../scrolly/data/clinical-mind-ai";
+
+
+
+const works = [
+  { slug: "loneliness-ai-autonomy", config: lonelinessAiAutonomy },
+  { slug: "number-nexus", config: numberNexus },
+  { slug: "rapid-family-covid", config: rapidFamilyCovid },
+  { slug: "clinical-mind-ai", config: clinicalMindAi },
+];
+---
+
+<WorkLayout
+  title="My Work"
+  description="Original research turned into interactive data stories — family dynamics during COVID, AI in clinical education, embodied learning, and loneliness in the age of AI."
+  intro="My research rebuilt into interactive, scroll-driven data stories."
+  works={works}
+/>

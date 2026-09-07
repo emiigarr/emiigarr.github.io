@@ -1,0 +1,210 @@
+type SemArgs = {
+  mountEl: SVGSVGElement;
+  props?: any;
+};
+
+export default function renderSEM({ mountEl, props }: SemArgs) {
+  const d3 = (globalThis as any).d3;
+  if (!d3) return;
+
+  mountEl.replaceChildren();
+
+  const rootStyles = getComputedStyle(document.documentElement);
+  const paper = rootStyles.getPropertyValue("--paper").trim() || "#070A12";
+  const ink = rootStyles.getPropertyValue("--ink").trim() || "#F3F6FF";
+  const inkMuted = rootStyles.getPropertyValue("--ink-muted").trim() || "#7E8AB8";
+  const scholarlyBlue = rootStyles.getPropertyValue("--scholarly-blue").trim() || "#DDE6FF";
+  const accentBlue = rootStyles.getPropertyValue("--accent-blue").trim() || "#4DE1FF";
+  const politicalRed = rootStyles.getPropertyValue("--political-red").trim() || "#FF4D9D";
+
+  const W = 600;
+  const H = 400;
+  const svg = d3.select(mountEl).attr("viewBox", `0 0 ${W} ${H}`);
+
+  const fallbackNodes = [
+    { id: "tv", label: "TV", x: 80, y: 40, w: 90, h: 36, color: "#2C3E50" },
+    { id: "radio", label: "Radio", x: 80, y: 110, w: 90, h: 36, color: "#C0392B" },
+    { id: "internet", label: "Internet", x: 80, y: 180, w: 90, h: 36, color: "#2C3E50" },
+    { id: "news", label: "Newspaper", x: 80, y: 250, w: 90, h: 36, color: "#2C3E50" },
+    { id: "google", label: "Google", x: 80, y: 320, w: 90, h: 36, color: "#2C3E50" },
+    { id: "turnout", label: "Voter\nTurnout", x: W - 120, y: 100, w: 100, h: 50, color: "#1A5276" },
+    { id: "direct", label: "Vote\nDirection", x: W - 120, y: 240, w: 100, h: 50, color: "#922B21" },
+  ];
+
+  const fallbackPaths = [
+    { from: "radio", to: "turnout", sig: true, coef: "β=0.61*" },
+    { from: "tv", to: "turnout", sig: false, coef: "ns" },
+    { from: "internet", to: "turnout", sig: false, coef: "ns" },
+    { from: "google", to: "direct", sig: true, coef: "β=-0.69*" },
+    { from: "tv", to: "direct", sig: true, coef: "β=-0.53*" },
+    { from: "radio", to: "direct", sig: true, coef: "β=-0.40*" },
+    { from: "news", to: "direct", sig: false, coef: "ns" },
+    { from: "internet", to: "direct", sig: false, coef: "ns" },
+  ];
+
+  const nodes = (props?.nodes || fallbackNodes) as Array<{ id: string; label: string; x: number; y: number; w: number; h: number; color: string }>;
+  const paths = (props?.paths || fallbackPaths) as Array<{ from: string; to: string; sig: boolean; coef: string }>;
+  const legendRaw = props?.legend as
+    | { sigLabel: string; insigLabel: string }
+    | { items: Array<{ label: string; color: string; dashed?: boolean }> }
+    | undefined;
+  const legendItems: Array<{ label: string; color: string; dashed?: boolean }> =
+    legendRaw && "items" in legendRaw
+      ? legendRaw.items
+      : [
+          { label: legendRaw?.sigLabel || "Significant (p<0.05)", color: "var(--political-red)", dashed: false },
+          { label: legendRaw?.insigLabel || "Not significant", color: "var(--ink-muted)", dashed: true },
+        ];
+
+  paths.sort((a, b) => (a.sig === b.sig ? 0 : a.sig ? 1 : -1));
+
+  const getNode = (id: string) => nodes.find((n) => n.id === id)!;
+
+  paths.forEach((p, i) => {
+    const from = getNode(p.from);
+    const to = getNode(p.to);
+    const x1 = from.x + from.w;
+    const y1 = from.y + from.h / 2;
+    const x2 = to.x;
+    const y2 = to.y + to.h / 2;
+    const mx = (x1 + x2) / 2;
+
+    // Hand-drawn arrowhead instead of an SVG <marker>: markers introduced a
+    // persistent visual gap between the line and the arrowhead in testing
+    // (a browser marker-rendering quirk, not a dasharray issue — verified
+    // the path geometry and dasharray math were both already exact). Drawing
+    // the triangle ourselves and pulling the line back to end at the
+    // triangle's horizontal middle guarantees the line is always drawn
+    // underneath part of the arrowhead, so there's no seam regardless of
+    // path length, curve, or dash pattern.
+    const dir = x2 >= mx ? 1 : -1;
+    const arrowLen = p.sig ? 10 : 10;
+    const arrowHalfWidth = p.sig ? 10 : 4;
+    const tipX = x2;
+    const baseX = x2 - dir * arrowLen;
+    const midX = x2 - dir * (arrowLen / 2);
+    const color = p.sig ? "var(--political-red)" : "var(--ink-muted)";
+
+    const path = svg
+      .append("path")
+      .attr("d", `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${midX},${y2}`)
+      .attr("fill", "none")
+      .attr("stroke", p.sig ? "var(--political-red)" : "var(--border)")
+      .attr("stroke-width", p.sig ? 2 : 1.5)
+      .attr("opacity", 0);
+
+    if (!p.sig) {
+      // Same "always end on a dash" solve as before, now over the shortened
+      // (pulled-back) path length.
+      const totalLen = path.node()!.getTotalLength();
+      const dash = 5;
+      const nominalGap = 4;
+      let n = Math.max(1, Math.round((totalLen + nominalGap) / (dash + nominalGap)));
+      let gap = n > 1 ? (totalLen - n * dash) / (n - 1) : 0;
+      if (gap < 1 && n > 1) {
+        n -= 1;
+        gap = n > 1 ? (totalLen - n * dash) / (n - 1) : 0;
+      }
+      path.attr("stroke-dasharray", n > 1 ? `${dash},${Math.max(gap, 0)}` : "none");
+    }
+
+    const arrow = svg
+      .append("polygon")
+      .attr("points", `${tipX},${y2} ${baseX},${y2 - arrowHalfWidth} ${baseX},${y2 + arrowHalfWidth}`)
+      .attr("fill", color)
+      .attr("opacity", 0);
+
+    path.transition().delay(i * 120 + 300).duration(600).attr("opacity", 1);
+    arrow.transition().delay(i * 120 + 300).duration(600).attr("opacity", 1);
+
+    if (p.sig) {
+      const totalLen = path.node().getTotalLength();
+      path
+        .attr("stroke-dasharray", `${totalLen} ${totalLen}`)
+        .attr("stroke-dashoffset", totalLen)
+        .transition()
+        .delay(i * 120 + 300)
+        .duration(800)
+        .ease(d3.easeCubicInOut)
+        .attr("stroke-dashoffset", 0)
+        .attr("opacity", 1)
+        .on("end", function (this: any) {
+          d3.select(this).attr("stroke-dasharray", "none");
+        });
+    }
+
+    svg
+      .append("text")
+      .attr("x", mx)
+      .attr("y", (y1 + y2) / 2 - 5)
+      .attr("text-anchor", "middle")
+      .style("paint-order", "stroke")
+      .style("stroke", "var(--paper)")
+      .style("stroke-width", "3px")
+      .style("stroke-linecap", "butt")
+      .style("stroke-linejoin", "miter")
+      .attr("fill", p.sig ? "var(--political-red)" : "var(--ink-muted)")
+      .style("font-family", "Inter,sans-serif")
+      .style("font-size", "9.5px")
+      .style("font-weight", p.sig ? "700" : "400")
+      .text(p.coef)
+      .attr("opacity", 0)
+      .transition()
+      .delay(i * 120 + 800)
+      .attr("opacity", 1);
+  });
+
+  nodes.forEach((n, i) => {
+    const g = svg.append("g").attr("opacity", 0);
+    g.transition().delay(i * 60).duration(400).attr("opacity", 1);
+    g.append("rect")
+      .attr("x", n.x)
+      .attr("y", n.y)
+      .attr("width", n.w)
+      .attr("height", n.h)
+      .attr("rx", 8)
+      .attr("fill", n.color)
+      .attr("filter", "drop-shadow(0 2px 6px rgba(0,0,0,0.2))");
+    g.selectAll("text")
+      .data(n.label.split("\n"))
+      .join("text")
+      .attr("x", n.x + n.w / 2)
+      .attr("y", (_: any, j: number, arr: any[]) => n.y + n.h / 2 + (j - (arr.length - 1) / 2) * 14)
+      .attr("text-anchor", "middle")
+      .attr("dominant-baseline", "middle")
+      .attr("fill", "white")
+      .style("font-family", "Inter,sans-serif")
+      .style("font-size", "11px")
+      .style("font-weight", "600")
+      .text((d: string) => d);
+  });
+
+  let legendX = 10;
+  legendItems.forEach((item) => {
+    if (item.dashed) {
+      svg
+        .append("line")
+        .attr("x1", legendX)
+        .attr("x2", legendX + 20)
+        .attr("y1", H - 20)
+        .attr("y2", H - 20)
+        .attr("stroke", item.color)
+        .attr("stroke-dasharray", "4,3")
+        .attr("stroke-width", 1.5);
+      legendX += 26;
+    } else {
+      svg.append("circle").attr("cx", legendX + 5).attr("cy", H - 20).attr("r", 5).attr("fill", item.color);
+      legendX += 16;
+    }
+    const label = svg
+      .append("text")
+      .attr("x", legendX)
+      .attr("y", H - 16)
+      .style("font-size", "10px")
+      .style("font-family", "Inter,sans-serif")
+      .attr("fill", item.dashed ? "var(--ink-muted)" : "var(--scholarly-blue)")
+      .text(item.label);
+    const w = (label.node() as SVGTextElement)?.getBBox?.().width || item.label.length * 5.5;
+    legendX += w + 24;
+  });
+}

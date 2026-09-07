@@ -22,3 +22,9 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# unrelated reference project kept locally for pattern-matching, not part of this site
+scrolly-reference/
+
+# ad-hoc verification screenshots
+scratchpad_*.png

@@ -1,0 +1,4 @@
+body{margin:0;overflow:hidden;}
+#webcam{position:fixed;top:0;left:0;width:100vw;height:100vh;object-fit:cover;transform:scaleX(-1);z-index:1;}
+#hud{position:fixed;top:0;left:0;z-index:3;}
+#game{position:fixed;top:0;left:0;z-index:2;}

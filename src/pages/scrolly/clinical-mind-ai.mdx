@@ -1,0 +1,109 @@
+---
+layout: ../../layouts/ScrollyLayout.astro
+configId: clinical-mind-ai
+---
+
+import ScrollySection from '../../components/scrolly/ScrollySection.astro';
+
+<ScrollySection id="hook">
+  <div class="section-label">Section 01</div>
+  ## The Instructional Bottleneck
+
+  Health professions education involves **high workload**, **frequent assessment**, and **substantial learner strain**.
+
+  Instructors are often practicing clinicians, which limits their time for detailed learner monitoring.
+  As a result, struggling learners may be identified only after major summarative assessments.
+
+  Digital learning platforms offer new opportunities to support earlier identification of students at risk by generating learner traces.
+  However, many dashboard remain descriptive and require substaintial interpretation by instructors.
+  
+  Predictive learning analytics may be more useful when outputs are interpretable and aligned with instructional decisions.
+
+  <div class="data-source-tag">Source: Bojic et al. (2023) · Herodotou et al. (2019, 2021) · Khosravi et al. (2022)</div>
+</ScrollySection>
+
+<ScrollySection id="platform">
+  <div class="section-label">Section 02</div>
+  ## Clinical Mind AI
+
+  **Clinical Mind AI** is a Stanford-built platform that supports learning and assessment in health professions through AI-enabled clinical simulations.
+  It captures performance data, case attempts, and engagement or process traces such as time-on-task, conversation duration, and pacing.
+  
+  This study analyzed the platform trace data from the Integrative Cases course **(8 sequential clinical cases)** across a cohort of students **(N = 246)** in the University of Chile's M.D. program to create an early warning classifer for low performance on the final clinical case, operationalized as performance in the bottom 20%.
+  
+  To this end, we aim to answer the following research questions:
+  1. To what extent can early interaction traces in Clinical Mind AI predict performance on the final clinical case, specifically identifying students who will perform in the worst 20 percent on that final case?
+  2. Which early signals (clinical case scores, attempts, time-on-task, conversation duration, pacing indicators) provide the strongest predictive value?
+  <div class="data-source-tag">Source: Methods — Dataset &amp; Outcome Definition</div>
+</ScrollySection>
+
+<ScrollySection id="models">
+  <div class="section-label">Section 03</div>
+  ## Predictive Performance
+
+  4 early-warning datasets were construcyted using information available after Case 1 through Case 4 to evaluate how early useful prediction became possible.
+  We then compared logistic regression, Naive Bayes, and a decision tree classifeier on each windows' held-out set (80/20).
+
+  Logistic regression achieved the highest single-window result after Case 4, with a balanced accuracy of 0.649.
+  However, Naive Bayes showed a more consistent pattern across windows, and was ultimately treated as the preferred model family for interpretation as the goal of the study was not only to identify the best single peak, but to also identify a model that would remain useful as information accumulated.
+  Meanwhile, the decision tree performed poorly throughout and did not meaningfully discrimiate between low- and non-low-performing students in several windows.
+
+  Taken together, these results suggest that early interaction traces became more informative as more cases accumulated, with the clearest predictive value appearing by the end of Case 4.
+
+  <div class="data-source-tag">Source: Table 1 &amp; Figure 2 — Model Performance Across Early-Warning Windows</div>
+</ScrollySection>
+
+<ScrollySection id="preferred-model">
+  <div class="section-label">Section 04</div>
+  ## Predictive Signals
+
+  The most important predictors in the preferred Naive Bayes model were:
+
+  &middot; **Mean number of messages**
+
+  &middot; **Total number of messages**
+
+  &middot; **Mean scores across prior cases**
+
+  &middot; **Total conversation seconds**
+  
+  &middot; **Mean conversation seconds**
+
+  These results indicate that conversational engagement carried substantial predictive signal in the preferred model.
+  Three of the five most important predictors were conversation-based measures, while mean score across prior cases contributed additional academic signal.
+  The model drew on both interaction behavior and prior performance rather than relying on performance alone.
+  <div class="data-source-tag">Source: Results — Predictive Performance (preferred model)</div>
+</ScrollySection>
+
+<ScrollySection id="predictors">
+  <div class="section-label">Section 05</div>
+  ## It's Not Just About Scores
+
+  Permuting each predictor one at a time and watching how much balanced accuracy dropped revealed which signals the model actually leaned on. The top result: **mean number of messages** sent to the simulated patient — ahead of total messages, mean score across prior cases, and two more conversation-duration measures. Three of the five most important predictors were about *how* students engaged with the conversation, not how well they scored.
+
+  In a clinical reasoning environment, that's a meaningful pattern: process may be as informative as product. Students who ask fewer or more perfunctory questions of a simulated patient may be revealing something about persistence or diagnostic strategy that a rubric score alone doesn't capture.
+
+  <div class="data-source-tag">Source: Table 2 — Permutation-Based Predictor Importance</div>
+</ScrollySection>
+
+<ScrollySection id="clusters">
+  <div class="section-label">Section 06</div>
+  ## Case-Skipping Was the Strongest Warning Sign
+
+  A separate clustering analysis grouped students into behavioral profiles based on their early case-taking patterns rather than a predicted score. By Windows 3 and 4, one pattern stood out clearly above the rest: students who completed Cases 1 and 2 with strong engagement, then **skipped Case 3 entirely**, ended up at risk **24.6%** of the time — more than double the **11.4%** rate among students who consistently attempted every case.
+
+  Notably, Case 4's performance score added almost nothing new to this picture — the Window 3 and Window 4 clusters looked nearly identical. That suggests the behavioral signal that matters most is carried by *engagement*, not by one more test score, and that instructors watching for case-skipping after Case 3 already have most of the information they'd get from waiting for Case 4.
+
+  <div class="data-source-tag">Source: K-Means Clustering, Windows 3 &amp; 4 (Discussion)</div>
+</ScrollySection>
+
+<ScrollySection id="conclusion">
+  <div class="section-label">Section 07</div>
+  ## Screening Tool, Not Autopilot
+
+  Put together: early interaction traces from an AI-simulated clinical environment do carry real predictive signal about which students may struggle on a high-stakes final case — and that signal is strongest by the end of Case 4, drawing on both conversational engagement and prior performance rather than either alone. But the model's moderate precision means its honest role is early screening and prioritization, not a replacement for instructor judgment — consistent with research showing predictive analytics works best embedded in a teacher's existing workflow, paired with follow-up, rather than treated as a stand-alone verdict (Herodotou et al., 2020, 2021).
+
+  The study has real limits: a single course at a single institution, a small sample for a fairly complex feature set, correlated conversation-based predictors, and a decision tree that never stabilized. The next steps aren't a search for a marginally better classifier — they're testing whether these same signals hold up on future cohorts and other universities using Clinical Mind AI, trying more robust methods like random forests in place of a single unstable tree, and — the question that actually matters — whether instructors *acting* on this kind of flag changes student outcomes at all.
+
+  <div class="data-source-tag">Source: Clinical Mind AI Final Report — Discussion, Limitations &amp; Future Directions, Rojas &amp; Garcia (2026)</div>
+</ScrollySection>

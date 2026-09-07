@@ -1,0 +1,90 @@
+---
+// Iframes a self-contained project served from public/creative-projects/<slug>/.
+// Kept as an iframe (rather than inlining the project's markup into the page)
+// on purpose: these are full-viewport, position:fixed webcam apps that assume
+// they own the whole page, so isolating each one in its own document avoids
+// any CSS/JS collision with the site chrome or with each other.
+interface Props {
+  path: string;
+  title: string;
+  aspectRatio?: string;
+  requiresCamera?: boolean;
+}
+
+const { path, title, aspectRatio = "16 / 10", requiresCamera = false } = Astro.props;
+---
+
+<div class="project-embed">
+  {
+    requiresCamera && (
+      <p class="camera-note">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M23 7l-7 5 7 5V7z" />
+          <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+        </svg>
+        This demo asks for camera access to track your hands — nothing is recorded or sent anywhere.
+      </p>
+    )
+  }
+  <div class="embed-frame" style={`aspect-ratio: ${aspectRatio};`}>
+    <iframe src={path} title={title} allow="camera; autoplay" loading="lazy" />
+  </div>
+  <a class="open-fullscreen" href={path} target="_blank" rel="noopener">
+    Open fullscreen in a new tab
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+      <polyline points="15 3 21 3 21 9" />
+      <line x1="10" y1="14" x2="21" y2="3" />
+    </svg>
+  </a>
+</div>
+
+<style>
+  .project-embed {
+    margin: 2em 0;
+  }
+
+  .camera-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: rgb(var(--gray));
+    margin-bottom: 0.75em;
+  }
+
+  .camera-note svg {
+    flex-shrink: 0;
+  }
+
+  .embed-frame {
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgb(var(--gray-light));
+    box-shadow: var(--box-shadow);
+    background: #000;
+  }
+
+  .embed-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+
+  .open-fullscreen {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 0.75em;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .open-fullscreen:hover {
+    text-decoration: underline;
+  }
+</style>

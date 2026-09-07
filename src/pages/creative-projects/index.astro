@@ -1,0 +1,25 @@
+---
+import ProjectsLayout from '../../layouts/ProjectsLayout.astro';
+import type { ProjectItem } from '../../components/projects/ProjectCard.astro';
+import { creativeProjects } from '../../data/creative-projects';
+
+// 4 real projects, padded out to 6 grid slots with "coming soon" placeholders.
+const TOTAL_SLOTS = 6;
+const projects: ProjectItem[] = [
+  ...creativeProjects.map((p) => ({
+    slug: p.slug,
+    title: p.title,
+    description: p.tagline,
+    accent: p.accent,
+    secondary: p.secondary,
+  })),
+  ...Array.from({ length: TOTAL_SLOTS - creativeProjects.length }, () => ({ comingSoon: true })),
+];
+---
+
+<ProjectsLayout
+  title="Creative Projects"
+  description="Browser-based creative projects and interactive experiments by Emina Garcia."
+  intro="Interactive, browser-based experiments — mostly webcam-driven, mostly built for fun."
+  projects={projects}
+/>

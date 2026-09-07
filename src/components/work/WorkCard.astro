@@ -1,0 +1,205 @@
+---
+export interface WorkStat {
+  target?: number | string;
+  unit?: string;
+  label: string;
+}
+
+export interface WorkConfig {
+  theme?: {
+    accent?: string;
+    secondary?: string;
+  };
+  hero?: {
+    label?: string;
+    titleHtml?: string;
+    subtitleHtml?: string;
+    teaserHtml?: string;
+    authorsHtml?: string;
+    stats?: WorkStat[];
+  };
+}
+
+export interface WorkItem {
+  slug: string;
+  config: WorkConfig;
+}
+
+interface Props extends WorkItem {}
+
+const { slug, config } = Astro.props;
+const accent = config.theme?.accent || "#4DE1FF";
+const secondary = config.theme?.secondary || "#FF4D9D";
+const stats = config.hero?.stats?.slice(0, 3) || [];
+---
+
+<a
+  class="work-card"
+  href={`/scrolly/${slug}`}
+  style={`--card-accent: ${accent}; --card-secondary: ${secondary}`}
+>
+  <div class="work-card-bar" />
+  <div class="work-card-body">
+    <h2 class="work-card-title" set:html={config.hero?.titleHtml} />
+    <p class="work-card-sub" set:html={config.hero?.subtitleHtml} />
+    <p class="work-card-teaser" set:html={config.hero?.teaserHtml} />
+
+
+    <span class="work-card-cta">
+      Read the analysis
+      <svg
+        viewBox="0 0 24 24"
+        width="16"
+        height="16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+        <polyline points="12 5 19 12 12 19"></polyline>
+      </svg>
+    </span>
+  </div>
+</a>
+
+<style>
+  .work-card {
+    --card-paper-dark: #27304c;
+    --card-border: rgba(255, 255, 255, 0.12);
+    --card-ink: #dfe1e5;
+    --card-ink-light: #c6cdee;
+    --card-ink-muted: #d4d8e7;
+    --card-radius-lg: 16px;
+    --card-shadow-lg: 0 28px 80px rgba(0, 0, 0, 0.55);
+    --card-transition-fast: 0.3s ease;
+    --card-font-sans: 'Inter', system-ui, sans-serif;
+    --card-font-serif: 'Lora', Georgia, serif;
+
+    display: block;
+    position: relative;
+    background: var(--card-paper-dark);
+    border: 1px solid var(--card-border);
+    border-radius: var(--card-radius-lg);
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: transform var(--card-transition-fast), box-shadow var(--card-transition-fast), border-color var(--card-transition-fast);
+  }
+
+  .work-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--card-shadow-lg);
+    border-color: color-mix(in srgb, var(--card-accent) 55%, var(--card-border));
+  }
+
+  .work-card-bar {
+    height: 6px;
+    background: linear-gradient(90deg, var(--card-accent), var(--card-secondary));
+  }
+
+  .work-card-body {
+    padding: 32px 32px 28px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .work-card-kicker {
+    font-family: var(--card-font-sans);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--card-accent);
+    margin-bottom: 14px;
+  }
+
+  .work-card-title {
+    font-family: var(--card-font-sans);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--card-ink);
+    margin-bottom: 10px;
+  }
+
+  .work-card-title :global(.hero-accent) {
+    background: linear-gradient(135deg, var(--card-accent), var(--card-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .work-card-sub {
+    font-family: var(--card-font-serif);
+    font-size: 0.9rem;
+    color: var(--card-ink-light);
+    margin-bottom: 16px;
+  }
+
+  .work-card-teaser {
+    font-family: var(--card-font-serif);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--card-ink-light);
+    margin-bottom: 14px;
+  }
+
+  .work-card-authors {
+    font-family: var(--card-font-serif);
+    font-style: italic;
+    font-size: 0.82rem;
+    color: var(--card-ink-muted);
+    margin-bottom: 24px;
+  }
+
+  .work-card-stats {
+    display: flex;
+    gap: 24px;
+    padding-top: 18px;
+    margin-bottom: 22px;
+    border-top: 1px solid var(--card-border);
+  }
+
+  .work-card-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .work-card-stat-num {
+    font-family: var(--card-font-sans);
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--card-ink);
+  }
+
+  .work-card-stat-label {
+    font-family: var(--card-font-sans);
+    font-size: 0.65rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--card-ink-muted);
+  }
+
+  .work-card-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--card-font-sans);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--card-accent);
+  }
+
+  .work-card-cta svg {
+    transition: transform var(--card-transition-fast);
+  }
+
+  .work-card:hover .work-card-cta svg {
+    transform: translateX(4px);
+  }
+</style>

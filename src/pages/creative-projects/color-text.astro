@@ -1,0 +1,22 @@
+---
+import ProjectDetailLayout from '../../layouts/ProjectDetailLayout.astro';
+import ProjectVideoSlot from '../../components/projects/ProjectVideoSlot.astro';
+import { creativeProjects } from '../../data/creative-projects';
+
+const project = creativeProjects.find((p) => p.slug === 'color-text')!;
+
+// No `src` yet — swap in a real video file (or hosted URL) here once one
+// exists, e.g. src="/creative-projects/color-text/demo.mp4".
+---
+
+<ProjectDetailLayout
+  title={project.title}
+  tagline={project.tagline}
+  summary={project.summary}
+  stack={project.stack}
+  accent={project.accent}
+  secondary={project.secondary}
+  index={3}
+>
+  <ProjectVideoSlot label="Demo video coming soon" />
+</ProjectDetailLayout>
