@@ -13,15 +13,32 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 	<body>
 		<Header />
 		<main>
-			<h1>Hi, I'm Emina!</h1>
-			<p>
-				I'm a master's student studying Education Data Science at Stanford, building my research and academic career towards the intersection of learning sciences, human-technology interaction, and design-based research.
-			</p>
-			<p>
-				As a purpose driven researcher, I am passionate about expanding equitable learning experiences through community-centered research, mixed methods, and responsible, reflective use of data.
-				My goal is to research the cognitive and educational contengencies involved in implementing technology in classroms and co-creating sustainable, scalable interventions with all stakeholds, particularly in diverse and disadvantaged contexts.
-			</p>
+			<div class="dye-panel">
+				<h1>Hi, I'm Emina!</h1>
+				<p>
+					I'm a master's student studying Education Data Science at Stanford, building my research and academic career towards the intersection of learning sciences, human-technology interaction, and design-based research.
+				</p>
+				<p>
+					As a purpose driven researcher, I am passionate about expanding equitable learning experiences through community-centered research, mixed methods, and responsible, reflective use of data.
+					My goal is to research the cognitive and educational contengencies involved in implementing technology in classroms and co-creating sustainable, scalable interventions with all stakeholds, particularly in diverse and disadvantaged contexts.
+				</p>
+			</div>
 		</main>
 		<Footer />
 	</body>
 </html>
+
+<style>
+	main {
+		padding-top: 4em;
+		padding-bottom: 4em;
+	}
+	h1 {
+		font-size: clamp(2.4rem, 6vw, 3.4rem);
+	}
+	@media (max-width: 640px) {
+		main {
+			padding-top: 2em;
+		}
+	}
+</style>

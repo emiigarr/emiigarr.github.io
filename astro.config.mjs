@@ -12,26 +12,22 @@ export default defineConfig({
     integrations: [mdx(), sitemap(), react()],
     fonts: [
         {
-            provider: fontProviders.local(),
-            name: 'Atkinson',
-            cssVariable: '--font-atkinson',
-            fallbacks: ['sans-serif'],
-            options: {
-                variants: [
-                    {
-                        src: ['./src/assets/fonts/atkinson-regular.woff'],
-                        weight: 400,
-                        style: 'normal',
-                        display: 'swap',
-                    },
-                    {
-                        src: ['./src/assets/fonts/atkinson-bold.woff'],
-                        weight: 700,
-                        style: 'normal',
-                        display: 'swap',
-                    },
-                ],
-            },
+            // Display/headline voice — warm, soft-serif with real character
+            // (its "wonk" optical-size axis leans slightly hand-drawn at
+            // large sizes), standing in for the bingata direction's brush
+            // quality without costuming as literal calligraphy.
+            provider: fontProviders.google(),
+            name: 'Fraunces',
+            cssVariable: '--font-display',
+            fallbacks: ['Georgia', 'serif'],
+        },
+        {
+            // Body/data workhorse — legible at density for the site's real
+            // information (stats, findings, project descriptions).
+            provider: fontProviders.google(),
+            name: 'Inter',
+            cssVariable: '--font-body',
+            fallbacks: ['system-ui', 'sans-serif'],
         },
     ],
 });

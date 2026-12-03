@@ -3,7 +3,7 @@ import ProjectsLayout from '../../layouts/ProjectsLayout.astro';
 import type { ProjectItem } from '../../components/projects/ProjectCard.astro';
 import { creativeProjects } from '../../data/creative-projects';
 
-// 4 real projects, padded out to 6 grid slots with "coming soon" placeholders.
+// Real projects, padded out to 6 grid slots with "coming soon" placeholders.
 const TOTAL_SLOTS = 6;
 const projects: ProjectItem[] = [
   ...creativeProjects.map((p) => ({
@@ -20,6 +20,6 @@ const projects: ProjectItem[] = [
 <ProjectsLayout
   title="Creative Projects"
   description="Browser-based creative projects and interactive experiments by Emina Garcia."
-  intro="Interactive, browser-based experiments — mostly webcam-driven, mostly built for fun."
+  intro="A collection of interactive, browser-based projects I’ve built for fun. Most of them integrate MediaPipe, a real-time hand-tracking computer vision model. I love ideating and seeing what I can make, so these simple projects have become both a creative outlet and a way for me to learn about how technology’s affordances can be used to create meaningful experiences in educational settings by experimenting."
   projects={projects}
 />

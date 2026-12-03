@@ -7,18 +7,17 @@ export const config = {
     homeNavUrl: "/scrolly",
   },
   theme: {
-    accent: "#3E92CC",
-    secondary: "#8657CC",
-    paper: "#0A0E14",
-    paperDark: "#05070A",
-    ink: "#F1F3F8",
+    // bingata dye pair: ochre leads, indigo highlights findings
+    accent: "#D9A441",
+    secondary: "#1D3E5C",
   },
   hero: {
     label: "Original Research",
     titleHtml: 'Number Nexus',
     subtitleHtml:
       "A self-designed embodied-cognition experiment testing whether 3D spatial audio helps short-term digit memorization",
-    authorsHtml: "Emina Garcia &middot; EDUC 398 Core Mechanics for Learning &middot; Winter 2026",
+    authorsHtml: "Emina Garcia",
+    courseHtml: "EDUC 398 Core Mechanics for Learning &middot; Winter 2026",
     teaserHtml:
       "How we absorb and retain information depends on the sensory and perceptual systems our bodies experience. Can spatial audio enrich our knowledge-construction process?",
     ctaHref: "#section-hook",
@@ -39,7 +38,7 @@ export const config = {
         title: "The Theoretical Bet",
         mount: "svg",
         captionHtml:
-          "Embodied cognition predicts that richer sensory encoding should help memory — but only if the added sense is congruent and clearly understood.",
+          "Embodied cognition predicts that richer sensory encoding should help memory, but only if the added sense is congruent and clearly understood.",
         props: {
           centers: [{ id: "learning", label: "Working\nMemory", dx: 0, dy: 10, r: 58, color: "#3E92CC" }],
           vars: [
@@ -82,7 +81,7 @@ export const config = {
         mount: "svg",
         legend: true,
         captionHtml:
-          "The Color Only condition (93.45% overall) consistently outperformed the Multimodal condition (85.66% overall) — the opposite of the hypothesis.",
+          "The Color Only condition (93.45% overall) consistently outperformed the Multimodal condition (85.66% overall), the opposite of the hypothesis.",
         props: {
           xKey: "round",
           unit: "%",
@@ -116,7 +115,7 @@ export const config = {
         mount: "svg",
         legend: true,
         captionHtml:
-          "Overall averages were nearly identical (5.70s vs. 5.67s) — but the shapes are opposites: Multimodal climbs steadily, Color Only swings wildly.",
+          "Overall averages were nearly identical (5.70s vs. 5.67s), but the shapes are opposites: Multimodal climbs steadily, Color Only swings wildly.",
         props: {
           xKey: "round",
           unit: "s",
@@ -183,7 +182,7 @@ export const config = {
         title: "Did Spatial Audio Actually Help? (Multimodal Group, n=7)",
         mount: "svg",
         captionHtml:
-          "Most Multimodal participants rated the spatial audio cue as unhelpful — but a meaningful minority (3 of 7) said it helped them anchor digits to locations.",
+          "Most Multimodal participants rated the spatial audio cue as unhelpful, but a meaningful minority (3 of 7) said it helped them anchor digits to locations.",
         props: {
           unit: "",
           xDomain: [0, 4],
@@ -206,7 +205,7 @@ export const config = {
         title: "What Embodied Design Actually Requires",
         mount: "svg",
         captionHtml:
-          "Spatial audio wasn't a bad idea — it was an under-explained one. Without training on the mapping, a would-be memory aid became one more thing to track.",
+          "Spatial audio wasn't a bad idea, just an under-explained one. Without training on the mapping, a would-be memory aid became one more thing to track.",
         props: {
           centers: [{ id: "design", label: "Effective\nEmbodied Design", dx: 0, dy: 10, r: 60, color: "#3E92CC" }],
           vars: [

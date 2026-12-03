@@ -23,30 +23,33 @@ export interface WorkConfig {
 export interface WorkItem {
   slug: string;
   config: WorkConfig;
+  /** Defaults to the scrolly story at /scrolly/<slug>. */
+  href?: string;
+  /** Defaults to "Read the analysis". */
+  cta?: string;
 }
 
 interface Props extends WorkItem {}
 
-const { slug, config } = Astro.props;
-const accent = config.theme?.accent || "#4DE1FF";
-const secondary = config.theme?.secondary || "#FF4D9D";
-const stats = config.hero?.stats?.slice(0, 3) || [];
+const { slug, config, href = `/scrolly/${slug}`, cta = "Read the analysis" } = Astro.props;
+// Each story's own bingata dye pair marks the card's two registration
+// corners, so the card previews the colors the story itself leads with.
+const accent = config.theme?.accent || "var(--persimmon)";
+const secondary = config.theme?.secondary || "var(--ochre)";
 ---
 
 <a
   class="work-card"
-  href={`/scrolly/${slug}`}
+  href={href}
   style={`--card-accent: ${accent}; --card-secondary: ${secondary}`}
 >
-  <div class="work-card-bar" />
   <div class="work-card-body">
     <h2 class="work-card-title" set:html={config.hero?.titleHtml} />
-    <p class="work-card-sub" set:html={config.hero?.subtitleHtml} />
-    <p class="work-card-teaser" set:html={config.hero?.teaserHtml} />
-
+    {config.hero?.subtitleHtml && <p class="work-card-sub" set:html={config.hero.subtitleHtml} />}
+    {config.hero?.teaserHtml && <p class="work-card-teaser" set:html={config.hero.teaserHtml} />}
 
     <span class="work-card-cta">
-      Read the analysis
+      {cta}
       <svg
         viewBox="0 0 24 24"
         width="16"
@@ -66,140 +69,109 @@ const stats = config.hero?.stats?.slice(0, 3) || [];
 
 <style>
   .work-card {
-    --card-paper-dark: #27304c;
-    --card-border: rgba(255, 255, 255, 0.12);
-    --card-ink: #dfe1e5;
-    --card-ink-light: #c6cdee;
-    --card-ink-muted: #d4d8e7;
-    --card-radius-lg: 16px;
-    --card-shadow-lg: 0 28px 80px rgba(0, 0, 0, 0.55);
-    --card-transition-fast: 0.3s ease;
-    --card-font-sans: 'Inter', system-ui, sans-serif;
-    --card-font-serif: 'Lora', Georgia, serif;
-
-    display: block;
+    display: flex;
     position: relative;
-    background: var(--card-paper-dark);
-    border: 1px solid var(--card-border);
-    border-radius: var(--card-radius-lg);
-    overflow: hidden;
+    background: var(--cloth);
+    border: 1.5px solid var(--indigo);
     text-decoration: none;
     color: inherit;
-    transition: transform var(--card-transition-fast), box-shadow var(--card-transition-fast), border-color var(--card-transition-fast);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
   }
 
   .work-card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--card-shadow-lg);
-    border-color: color-mix(in srgb, var(--card-accent) 55%, var(--card-border));
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(29, 41, 51, 0.12);
   }
 
-  .work-card-bar {
-    height: 6px;
-    background: linear-gradient(90deg, var(--card-accent), var(--card-secondary));
+  .work-card::before,
+  .work-card::after {
+    content: "";
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    pointer-events: none;
+  }
+
+  .work-card::before {
+    top: -7px;
+    left: -7px;
+    background:
+      linear-gradient(var(--card-accent), var(--card-accent)) center / 13px 2px no-repeat,
+      linear-gradient(var(--card-accent), var(--card-accent)) center / 2px 13px no-repeat;
+  }
+
+  .work-card::after {
+    bottom: -7px;
+    right: -7px;
+    background:
+      linear-gradient(var(--card-secondary), var(--card-secondary)) center / 13px 2px no-repeat,
+      linear-gradient(var(--card-secondary), var(--card-secondary)) center / 2px 13px no-repeat;
   }
 
   .work-card-body {
-    padding: 32px 32px 28px;
+    padding: 30px;
     display: flex;
     flex-direction: column;
-  }
-
-  .work-card-kicker {
-    font-family: var(--card-font-sans);
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--card-accent);
-    margin-bottom: 14px;
+    flex: 1;
   }
 
   .work-card-title {
-    font-family: var(--card-font-sans);
-    font-size: 1.5rem;
-    font-weight: 700;
+    font-family: var(--font-display), serif;
+    font-size: 1.6rem;
     line-height: 1.25;
-    color: var(--card-ink);
+    color: var(--indigo);
     margin-bottom: 10px;
   }
 
   .work-card-title :global(.hero-accent) {
-    background: linear-gradient(135deg, var(--card-accent), var(--card-secondary));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: var(--persimmon);
   }
 
   .work-card-sub {
-    font-family: var(--card-font-serif);
-    font-size: 0.9rem;
-    color: var(--card-ink-light);
-    margin-bottom: 16px;
-  }
-
-  .work-card-teaser {
-    font-family: var(--card-font-serif);
-    font-size: 0.95rem;
-    line-height: 1.7;
-    color: var(--card-ink-light);
+    font-family: var(--font-display), serif;
+    font-style: italic;
+    font-size: 0.98rem;
+    line-height: 1.5;
+    color: var(--indigo-soft);
     margin-bottom: 14px;
   }
 
-  .work-card-authors {
-    font-family: var(--card-font-serif);
-    font-style: italic;
-    font-size: 0.82rem;
-    color: var(--card-ink-muted);
-    margin-bottom: 24px;
-  }
-
-  .work-card-stats {
-    display: flex;
-    gap: 24px;
-    padding-top: 18px;
+  .work-card-teaser {
+    font-family: var(--font-body), sans-serif;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--indigo-soft);
     margin-bottom: 22px;
-    border-top: 1px solid var(--card-border);
-  }
-
-  .work-card-stat {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .work-card-stat-num {
-    font-family: var(--card-font-sans);
-    font-weight: 700;
-    font-size: 1.1rem;
-    color: var(--card-ink);
-  }
-
-  .work-card-stat-label {
-    font-family: var(--card-font-sans);
-    font-size: 0.65rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--card-ink-muted);
   }
 
   .work-card-cta {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-family: var(--card-font-sans);
+    font-family: var(--font-body), sans-serif;
     font-size: 0.8rem;
     font-weight: 600;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: var(--card-accent);
+    color: var(--persimmon);
+    margin-top: auto;
   }
 
   .work-card-cta svg {
-    transition: transform var(--card-transition-fast);
+    transition: transform 0.25s ease;
   }
 
   .work-card:hover .work-card-cta svg {
     transform: translateX(4px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .work-card,
+    .work-card-cta svg {
+      transition: none;
+    }
+    .work-card:hover {
+      transform: none;
+    }
   }
 </style>

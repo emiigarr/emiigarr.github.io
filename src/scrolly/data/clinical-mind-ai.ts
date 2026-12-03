@@ -1,27 +1,25 @@
 export const config = {
   metadata: {
-    title: "Clinical Mind AI — Can Early Interaction Traces Predict Struggling Medical Students?",
+    title: "Clinical Mind AI: Can Early Interaction Traces Predict Struggling Medical Students?",
     description:
       "A scrollytelling walkthrough of an original learning-analytics study (N=246 medical students) testing whether early interaction traces in an AI clinical-simulation platform can flag students at risk of low performance before the final case.",
     brand: "Clinical Mind AI",
     homeNavUrl: "/scrolly",
   },
   theme: {
-    accent: "#2F6F9F",
-    secondary: "#C2472D",
-    paper: "#0A1014",
-    paperDark: "#050809",
-    ink: "#F0F3F5",
+    // bingata dye pair: indigo leads, ochre highlights findings
+    accent: "#1D3E5C",
+    secondary: "#D9A441",
   },
   hero: {
     label: "Original Research",
     titleHtml: 'Early-Warning Classifer for Actionable Instructor-Facing Insights',
     authorsHtml: "Marcos Rojas &amp; Emina Garcia",
+    courseHtml: "EDUC 423B: Introduction to Education Data Science: Data Analysis, Winter 2026",
     subtitleHtml:
       "Predicting low performance on a final clinical case from early interaction traces in an AI-simulated patient platform",
     teaserHtml:
       "Instructors in clinical education are stretched thin, and struggling students often surface only after it's too late to help. This study asks how early a simple classifier could have raised the flag and which signals provide the strongest predictive value.",
-    classHtml: "EDUC 423B: Introduction to Education Data Science: Data Analysis, Winter 2026",
     ctaHref: "#section-hook",
     stats: [
       { target: 246, label: "Enrolled Students" },
@@ -40,7 +38,7 @@ export const config = {
         title: "The Instructional Bottleneck",
         mount: "svg",
         captionHtml:
-          "Instructors are asked to make timely judgments about learners in settings that make sustained observation difficult — and most learning dashboards only describe the past, they don't flag what's coming.",
+          "Instructors are asked to make timely judgments about learners in settings that make sustained observation difficult, and most learning dashboards only describe the past; they don't flag what's coming.",
         props: {
           centers: [{ id: "support", label: "Instructor\nDecision Support", dx: 0, dy: 10, r: 60, color: "#2F6F9F" }],
           vars: [
@@ -62,7 +60,7 @@ export const config = {
         title: "Defining \"At Risk\"",
         mount: "svg",
         captionHtml:
-          "Of 231 students with an observed final-case score, those in the bottom 20% (n=49) were classified as low performers — the outcome the model was built to predict.",
+          "Of 231 students with an observed final-case score, those in the bottom 20% (n=49) were classified as low performers, the outcome the model was built to predict.",
         props: {
           count: 49,
           total: 231,
@@ -83,7 +81,7 @@ export const config = {
         mount: "svg",
         legend: true,
         captionHtml:
-          "Logistic regression peaked highest after Case 4, but Naive Bayes climbed more steadily across every window — the more trustworthy trajectory for a model instructors would actually rely on over a semester.",
+          "Logistic regression peaked highest after Case 4, but Naive Bayes climbed more steadily across every window, the more trustworthy trajectory for a model instructors would actually rely on over a semester.",
         props: {
           xKey: "window",
           unit: "",
@@ -112,7 +110,7 @@ export const config = {
         title: "The Preferred Model: Naive Bayes After Case 4",
         mount: "svg",
         captionHtml:
-          "A precision of 0.30 means this model is useful for narrowing instructor attention — not precise enough to justify high-stakes action on its own.",
+          "A precision of 0.30 means this model is useful for narrowing instructor attention, but not precise enough to justify high-stakes action on its own.",
         props: {
           domain: [0, 0.8],
           color: "#2F6F9F",
@@ -144,7 +142,7 @@ export const config = {
         title: "Which Signals Mattered Most?",
         mount: "svg",
         captionHtml:
-          "Three of the five most important predictors were conversational engagement measures, not scores — how students talked to the simulated patient mattered as much as how well they scored.",
+          "Three of the five most important predictors were conversational engagement measures, not scores: how students talked to the simulated patient mattered as much as how well they scored.",
         props: {
           unit: "",
           xDomain: [0, 0.07],

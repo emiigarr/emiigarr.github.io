@@ -1,40 +1,16 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Atomic Bonding Sonification</title>
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-
-<div id="ui">
-    <div id="controls">
-        <button id="start-btn">Start Camera & Audio</button>
-        <div class="flex-row">
-            <div class="atom-select-container">
-                <label>Left Hand Atom</label>
-                <select id="left-atom"></select>
-            </div>
-            <div class="atom-select-container">
-                <label>Right Hand Atom</label>
-                <select id="right-atom"></select>
-            </div>
-        </div>
-    </div>
-    <div class="data-readout">State: <span id="status-text">Waiting for hands...</span></div>
-    <hr style="border-color: #333; margin: 15px 0;">
-    <div class="data-readout">Current Distance (r): <span id="dist-val">0.000</span></div>
-    <div class="data-readout">Mixed Target (σ₁₂): <span id="sigma-val" class="highlight">0.000</span></div>
-    <div class="data-readout">Mixed Energy V(r): <span id="energy-val">0.00</span></div>
-    <canvas id="lj_graph" width="320" height="180"></canvas>
-</div>
-
-<div id="video-container">
-    <video id="webcam" autoplay playsinline></video>
-    <canvas id="output_canvas"></canvas>
-</div>
-
-<script type="module" src="app.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bond Lab — Learn Chemical Bonds With Your Hands</title>
+    <meta name="description" content="Hold an atom in each hand and discover bond distance, energy and polarity using hand tracking." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Mono:wght@400;600&family=Work+Sans:wght@400;600&display=swap" />
+    <script type="module" crossorigin src="./assets/index-DR2TrwAO.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DL5aurVx.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
 </html>

@@ -12,34 +12,26 @@ interface Props extends ProjectItem {
   index: number;
 }
 
-const { slug, title, description, accent, secondary, comingSoon, index } = Astro.props;
+const { slug, title, description, comingSoon, index } = Astro.props;
 const isPlaceholder = comingSoon || !slug || !title;
-const cardAccent = accent || "#4DE1FF";
-const cardSecondary = secondary || "#FF4D9D";
-const number = String(index + 1).padStart(2, "0");
+
+// One committed palette across every project — no per-project neon accent
+// pairs. Rotates through the three dye colors for a little variety within
+// the same system, not a different color story per card.
+const dyeColors = ["var(--persimmon)", "var(--ochre)", "var(--indigo)"];
+const cardColor = dyeColors[index % dyeColors.length];
 ---
 
 {
   isPlaceholder ? (
-    <div
-      class="project-card project-card-placeholder"
-      style={`--card-accent: ${cardAccent}; --card-secondary: ${cardSecondary}`}
-    >
-      <div class="project-card-bar" />
+    <div class="project-card project-card-placeholder" style={`--card-color: ${cardColor}`}>
       <div class="project-card-body">
-        <div class="project-card-kicker">Project {number}</div>
         <p class="project-card-status">Coming soon</p>
       </div>
     </div>
   ) : (
-    <a
-      class="project-card"
-      href={`/creative-projects/${slug}`}
-      style={`--card-accent: ${cardAccent}; --card-secondary: ${cardSecondary}`}
-    >
-      <div class="project-card-bar" />
+    <a class="project-card" href={`/creative-projects/${slug}`} style={`--card-color: ${cardColor}`}>
       <div class="project-card-body">
-        <div class="project-card-kicker">Project {number}</div>
         <h2 class="project-card-title">{title}</h2>
         {description && <p class="project-card-description">{description}</p>}
         <span class="project-card-cta">
@@ -65,89 +57,67 @@ const number = String(index + 1).padStart(2, "0");
 
 <style>
   .project-card {
-    --card-paper-dark: #0e1428;
-    --card-border: rgba(255, 255, 255, 0.12);
-    --card-ink: #f3f6ff;
-    --card-ink-light: #c6cdee;
-    --card-ink-muted: #7e8ab8;
-    --card-radius-lg: 16px;
-    --card-shadow-lg: 0 28px 80px rgba(0, 0, 0, 0.55);
-    --card-transition-fast: 0.3s ease;
-    --card-font-sans: 'Inter', system-ui, sans-serif;
-
     display: block;
     position: relative;
-    background: var(--card-paper-dark);
-    border: 1px solid var(--card-border);
-    border-radius: var(--card-radius-lg);
+    background: var(--cloth);
+    border: 1.5px solid var(--indigo);
     overflow: hidden;
     text-decoration: none;
     color: inherit;
     min-height: 180px;
-    transition: transform var(--card-transition-fast), box-shadow var(--card-transition-fast), border-color var(--card-transition-fast);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
   }
 
   a.project-card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--card-shadow-lg);
-    border-color: color-mix(in srgb, var(--card-accent) 55%, var(--card-border));
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(29, 41, 51, 0.12);
+  }
+
+  .project-card::before {
+    content: "";
+    position: absolute;
+    top: -6.5px;
+    left: -6.5px;
+    width: 13px;
+    height: 13px;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--card-color), var(--card-color)) center / 13px 2px no-repeat,
+      linear-gradient(var(--card-color), var(--card-color)) center / 2px 13px no-repeat;
   }
 
   .project-card-placeholder {
     border-style: dashed;
-    opacity: 0.6;
-  }
-
-  .project-card-bar {
-    height: 6px;
-    background: linear-gradient(90deg, var(--card-accent), var(--card-secondary));
-  }
-
-  .project-card-placeholder .project-card-bar {
-    opacity: 0.5;
+    opacity: 0.55;
   }
 
   .project-card-body {
-    padding: 32px;
+    padding: 30px;
     display: flex;
     flex-direction: column;
     flex: 1;
   }
 
-  .project-card-kicker {
-    font-family: var(--card-font-sans);
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--card-accent);
-    margin-bottom: 14px;
-  }
-
-  .project-card-placeholder .project-card-kicker {
-    color: var(--card-ink-muted);
-  }
-
   .project-card-status {
-    font-family: var(--card-font-sans);
+    font-family: var(--font-body), sans-serif;
     font-size: 0.9rem;
-    color: var(--card-ink-muted);
+    color: var(--indigo-muted);
+    margin: 0;
   }
 
   .project-card-title {
-    font-family: var(--card-font-sans);
+    font-family: var(--font-display), serif;
     font-size: 1.5rem;
-    font-weight: 700;
     line-height: 1.25;
-    color: var(--card-ink);
+    color: var(--indigo);
     margin-bottom: 10px;
   }
 
   .project-card-description {
-    font-family: var(--card-font-sans);
-    font-size: 0.9rem;
+    font-family: var(--font-body), sans-serif;
+    font-size: 0.92rem;
     line-height: 1.6;
-    color: var(--card-ink-light);
+    color: var(--indigo-soft);
     margin-bottom: 20px;
   }
 
@@ -155,17 +125,17 @@ const number = String(index + 1).padStart(2, "0");
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-family: var(--card-font-sans);
+    font-family: var(--font-body), sans-serif;
     font-size: 0.8rem;
     font-weight: 600;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: var(--card-accent);
+    color: var(--card-color);
     margin-top: auto;
   }
 
   .project-card-cta svg {
-    transition: transform var(--card-transition-fast);
+    transition: transform 0.25s ease;
   }
 
   a.project-card:hover .project-card-cta svg {

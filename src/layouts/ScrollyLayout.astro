@@ -96,20 +96,10 @@ const canonicalURL = Astro.url?.href || "";
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <script is:inline src="https://d3js.org/d3.v7.min.js"></script>
-
-    <script is:inline>
-      (function () {
-        const theme = localStorage.getItem("scrolly-theme") || "dark";
-        const apply = () =>
-          document.body.classList.toggle("light-theme", theme === "light");
-        if (document.body) apply();
-        else document.addEventListener("DOMContentLoaded", apply);
-      })();
-    </script>
   </head>
   <body
     class={`scrollytelling-theme page-${frontmatter.configId}`}
@@ -152,42 +142,6 @@ const canonicalURL = Astro.url?.href || "";
               ))
             }
           </div>
-          <button
-            id="theme-toggle"
-            class="nav-theme-toggle theme-toggle-btn"
-            aria-label="Toggle theme"
-          >
-            <svg
-              class="sun-icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <circle cx="12" cy="12" r="5"></circle>
-              <line x1="12" y1="1" x2="12" y2="3"></line>
-              <line x1="12" y1="21" x2="12" y2="23"></line>
-              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-              <line x1="18.36" y1="18.36" x2="19.76" y2="19.76"></line>
-              <line x1="1" y1="12" x2="3" y2="12"></line>
-              <line x1="21" y1="12" x2="23" y2="12"></line>
-              <line x1="4.22" y1="19.76" x2="5.64" y2="18.36"></line>
-              <line x1="18.36" y1="5.64" x2="19.76" y2="4.22"></line>
-            </svg>
-            <svg
-              class="moon-icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-          </button>
         </div>
       </div>
     </nav>
@@ -208,6 +162,11 @@ const canonicalURL = Astro.url?.href || "";
         <p class="hero-authors">
           <Fragment set:html={page.hero.authorsHtml} />
         </p>
+        {page.hero.courseHtml && (
+          <p class="hero-course">
+            <Fragment set:html={page.hero.courseHtml} />
+          </p>
+        )}
         <p class="hero-teaser">
           <Fragment set:html={page.hero.teaserHtml} />
         </p>
@@ -290,42 +249,6 @@ const canonicalURL = Astro.url?.href || "";
               }
             </div>
             <div id="mobile-controls">
-              <button
-                class="nav-theme-toggle theme-toggle-btn"
-                aria-label="Toggle theme"
-              >
-                <svg
-                  class="sun-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <circle cx="12" cy="12" r="5"></circle>
-                  <line x1="12" y1="1" x2="12" y2="3"></line>
-                  <line x1="12" y1="21" x2="12" y2="23"></line>
-                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                  <line x1="18.36" y1="18.36" x2="19.76" y2="19.76"></line>
-                  <line x1="1" y1="12" x2="3" y2="12"></line>
-                  <line x1="21" y1="12" x2="23" y2="12"></line>
-                  <line x1="4.22" y1="19.76" x2="5.64" y2="18.36"></line>
-                  <line x1="18.36" y1="5.64" x2="19.76" y2="4.22"></line>
-                </svg>
-                <svg
-                  class="moon-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
-                  ></path>
-                </svg>
-              </button>
               <button id="viz-toggle" aria-label="Toggle visualization">
                 <svg
                   viewBox="0 0 24 24"
@@ -390,15 +313,6 @@ const canonicalURL = Astro.url?.href || "";
       <Fragment set:html={page.footerHtml} />
     </footer>
 
-    <script is:inline>
-      const toggles = document.querySelectorAll(".theme-toggle-btn");
-      toggles.forEach((toggle) => {
-        toggle.addEventListener("click", () => {
-          const isLight = document.body.classList.toggle("light-theme");
-          localStorage.setItem("scrolly-theme", isLight ? "light" : "dark");
-        });
-      });
-    </script>
     <script src="../scrolly/scrolly-entry.ts"></script>
   </body>
 </html>

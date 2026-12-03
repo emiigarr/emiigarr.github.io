@@ -1,46 +1,37 @@
 /* ═══════════════════════════════════════════════
    DESIGN TOKENS
 ═══════════════════════════════════════════════ */
+/*
+  Bingata direction — one committed light "cloth ground" world, matching the
+  rest of the site (see .impeccable/surfaces/home.md). No dark/light toggle:
+  the site settled on one visual world, and My Work inherits it rather than
+  staying independently switchable. --accent-blue/--political-red keep their
+  legacy names (touched by every viz.ts module) but now resolve to the
+  bingata dye colors; per-story overrides in each data file's `theme` block
+  vary which of the three named dye colors leads for that story.
+*/
 :root {
-  --paper: #070A12;
-  --paper-dark: #0E1428;
-  --ink: #F3F6FF;
-  --ink-light: #C6CDEE;
-  --ink-muted: #7E8AB8;
-  --scholarly-blue: #DDE6FF;
-  --accent-blue: #4DE1FF;
-  --political-red: #FF4D9D;
-  --political-red-light: #FF7AB8;
-  --gold: #FFD166;
-  --success-green: #2EE59D;
-  --border: rgba(255, 255, 255, 0.12);
-  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.30);
-  --shadow-md: 0 10px 38px rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 28px 80px rgba(0, 0, 0, 0.55);
+  --paper: #f3ead8;
+  --paper-dark: #e8dcc0;
+  --ink: #1d3e5c;
+  --ink-light: #3d5a78;
+  --ink-muted: rgba(29, 62, 92, 0.62);
+  --scholarly-blue: #1d3e5c;
+  --accent-blue: #1d3e5c;
+  --political-red: #c1543c;
+  --political-red-light: #d97256;
+  --gold: #d9a441;
+  --success-green: #5b7a4f;
+  --border: rgba(29, 62, 92, 0.16);
+  --shadow-sm: 0 2px 8px rgba(29, 41, 51, 0.06);
+  --shadow-md: 0 8px 32px rgba(29, 41, 51, 0.10);
+  --shadow-lg: 0 24px 64px rgba(29, 41, 51, 0.14);
   --radius: 8px;
   --radius-lg: 16px;
-  --font-serif: 'Lora', Georgia, serif;
+  --font-serif: 'Fraunces', Georgia, serif;
   --font-sans: 'Inter', system-ui, sans-serif;
   --transition: 0.8s cubic-bezier(0.77, 0, 0.175, 1);
   --transition-fast: 0.3s ease;
-}
-
-body.light-theme {
-  --paper: #F9F8F5;
-  --paper-dark: #F0EDE7;
-  --ink: #1A1A2E;
-  --ink-light: #4A4A6A;
-  --ink-muted: #8A8AA0;
-  --scholarly-blue: #2C3E50;
-  --accent-blue: #1A5276;
-  --political-red: #C0392B;
-  --political-red-light: #E74C3C;
-  --gold: #D4AC0D;
-  --success-green: #1E8449;
-  --border: rgba(44, 62, 80, 0.12);
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
-  --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.10);
-  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.14);
 }
 
 /* ═══════════════════════════════════════════════
@@ -60,148 +51,32 @@ html {
 }
 
 body.scrollytelling-theme {
-  background:
-    radial-gradient(1200px 700px at 50% -10%, rgba(77, 225, 255, 0.14), transparent 60%),
-    radial-gradient(900px 600px at 90% 10%, rgba(255, 77, 157, 0.12), transparent 55%),
-    var(--paper) !important;
-  color: var(--ink) !important;
-  font-family: var(--font-serif) !important;
-  line-height: 1.75 !important;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  line-height: 1.75;
   /* overflow-x: clip (not hidden) — clip does NOT create a containing block,
      so position:fixed elements (nav, progress-bar) keep working on iOS Safari.
      'hidden' silently breaks fixed positioning on iOS when set on body/html. */
   overflow-x: clip;
 }
 
-body.scrollytelling-theme.light-theme {
-  background: var(--paper) !important;
+.finding-callout {
+  background: color-mix(in srgb, var(--accent-blue) 7%, transparent);
 }
 
-.light-theme .hero-bg {
-  background:
-    radial-gradient(900px 560px at 15% 10%, rgba(26, 82, 118, 0.05), transparent 55%),
-    radial-gradient(800px 520px at 85% 15%, rgba(192, 57, 43, 0.04), transparent 55%),
-    var(--paper);
+.finding-callout.highlight-red {
+  background: color-mix(in srgb, var(--political-red) 7%, transparent);
 }
 
-.light-theme .hero-pattern {
-  background-image:
-    linear-gradient(rgba(26, 82, 118, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(192, 57, 43, 0.05) 1px, transparent 1px);
-}
-
-.light-theme .hero-overlay {
-  background: radial-gradient(circle at center,
-      transparent 0%,
-      color-mix(in srgb, var(--paper) 40%, transparent) 70%,
-      var(--paper) 100%);
-}
-
-.light-theme .hero-stats {
-  background: rgba(240, 237, 231, 0.85);
-}
-
-.light-theme .finding-callout {
-  background: rgba(26, 82, 118, 0.06);
-}
-
-.light-theme .finding-callout.highlight-red {
-  background: rgba(192, 57, 43, 0.06);
-}
-
-.light-theme #mobile-viz-topbar {
-  background: var(--paper-dark);
-  border-bottom-color: var(--border);
-}
-
-.light-theme #mobile-tab-bar {
-  background: var(--paper-dark);
-}
-
-.light-theme .mob-tab.active {
+.mob-tab.active {
   background: var(--paper);
   color: var(--accent-blue);
-}
-
-/* Light Theme Matrix Overrides */
-.light-theme .matrix-cell-rect.not-sig {
-  fill: rgba(0, 0, 0, 0.05);
-}
-
-.light-theme .matrix-cell-text.not-sig {
-  fill: var(--ink-muted);
-}
-
-/* Light Theme Footer Overrides */
-.light-theme #main-footer {
-  background: var(--paper-dark);
-  border-top-color: var(--border);
-}
-
-.light-theme .footer-label {
-  color: var(--ink-muted);
-}
-
-.light-theme .footer-thesis p {
-  color: var(--ink);
-}
-
-.light-theme .footer-meta p {
-  color: var(--ink-light);
-}
-
-.light-theme .footer-meta strong {
-  color: var(--ink);
-}
-
-.light-theme .footer-btn {
-  background: var(--accent-blue);
-  color: white;
-  border-color: var(--accent-blue);
-  box-shadow: 0 4px 12px rgba(26, 82, 118, 0.12);
-}
-
-.light-theme .footer-btn:hover {
-  background: linear-gradient(135deg, var(--accent-blue), var(--political-red));
-  border-color: transparent;
-  color: white;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(26, 82, 118, 0.24);
-}
-
-.light-theme .footer-btn.secondary {
-  border-color: var(--border);
-  color: var(--ink-light);
-}
-
-.light-theme .footer-btn.secondary:hover {
-  background: var(--paper);
-  border-color: var(--accent-blue);
-  color: var(--accent-blue);
-}
-
-.light-theme .footer-bottom {
-  border-top-color: var(--border);
-}
-
-.light-theme .footer-bottom p {
-  color: var(--ink-muted);
-}
-
-/* Light Theme Tooltip Overrides */
-.light-theme .d3-tooltip,
-.light-theme .province-cell .tooltip {
-  background: var(--ink);
-  color: var(--paper);
 }
 
 ::selection {
-  background: var(--accent-blue);
+  background: var(--political-red);
   color: var(--paper);
-}
-
-.light-theme ::selection {
-  color: #fff;
 }
 
 /* ═══════════════════════════════════════════════
@@ -235,13 +110,9 @@ body.scrollytelling-theme.light-theme {
 }
 
 #main-nav.scrolled {
-  background: rgba(7, 10, 18, 0.72);
+  background: rgba(243, 234, 216, 0.95);
   backdrop-filter: blur(12px);
   box-shadow: var(--shadow-sm);
-}
-
-body.light-theme #main-nav.scrolled {
-  background: rgba(249, 248, 245, 0.95);
 }
 
 .nav-inner {
@@ -284,57 +155,6 @@ body.light-theme #main-nav.scrolled {
   transform: scale(1.1);
 }
 
-.nav-theme-toggle {
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  color: var(--scholarly-blue);
-  opacity: 0.6;
-  transition: opacity var(--transition-fast), transform var(--transition-fast);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.35em;
-  height: 1.35em;
-  font-size: 0.875rem;
-  /* Match nav-home-icon proportion */
-}
-
-.nav-theme-toggle svg {
-  width: 100%;
-  height: 100%;
-}
-
-.nav-theme-toggle:hover {
-  opacity: 1;
-  color: var(--accent-blue);
-  transform: scale(1.1);
-}
-
-.nav-theme-toggle .sun-icon {
-  display: block;
-}
-
-.nav-theme-toggle .moon-icon {
-  display: none;
-}
-
-body.light-theme .nav-theme-toggle .sun-icon {
-  display: none;
-}
-
-body.light-theme .nav-theme-toggle .moon-icon {
-  display: block;
-}
-
-.light-theme .nav-dot::after {
-  background: rgba(240, 237, 231, 0.95);
-  color: var(--ink);
-  box-shadow: var(--shadow-sm);
-  border: 1px solid var(--border);
-}
-
 .nav-logo {
   font-family: var(--font-sans);
   font-weight: 600;
@@ -367,8 +187,10 @@ body.light-theme .nav-theme-toggle .moon-icon {
   top: 50%;
   left: 50%;
   transform: translate(-50%, 8px) scale(0.8);
-  background: rgba(0, 0, 0, 0.72);
+  background: var(--paper-dark);
   color: var(--ink);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
   font-family: var(--font-sans);
   font-size: 0.625rem;
   font-weight: 600;
@@ -423,8 +245,8 @@ body.light-theme .nav-theme-toggle .moon-icon {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(900px 560px at 15% 10%, rgba(77, 225, 255, 0.18), transparent 55%),
-    radial-gradient(800px 520px at 85% 15%, rgba(255, 77, 157, 0.16), transparent 55%),
+    radial-gradient(900px 560px at 15% 10%, color-mix(in srgb, var(--accent-blue) 6%, transparent), transparent 55%),
+    radial-gradient(800px 520px at 85% 15%, color-mix(in srgb, var(--political-red) 5%, transparent), transparent 55%),
     var(--paper);
   overflow: hidden;
 }
@@ -434,8 +256,8 @@ body.light-theme .nav-theme-toggle .moon-icon {
   inset: 0;
   opacity: 1;
   background-image:
-    linear-gradient(rgba(77, 225, 255, 0.22) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 77, 157, 0.18) 1px, transparent 1px);
+    linear-gradient(color-mix(in srgb, var(--accent-blue) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--political-red) 6%, transparent) 1px, transparent 1px);
   background-size: 34px 34px;
   background-position: center top;
 }
@@ -468,27 +290,19 @@ body.light-theme .nav-theme-toggle .moon-icon {
 }
 
 .hero-title {
-  font-family: var(--font-sans);
+  font-family: var(--font-serif);
   font-size: clamp(3.5rem, 10vw, 5rem);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.0;
   color: var(--ink);
   margin-bottom: 20px;
   letter-spacing: -0.02em;
 }
 
+/* emphasis via color + weight, not gradient-clipped text */
 .hero-accent {
-  background: linear-gradient(135deg, var(--accent-blue), var(--political-red));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.light-theme .hero-accent {
-  background: linear-gradient(135deg, var(--accent-blue), var(--political-red));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--political-red);
+  font-weight: 800;
 }
 
 .hero-sub {
@@ -505,6 +319,15 @@ body.light-theme .nav-theme-toggle .moon-icon {
   font-style: italic;
   font-size: 0.9rem;
   color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+
+.hero-course {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  opacity: 0.75;
   margin-bottom: 28px;
 }
 
@@ -575,7 +398,7 @@ body.light-theme .nav-theme-toggle .moon-icon {
   grid-template-columns: repeat(4, 1fr);
   width: 100%;
   border-top: 1px solid var(--border);
-  background: rgba(14, 20, 40, 0.72);
+  background: color-mix(in srgb, var(--paper-dark) 90%, transparent);
   backdrop-filter: blur(8px);
 }
 
@@ -673,9 +496,9 @@ body.light-theme .nav-theme-toggle .moon-icon {
 }
 
 .scroll-section h2 {
-  font-family: var(--font-sans);
+  font-family: var(--font-serif);
   font-size: clamp(1.5rem, 2.5vw, 2rem);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--scholarly-blue);
   line-height: 1.25;
   margin-bottom: 20px;
@@ -778,14 +601,12 @@ body.light-theme .nav-theme-toggle .moon-icon {
   color: white;
 }
 
-/* Finding Callout */
+/* Finding Callout — tinted fill signals it, no colored side-border */
 .finding-callout {
   display: flex;
   gap: 16px;
   align-items: flex-start;
-  background: rgba(77, 225, 255, 0.10);
-  border-left: 3px solid var(--accent-blue);
-  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  border-radius: var(--radius-lg);
   padding: 16px 20px;
   margin-top: 20px;
   font-family: var(--font-sans);
@@ -795,8 +616,6 @@ body.light-theme .nav-theme-toggle .moon-icon {
 }
 
 .finding-callout.highlight-red {
-  background: rgba(255, 77, 157, 0.10);
-  border-color: var(--political-red);
   color: var(--political-red);
 }
 
@@ -972,7 +791,7 @@ body.light-theme .nav-theme-toggle .moon-icon {
 }
 
 .matrix-cell-rect.not-sig {
-  fill: rgba(255, 255, 255, 0.08);
+  fill: rgba(29, 41, 51, 0.06);
 }
 
 .matrix-cell-text {
@@ -1051,8 +870,8 @@ body.light-theme .nav-theme-toggle .moon-icon {
   bottom: calc(100% + 6px);
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(0, 0, 0, 0.72);
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
   font-size: 0.65rem;
   padding: 4px 8px;
   border-radius: 4px;
@@ -1070,8 +889,9 @@ body.light-theme .nav-theme-toggle .moon-icon {
    FOOTER
 ═══════════════════════════════════════════════ */
 #main-footer {
-  background: #050814;
+  background: var(--paper-dark);
   color: var(--ink);
+  border-top: 1px solid var(--border);
   padding: 80px 0 40px;
 }
 
@@ -1090,7 +910,7 @@ body.light-theme .nav-theme-toggle .moon-icon {
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--ink-muted);
   margin-bottom: 12px;
 }
 
@@ -1099,20 +919,20 @@ body.light-theme .nav-theme-toggle .moon-icon {
   font-style: italic;
   font-size: 0.95rem;
   line-height: 1.7;
-  color: rgba(255, 255, 255, 0.80);
+  color: var(--ink);
 }
 
 .footer-meta p {
   font-family: var(--font-sans);
   font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.65);
+  color: var(--ink-light);
   line-height: 1.5 !important;
   margin-bottom: 6px !important;
   margin-top: 6px !important;
 }
 
 .footer-meta strong {
-  color: rgba(255, 255, 255, 0.9);
+  color: var(--ink);
 }
 
 .footer-actions {
@@ -1133,39 +953,40 @@ body.light-theme .nav-theme-toggle .moon-icon {
   text-decoration: none;
   text-align: center;
   transition: all var(--transition-fast);
-  background: color-mix(in srgb, var(--accent-blue) 18%, transparent);
-  color: var(--ink);
-  border: 1px solid color-mix(in srgb, var(--accent-blue) 28%, transparent);
+  background: var(--accent-blue);
+  color: var(--paper);
+  border: 1px solid var(--accent-blue);
 }
 
 .footer-btn:hover {
-  background: color-mix(in srgb, var(--accent-blue) 24%, transparent);
-  border-color: color-mix(in srgb, var(--accent-blue) 40%, transparent);
+  background: var(--political-red);
+  border-color: var(--political-red);
   transform: translateY(-1px);
 }
 
 .footer-btn.secondary {
   background: transparent;
-  border-color: rgba(255, 255, 255, 0.3);
-  color: rgba(255, 255, 255, 0.8);
+  border-color: var(--border);
+  color: var(--ink-light);
 }
 
 .footer-btn.secondary:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: white;
+  background: var(--paper);
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
 }
 
 .footer-bottom {
   grid-column: 1 / -1;
   padding-top: 32px;
   margin-top: 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid var(--border);
 }
 
 .footer-bottom p {
   font-family: var(--font-sans);
   font-size: 0.72rem;
-  color: rgba(255, 255, 255, 0.35);
+  color: var(--ink-muted);
   letter-spacing: 0.03em;
 }
 
@@ -1220,8 +1041,8 @@ body.light-theme .nav-theme-toggle .moon-icon {
 ═══════════════════════════════════════════════ */
 .d3-tooltip {
   position: absolute;
-  background: rgba(0, 0, 0, 0.72);
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
   font-family: var(--font-sans);
   font-size: 0.75rem;
   padding: 8px 12px;
@@ -1334,29 +1155,6 @@ body.light-theme .nav-theme-toggle .moon-icon {
     border-left: 1px solid var(--border);
   }
 
-  #mobile-controls .nav-theme-toggle {
-    width: 44px;
-    height: auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0.6;
-    background: transparent;
-    border: none;
-    border-right: 1px solid var(--border);
-    cursor: pointer;
-  }
-
-  #mobile-controls .nav-theme-toggle:hover {
-    opacity: 1;
-    color: var(--accent-blue);
-  }
-
-  #mobile-controls .nav-theme-toggle svg {
-    width: 18px;
-    height: 18px;
-  }
-
   #mobile-tab-bar::-webkit-scrollbar {
     display: none;
   }
@@ -1431,7 +1229,7 @@ body.light-theme .nav-theme-toggle .moon-icon {
 
   #viz-toggle:hover {
     color: var(--accent-blue);
-    background: rgba(26, 82, 118, 0.05);
+    background: color-mix(in srgb, var(--accent-blue) 8%, transparent);
   }
 
   #viz-toggle svg {
@@ -1646,32 +1444,3 @@ body.light-theme .nav-theme-toggle .moon-icon {
   }
 }
 
-/* GOOGLE TRENDS OVERRIDES */
-body.page-google-trends-prediction {
-  background: radial-gradient(1200px 700px at 50% -10%, rgba(230, 126, 34, 0.14), transparent 60%), radial-gradient(900px 600px at 90% 10%, rgba(41, 128, 185, 0.12), transparent 55%), var(--paper) !important;
-}
-
-.page-google-trends-prediction .hero-bg {
-  background: radial-gradient(900px 560px at 15% 10%, rgba(230, 126, 34, 0.18), transparent 55%), radial-gradient(800px 520px at 85% 15%, rgba(41, 128, 185, 0.16), transparent 55%), var(--paper) !important;
-}
-
-.page-google-trends-prediction .hero-pattern {
-  background-image: linear-gradient(rgba(230, 126, 34, 0.22) 1px, transparent 1px), linear-gradient(90deg, rgba(41, 128, 185, 0.18) 1px, transparent 1px) !important;
-}
-
-body.page-google-trends-prediction.light-theme {
-  background: var(--paper) !important;
-}
-
-body.page-google-trends-prediction.light-theme .hero-bg {
-  background: radial-gradient(900px 560px at 15% 10%, rgba(230, 126, 34, 0.05), transparent 55%), radial-gradient(800px 520px at 85% 15%, rgba(41, 128, 185, 0.04), transparent 55%), var(--paper) !important;
-}
-
-body.page-google-trends-prediction.light-theme .hero-pattern {
-  background-image: linear-gradient(rgba(230, 126, 34, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(41, 128, 185, 0.05) 1px, transparent 1px) !important;
-}
-
-/* Make section headers distinct for Google Trends */
-body.page-google-trends-prediction .scroll-section h2 {
-  color: var(--accent-blue) !important;
-}

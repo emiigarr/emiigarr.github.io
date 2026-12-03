@@ -1,0 +1,26 @@
+---
+import ProjectDetailLayout from '../../layouts/ProjectDetailLayout.astro';
+import ProjectVideoSlot from '../../components/projects/ProjectVideoSlot.astro';
+import { creativeProjects } from '../../data/creative-projects';
+
+const project = creativeProjects.find((p) => p.slug === 'point-cloud')!;
+
+// TouchDesigner can't run in the browser, so this page shows a screen
+// recording (converted from the original HEVC .mov to H.264, 1280x692).
+---
+
+<ProjectDetailLayout
+  title={project.title}
+  tagline={project.tagline}
+  summary={project.summary}
+  stack={project.stack}
+  accent={project.accent}
+  secondary={project.secondary}
+  index={4}
+>
+  <ProjectVideoSlot
+    src="/creative-projects/point-cloud/demo.mp4"
+    poster="/creative-projects/point-cloud/poster.jpg"
+    aspectRatio="1280 / 692"
+  />
+</ProjectDetailLayout>

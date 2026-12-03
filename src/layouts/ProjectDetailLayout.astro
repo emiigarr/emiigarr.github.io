@@ -11,22 +11,26 @@ interface Props {
   accent: string;
   secondary: string;
   index: number;
+  section?: string;
+  backHref?: string;
+  backLabel?: string;
 }
 
-const { title, tagline, summary, stack, accent, secondary, index } = Astro.props;
-const number = String(index + 1).padStart(2, "0");
+const {
+  title,
+  tagline,
+  summary,
+  stack,
+  section = 'Creative Projects',
+  backHref = '/creative-projects',
+  backLabel = 'All Creative Projects',
+} = Astro.props;
 ---
 
 <html lang="en">
   <head>
-    <BaseHead title={`${title} — Creative Projects`} description={tagline} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <style define:vars={{ accent, secondary }}>
+    <BaseHead title={`${title} — ${section}`} description={tagline} />
+    <style>
       main {
         width: 800px;
         max-width: calc(100% - 2em);
@@ -36,50 +40,32 @@ const number = String(index + 1).padStart(2, "0");
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        font-family: 'Inter', system-ui, sans-serif;
+        font-family: var(--font-body), sans-serif;
         font-size: 0.85rem;
         font-weight: 600;
-        color: rgb(var(--gray));
+        color: var(--indigo-muted);
         text-decoration: none;
         margin-bottom: 1.5em;
       }
 
       .back-link:hover {
-        color: var(--accent);
-      }
-
-      .project-kicker {
-        font-family: 'Inter', system-ui, sans-serif;
-        font-size: 0.72rem;
-        font-weight: 700;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: var(--accent);
-        margin-bottom: 10px;
-      }
-
-      .project-header .bar {
-        height: 5px;
-        width: 60px;
-        border-radius: 999px;
-        background: linear-gradient(90deg, var(--accent), var(--secondary));
-        margin-bottom: 18px;
+        color: var(--persimmon);
       }
 
       .project-tagline {
         font-size: 1.15rem;
-        color: rgb(var(--gray-dark));
+        color: var(--indigo-soft);
         max-width: 640px;
       }
 
       .project-stack {
         display: inline-block;
-        font-family: 'Inter', system-ui, sans-serif;
+        font-family: var(--font-body), sans-serif;
         font-size: 0.75rem;
         font-weight: 600;
         letter-spacing: 0.02em;
-        color: rgb(var(--gray));
-        background: rgba(var(--gray-light), 0.6);
+        color: var(--indigo);
+        background: var(--cloth-deep);
         border-radius: 999px;
         padding: 6px 14px;
         margin: 1em 0 1.5em;
@@ -93,17 +79,15 @@ const number = String(index + 1).padStart(2, "0");
   <body>
     <Header />
     <main>
-      <a class="back-link" href="/creative-projects">
+      <a class="back-link" href={backHref}>
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <line x1="19" y1="12" x2="5" y2="12"></line>
           <polyline points="12 19 5 12 12 5"></polyline>
         </svg>
-        All Creative Projects
+        {backLabel}
       </a>
 
-      <div class="project-header">
-        <div class="bar"></div>
-        <div class="project-kicker">Project {number}</div>
+      <div class="project-header dye-panel">
         <h1>{title}</h1>
         <p class="project-tagline">{tagline}</p>
         <span class="project-stack">{stack}</span>

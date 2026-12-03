@@ -7,20 +7,23 @@ interface Props {
   src?: string;
   poster?: string;
   label?: string;
+  // Defaults to 16:10; pass the recording's own ratio (e.g. "1 / 1") so it
+  // isn't cropped.
+  aspectRatio?: string;
 }
 
-const { src, poster, label = "Demo video coming soon" } = Astro.props;
+const { src, poster, label = "Demo video coming soon", aspectRatio = "16 / 10" } = Astro.props;
 ---
 
 {
   src ? (
-    <div class="video-slot">
-      <video controls poster={poster} preload="metadata">
+    <div class="video-slot" style={`aspect-ratio: ${aspectRatio};`}>
+      <video controls playsinline poster={poster} preload="metadata">
         <source src={src} />
       </video>
     </div>
   ) : (
-    <div class="video-slot video-slot-placeholder">
+    <div class="video-slot video-slot-placeholder" style={`aspect-ratio: ${aspectRatio};`}>
       <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
         <polygon points="23 7 16 12 23 17 23 7" />
         <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />

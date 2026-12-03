@@ -76,6 +76,7 @@ async function initViz(panelEl: HTMLElement) {
     dumbbell: () => import("./viz/dumbbell"),
     geomercator: () => import("./viz/geomercator"),
     uncertaintybar: () => import("./viz/uncertaintybar"),
+    combo: () => import("./viz/combo"),
   };
 
   const load = loaders[vizKey];
@@ -96,6 +97,7 @@ async function initViz(panelEl: HTMLElement) {
   if (vizKey === "dumbbell" && mount.svg) return render({ mountEl: mount.svg, props });
   if (vizKey === "geomercator" && mount.svg) return render({ mountEl: mount.svg, props });
   if (vizKey === "uncertaintybar" && mount.svg) return render({ mountEl: mount.svg, legendEl: mount.legend, props });
+  if (vizKey === "combo" && mount.svg) return render({ mountEl: mount.svg, legendEl: mount.legend, props });
 }
 
 function switchViz(nextVizId: string) {

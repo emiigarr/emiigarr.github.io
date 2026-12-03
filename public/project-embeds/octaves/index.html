@@ -3,20 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AR Mathmagic Pythagorean String</title>
-    
+    <title>Pythagoras' String</title>
+
     <link rel="stylesheet" href="style.css">
 
     <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tone@14.8.49/build/Tone.js" crossorigin="anonymous"></script>
 </head>
 <body>
 
     <div id="ui-layer">
+        <div id="intro-blurb">
+            🎻 Inspired by the Pythagoras scene in Disney's <em>Donald in Mathmagic Land</em> (1959) —
+            a single string, divided into simple fractions, is the origin of the musical scale we still use today.
+        </div>
+
         <button id="startBtn">Click to Begin!</button>
         <div id="status" class="ui-text">Waiting to start...</div>
+
+        <div id="instructions">
+            One hand <strong>frets</strong> the string — pinch your thumb and finger together, then slide along
+            the string to pick a fraction. Your other hand <strong>plucks</strong> — swipe it across the string
+            to play the note.
+        </div>
+
+        <ul id="legend-list"></ul>
     </div>
 
     <video id="webcam" autoplay playsinline></video>

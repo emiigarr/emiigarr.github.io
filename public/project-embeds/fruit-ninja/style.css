@@ -1,4 +1,47 @@
-body{margin:0;overflow:hidden;}
+body{margin:0;overflow:hidden;font-family:sans-serif;}
 #webcam{position:fixed;top:0;left:0;width:100vw;height:100vh;object-fit:cover;transform:scaleX(-1);z-index:1;}
 #hud{position:fixed;top:0;left:0;z-index:3;}
 #game{position:fixed;top:0;left:0;z-index:2;}
+
+#start-overlay{
+  position:fixed;top:0;left:0;width:100vw;height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(0,0,0,0.75);
+  z-index:10;
+}
+
+#start-panel{
+  text-align:center;
+  color:#fff;
+  padding:32px 40px;
+  max-width:420px;
+}
+
+#start-panel h1{
+  margin:0 0 12px;
+  font-size:2rem;
+}
+
+#start-panel p{
+  margin:0 0 24px;
+  color:#ddd;
+  font-size:0.95rem;
+  line-height:1.5;
+}
+
+#start-btn{
+  padding:14px 28px;
+  font-size:1.15rem;
+  font-weight:bold;
+  cursor:pointer;
+  background:#ff3355;
+  color:#fff;
+  border:none;
+  border-radius:8px;
+  transition:background-color 0.2s;
+}
+
+#start-btn:hover{
+  background:#ffcc00;
+  color:#111;
+}

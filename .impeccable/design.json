@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-09-08T06:50:00Z",
+  "title": "Design System: Emina Garcia — Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "indigo-dye": {
+        "role": "primary",
+        "displayName": "Indigo Dye",
+        "canonical": "#1D3E5C",
+        "tonalRamp": ["#0B1620", "#142A3F", "#1D3E5C", "#3D5A78", "#6D89A3", "#9CB3C6", "#C9D8E3", "#EFF4F8"]
+      },
+      "persimmon-dye": {
+        "role": "secondary",
+        "displayName": "Persimmon Dye",
+        "canonical": "#C1543C",
+        "tonalRamp": ["#3D1710", "#6B2A1D", "#9C4230", "#C1543C", "#D97256", "#E89A85", "#F2C2B4", "#FBE7DF"]
+      },
+      "ochre-dye": {
+        "role": "tertiary",
+        "displayName": "Ochre Dye",
+        "canonical": "#D9A441",
+        "tonalRamp": ["#3D2C0C", "#6B4E16", "#A97B28", "#D9A441", "#E5BC6E", "#EFD49E", "#F7E8C9", "#FCF6EA"]
+      },
+      "cloth-ground": {
+        "role": "neutral",
+        "displayName": "Cloth Ground",
+        "canonical": "#F3EAD8",
+        "tonalRamp": ["#2B241A", "#5C4F38", "#8C7A57", "#B7A57E", "#D3C3A0", "#E8DCC0", "#F3EAD8", "#FBF7EF"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display (Fraunces)", "purpose": "Site-wide headings, dye-panel titles, project-card titles, footer report titles." },
+      "displayLarge": { "displayName": "Display Large (Fraunces)", "purpose": "My Work hero titles — the same Fraunces display face as every other heading, scaled up for a full-viewport hero." },
+      "body": { "displayName": "Body (Inter)", "purpose": "Running paragraph text site-wide." },
+      "bodySerif": { "displayName": "Body Serif (Fraunces italic)", "purpose": "My Work hero teaser/byline copy, blockquote body text." },
+      "label": { "displayName": "Label (Inter, uppercase)", "purpose": "Nav logo, viz-panel titles, hero eyebrow label, chart legends." }
+    },
+    "shadows": [
+      { "name": "sm", "value": "0 2px 8px rgba(29, 41, 51, 0.06)", "purpose": "Nav-dot tooltips, scrolled nav bar." },
+      { "name": "md", "value": "0 8px 32px rgba(29, 41, 51, 0.10)", "purpose": "Reserved for larger lifted surfaces; not currently used at rest." },
+      { "name": "lg", "value": "0 24px 64px rgba(29, 41, 51, 0.14)", "purpose": "Reserved for the largest lifted surfaces." },
+      { "name": "hover-lift", "value": "0 10px 28px rgba(29, 41, 51, 0.12)", "purpose": "Project-card hover state." }
+    ],
+    "motion": [
+      { "name": "transition-fast", "value": "0.3s ease", "purpose": "Default hover/focus state transitions (nav, links, cards)." },
+      { "name": "transition-scroll", "value": "0.8s cubic-bezier(0.77, 0, 0.175, 1)", "purpose": "My Work viz-panel cross-fade between sections on scroll." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "720px" },
+      { "name": "lg", "value": "900px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Dye Panel",
+      "kind": "custom",
+      "refersTo": "dye-panel",
+      "description": "The direction's structural signature: a bordered cloth frame with persimmon/ochre registration marks at opposite corners. Used for the Home hero intro and About's title block.",
+      "html": "<div class=\"ds-dye-panel\"><h1>Hi, I'm Emina!</h1><p>Framed content sits as the undyed reserve at full legibility.</p></div>",
+      "css": ".ds-dye-panel { position: relative; border: 1.5px solid #1D3E5C; background: #F3EAD8; color: #1D3E5C; padding: clamp(1.75rem, 4vw, 3.5rem); } .ds-dye-panel::before, .ds-dye-panel::after { content: \"\"; position: absolute; width: 13px; height: 13px; pointer-events: none; } .ds-dye-panel::before { top: -6.5px; left: -6.5px; background: linear-gradient(#C1543C, #C1543C) center / 13px 2px no-repeat, linear-gradient(#C1543C, #C1543C) center / 2px 13px no-repeat; } .ds-dye-panel::after { bottom: -6.5px; right: -6.5px; background: linear-gradient(#D9A441, #D9A441) center / 13px 2px no-repeat, linear-gradient(#D9A441, #D9A441) center / 2px 13px no-repeat; }"
+    },
+    {
+      "name": "Project Card",
+      "kind": "card",
+      "refersTo": "project-card",
+      "description": "Creative Projects grid card: sharp-cornered cloth panel with a single rotated-color registration mark and an underline-style hover affordance.",
+      "html": "<a class=\"ds-project-card\" href=\"#\"><div class=\"ds-project-card-body\"><h2 class=\"ds-project-card-title\">Chemical Bonding</h2><p class=\"ds-project-card-desc\">A webcam hand-tracking simulation grounded in real Lennard-Jones physics.</p><span class=\"ds-project-card-cta\">Open project<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line><polyline points=\"12 5 19 12 12 19\"></polyline></svg></span></div></a>",
+      "css": ".ds-project-card { display: block; position: relative; background: #F3EAD8; border: 1.5px solid #1D3E5C; text-decoration: none; color: inherit; min-height: 180px; transition: transform 0.25s ease, box-shadow 0.25s ease; } .ds-project-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(29, 41, 51, 0.12); } .ds-project-card::before { content: \"\"; position: absolute; top: -6.5px; left: -6.5px; width: 13px; height: 13px; background: linear-gradient(#C1543C, #C1543C) center / 13px 2px no-repeat, linear-gradient(#C1543C, #C1543C) center / 2px 13px no-repeat; } .ds-project-card-body { padding: 30px; display: flex; flex-direction: column; } .ds-project-card-title { font-family: 'Fraunces', serif; font-size: 1.5rem; line-height: 1.25; color: #1D3E5C; margin-bottom: 10px; } .ds-project-card-desc { font-family: 'Inter', sans-serif; font-size: 0.92rem; line-height: 1.6; color: #3D5A78; margin-bottom: 20px; } .ds-project-card-cta { display: inline-flex; align-items: center; gap: 8px; font-family: 'Inter', sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #C1543C; margin-top: auto; } .ds-project-card-cta svg { transition: transform 0.25s ease; } .ds-project-card:hover .ds-project-card-cta svg { transform: translateX(4px); }"
+    },
+    {
+      "name": "Hero CTA Button",
+      "kind": "button",
+      "refersTo": "button-cta",
+      "description": "My Work's scroll-to-begin affordance: a circular ghost button that fills solid persimmon on hover.",
+      "html": "<a class=\"ds-hero-cta\" href=\"#\" aria-label=\"Begin\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><polyline points=\"19 12 12 19 5 12\"></polyline></svg></a>",
+      "css": ".ds-hero-cta { display: inline-flex; align-items: center; justify-content: center; background: transparent; border: 1.5px solid #1D3E5C; color: #1D3E5C; width: 52px; height: 52px; border-radius: 50%; text-decoration: none; transition: all 0.3s ease; } .ds-hero-cta:hover, .ds-hero-cta:focus-visible { background: #C1543C; border-color: #C1543C; color: #F3EAD8; transform: translateY(-2px); } .ds-hero-cta:focus-visible { outline: 2px solid #C1543C; outline-offset: 2px; }"
+    },
+    {
+      "name": "Nav Dot",
+      "kind": "nav",
+      "refersTo": "nav-dot",
+      "description": "My Work's per-section scroll indicator: a small filled dot that scales up and turns persimmon when its section is active, with a cloth-deep tooltip label on hover.",
+      "html": "<a href=\"#\" class=\"ds-nav-dot ds-nav-dot-active\" data-label=\"The Findings\"></a>",
+      "css": ".ds-nav-dot { display: block; width: 8px; height: 8px; border-radius: 50%; background: rgba(29, 62, 92, 0.62); opacity: 0.4; position: relative; transition: all 0.3s ease; } .ds-nav-dot::after { content: attr(data-label); position: absolute; top: 50%; left: 50%; transform: translate(-50%, 8px) scale(0.8); background: #E8DCC0; color: #1D3E5C; border: 1px solid rgba(29, 62, 92, 0.16); box-shadow: 0 2px 8px rgba(29, 41, 51, 0.06); font-family: 'Inter', sans-serif; font-size: 0.625rem; font-weight: 600; padding: 2px 6px; border-radius: 3px; white-space: nowrap; opacity: 0; margin-top: 12px; transition: all 0.3s ease; } .ds-nav-dot:hover { opacity: 1; background: #1D3E5C; transform: scale(1.4); } .ds-nav-dot:hover::after { opacity: 1; transform: translate(-50%, 8px) scale(1); } .ds-nav-dot-active { opacity: 1; background: #C1543C; transform: scale(1.3); }"
+    },
+    {
+      "name": "Header Link",
+      "kind": "nav",
+      "refersTo": "header-link",
+      "description": "Primary site nav link: no border or fill at rest, marked active by a short persimmon underline rather than a full border-bottom.",
+      "html": "<a href=\"#\" class=\"ds-header-link ds-header-link-active\">My Work</a>",
+      "css": ".ds-header-link { display: inline-block; position: relative; padding: 1.3em 0.6em; color: #3D5A78; text-decoration: none; font-family: 'Inter', sans-serif; font-size: 0.95em; } .ds-header-link-active { font-weight: 600; color: #1D3E5C; } .ds-header-link-active::after { content: \"\"; position: absolute; left: 0.6em; right: 0.6em; bottom: 0.75em; height: 2.5px; background: #C1543C; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Bingata Dawn",
+    "overview": "Bingata is Ryukyuan (Okinawan) resist-dyeing: vivid color painted onto a light, undyed cloth ground, never a dark field with color glowing on top of it. This system takes that literally as interface structure, not as surface decoration bolted onto an otherwise generic layout. The page itself is the cloth: a warm, pale ground carries dense indigo ink text, and only two accent dyes, persimmon and ochre, are allowed to interrupt it, and only in specific, repeated places. A recurring two-bar crosshair mark, borrowed from real hand-block print registration marks, stands in for the resist-dyed panel border wherever content needs a frame. Nothing here is a generic \"Asian-inspired\" pattern substitute; the palette, the panel border, and the corner mark are the direction's real, load-bearing vocabulary, confirmed by Emina directly as her own heritage rather than a decorative theme.\n\nThe voice is restrained and confident: color is spent deliberately across the whole system rather than repeated for its own sake, and the two content halves it serves, rigorous research storytelling in \"My Work\" and playful technical creative-coding, are both treated as equally real craft, never a generic-corporate-portfolio contrast. Typography carries one consistent hierarchy everywhere: Fraunces for every heading, from the smallest h5 to My Work's full-viewport hero titles, and Inter for everything read at body density, running text, chart labels, and interface chrome alike.",
+    "keyCharacteristics": [
+      "One committed light \"cloth ground\" world — no dark-mode variant, no light/dark toggle.",
+      "Three dye colors only: indigo (ink), persimmon (primary accent), ochre (secondary accent).",
+      "A crosshair registration mark, not a border-left/border-right accent, is the only accepted corner treatment.",
+      "Sharp, unrounded corners on structural containers; roundness is reserved for circular interactive marks and My Work's chart-panel chrome.",
+      "Flat at rest; neutral, ink-tinted shadow only as a response to hover or scroll."
+    ],
+    "rules": [
+      { "name": "The Ochre Reserve Rule", "body": "Ochre never carries running text or a link color; it only ever appears in registration marks, accent pairings, and rotation. Indigo and persimmon are the only two colors a reader actually reads text in.", "section": "colors" },
+      { "name": "The One Ink Rule", "body": "There is exactly one text/heading color (indigo) and exactly one accent color for interactive elements (persimmon) anywhere prose or navigation appears. A new component reaches for indigo-dye-soft or indigo-dye-muted for de-emphasis, never a new gray.", "section": "colors" },
+      { "name": "The No-Kicker Rule", "body": "No small label sits above a heading as a decorative eyebrow. Uppercase labels appear only as real interface chrome — nav, chart titles, legends — never as headline decoration.", "section": "typography" },
+      { "name": "The One Heading Face Rule", "body": "Every heading on the site, h1-h6 and My Work's hero titles alike, sets in Fraunces. No section gets its own display face; a section that needs a different register scales the same Display token up or down rather than swapping families.", "section": "typography" },
+      { "name": "The Flat-By-Default Rule", "body": "Surfaces sit flat at rest with no ambient shadow. A shadow appears only as a response to hover or scroll state, and it is always neutral (ink-tinted black), never a colored glow.", "section": "elevation" },
+      { "name": "The Registration Mark Rule", "body": "A framed element's corner treatment is always the two-bar crosshair mark built from layered CSS gradients, never a border-left/border-right accent bar. The mark is a printing registration cue borrowed from real hand-block dye printing, not a decorative highlight.", "section": "shapes" },
+      { "name": "The Cloth-Panel Rule", "body": "Structural containers (dye-panels, project cards, the header) keep sharp corners. Radius is reserved for circular marks and My Work's chart-panel chrome — it never appears on a cloth panel.", "section": "shapes" }
+    ],
+    "dos": [
+      "Do keep indigo (#1D3E5C) as the single body-text and heading ink color everywhere; use indigo-dye-soft or indigo-dye-muted for de-emphasis, never a new gray.",
+      "Do build any new \"framed\" content block as a .dye-panel: 1.5px indigo border, cloth-ground background, persimmon + ochre crosshair marks at opposite corners.",
+      "Do reserve ochre for accent marks and rotation only — never as running text or a link color.",
+      "Do let each My Work story reassign which two of the three dye colors lead (accent/secondary) — never introduce a fourth hue into a story.",
+      "Do keep shadows neutral and ink-tinted (rgba(29, 41, 51, …)), appearing only in response to hover or scroll.",
+      "Do set every heading, including My Work's hero titles and in-body section headings, in Fraunces — scale the Display token up for a bigger moment rather than switching to Inter."
+    ],
+    "donts": [
+      "Don't add gradient text or gradient-clipped headings — resolved once already at .hero-accent, which reads in plain persimmon + weight instead.",
+      "Don't add a colored border-left/border-right \"side-tab\" accent to any card or callout — the crosshair registration mark is the only accepted corner treatment; a detector pass already caught and removed this once.",
+      "Don't reintroduce a dark-theme variant or a light/dark toggle — this is one committed light \"cloth ground\" world; the old toggle was removed from My Work for this reason.",
+      "Don't round the corners of structural panels (dye-panel, project-card, header) — sharp corners are the norm; radius is reserved for circular marks and My Work's chart-panel chrome.",
+      "Don't place a kicker/eyebrow label above a heading — uppercase labels only appear as real interface chrome (nav, chart titles), never as headline decoration."
+    ]
+  }
+}

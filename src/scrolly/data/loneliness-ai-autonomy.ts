@@ -7,18 +7,17 @@ export const config = {
     homeNavUrl: "/",
   },
   theme: {
-    accent: "#6C63FF",
-    secondary: "#E8604F",
-    paper: "#040404",
-    paperDark: "#050610",
-    ink: "#F3F1FF",
+    // bingata dye pair: indigo leads, persimmon highlights findings
+    accent: "#1D3E5C",
+    secondary: "#C1543C",
   },
   hero: {
     label: "Original Research",
     titleHtml: 'Loneliness in a Digital World',
     subtitleHtml:
       "Digital Media and AI inventions effects on Cognitive Autonomy for Lonely Individuals",
-    authorsHtml: "Emina Garcia &middot; EDUC 326 Advanced Regression Analysis &middot; Spring 2026",
+    authorsHtml: "Emina Garcia",
+    courseHtml: "EDUC 326 Advanced Regression Analysis &middot; Spring 2026",
     teaserHtml:
       "Social media used to be credited for the loneliness pandemic. However, the expansion of AI afffordances has introduced a new variable and question to the equation: How do these elements affect our cognitive autonomy?",
     ctaHref: "#section-hook",
@@ -123,7 +122,7 @@ export const config = {
             { from: "emo", to: "cog", sig: false, coef: "H4" },
           ],
           legend: {
-            items: [{ label: "Hypothesized path — untested", color: "var(--ink-muted)", dashed: true }],
+            items: [{ label: "Hypothesized path (untested)", color: "var(--ink-muted)", dashed: true }],
           },
         },
       },
@@ -213,7 +212,7 @@ export const config = {
         title: "Five Forces Converging on Cognitive Autonomy",
         mount: "svg",
         captionHtml:
-          "Two of these forces came from the original hypotheses. Three emerged from the data — and one reversed the expected direction entirely.",
+          "Two of these forces came from the original hypotheses. Three emerged from the data, and one reversed the expected direction entirely.",
         props: {
           centers: [{ id: "cog", label: "Cognitive\nAutonomy", dx: 0, dy: 10, r: 62, color: "#8A2E2E" }],
           vars: [
@@ -239,7 +238,7 @@ export const config = {
       </div>
       <div class="footer-meta">
         <p><strong>Research by:</strong> Emina Garcia</p>
-        <p><strong>Course:</strong> EDUC 326, Advanced Regression Analysis — Stanford University, Spring 2026</p>
+        <p><strong>Course:</strong> EDUC 326, Advanced Regression Analysis, Stanford University, Spring 2026</p>
       </div>
       <div class="footer-bottom">
         <p>Key sources: Office of the Surgeon General (2023) · WHO Commission on Social Connection (2025) · Cheng et al., <em>Science</em> (2026) · Gerlich, <em>Societies</em> (2025) · Zhang et al. (2025) · Cohen et al. (1985)</p>

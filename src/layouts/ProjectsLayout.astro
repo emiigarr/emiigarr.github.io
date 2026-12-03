@@ -18,12 +18,6 @@ const { title, description, intro, projects } = Astro.props;
 <html lang="en">
   <head>
     <BaseHead title={title} description={description} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
     <style>
       main {
         width: 1160px;
@@ -31,19 +25,20 @@ const { title, description, intro, projects } = Astro.props;
       }
 
       .project-intro h1 {
-        margin-bottom: 0.3em;
+        margin-bottom: 0.4em;
       }
 
       .project-intro p {
-        color: rgb(var(--gray));
+        color: var(--indigo-soft);
         max-width: 640px;
+        font-size: 1.05rem;
       }
 
       .project-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: 32px;
-        margin-top: 2em;
+        gap: 28px;
+        margin-top: 2.5em;
       }
 
       @media (max-width: 900px) {
