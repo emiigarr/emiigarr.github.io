@@ -43,7 +43,7 @@ export default function renderSEM({ mountEl, props }: SemArgs) {
   ];
 
   const nodes = (props?.nodes || fallbackNodes) as Array<{ id: string; label: string; x: number; y: number; w: number; h: number; color: string }>;
-  type PathSpec = { from: string; to: string; sig: boolean; coef: string; stage?: number; toSide?: "left" | "top" | "bottom"; fromSide?: "right" | "bottom" };
+  type PathSpec = { from: string; to: string; sig: boolean; coef: string; stage?: number; toSide?: "left" | "top" | "bottom"; fromSide?: "right" | "bottom"; dotted?: boolean };
   const allPaths = (props?.paths || fallbackPaths) as PathSpec[];
   // Staged reveal: when props.stage is set, paths of that stage are drawn
   // live (animated, full color); earlier stages are shown at once but dimmed
@@ -53,9 +53,9 @@ export default function renderSEM({ mountEl, props }: SemArgs) {
   const paths = allPaths.filter((p) => stage === undefined || (p.stage ?? stage) <= stage);
   const legendRaw = props?.legend as
     | { sigLabel: string; insigLabel: string }
-    | { items: Array<{ label: string; color: string; dashed?: boolean }> }
+    | { items: Array<{ label: string; color: string; dashed?: boolean; dotted?: boolean }> }
     | undefined;
-  const legendItems: Array<{ label: string; color: string; dashed?: boolean }> =
+  const legendItems: Array<{ label: string; color: string; dashed?: boolean; dotted?: boolean }> =
     legendRaw && "items" in legendRaw
       ? legendRaw.items
       : [
@@ -159,6 +159,16 @@ export default function renderSEM({ mountEl, props }: SemArgs) {
       path.attr("stroke-dasharray", n > 1 ? `${dash},${Math.max(gap, 0)}` : "none");
     }
 
+    // Dotted: a path that's part of the model but wasn't hypothesized
+    // (e.g. a predictor added later), kept visually distinct from dashes.
+    if (p.dotted) {
+      path
+        .attr("stroke", "var(--ink-muted)")
+        .attr("stroke-width", 2)
+        .attr("stroke-linecap", "round")
+        .attr("stroke-dasharray", "0.1,5");
+    }
+
     const arrow = layer
       .append("polygon")
       .attr("points", arrowPoints)
@@ -250,7 +260,7 @@ export default function renderSEM({ mountEl, props }: SemArgs) {
 
   let legendX = 10;
   legendItems.forEach((item) => {
-    if (item.dashed) {
+    if (item.dashed || item.dotted) {
       svg
         .append("line")
         .attr("x1", legendX)
@@ -258,8 +268,9 @@ export default function renderSEM({ mountEl, props }: SemArgs) {
         .attr("y1", H - 18)
         .attr("y2", H - 18)
         .attr("stroke", item.color)
-        .attr("stroke-dasharray", "4,3")
-        .attr("stroke-width", 1.5);
+        .attr("stroke-dasharray", item.dotted ? "0.1,5" : "4,3")
+        .attr("stroke-linecap", item.dotted ? "round" : "butt")
+        .attr("stroke-width", item.dotted ? 2 : 1.5);
       legendX += 26;
     } else {
       svg.append("circle").attr("cx", legendX + 5).attr("cy", H - 18).attr("r", 5).attr("fill", item.color);
@@ -271,7 +282,7 @@ export default function renderSEM({ mountEl, props }: SemArgs) {
       .attr("y", H - 14)
       .style("font-size", "12px")
       .style("font-family", "Inter,sans-serif")
-      .attr("fill", item.dashed ? "var(--ink-muted)" : "var(--scholarly-blue)")
+      .attr("fill", item.dashed || item.dotted ? "var(--ink-muted)" : "var(--scholarly-blue)")
       .text(item.label);
     const w = (label.node() as SVGTextElement)?.getBBox?.().width || item.label.length * 5.5;
     legendX += w + 32;

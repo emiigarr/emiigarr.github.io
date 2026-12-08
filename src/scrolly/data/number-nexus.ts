@@ -182,7 +182,7 @@ export const config = {
         title: "Did Spatial Audio Actually Help? (Multimodal Group, n=7)",
         mount: "svg",
         captionHtml:
-          "Most Multimodal participants rated the spatial audio cue as unhelpful, but a meaningful minority (3 of 7) said it helped them anchor digits to locations.",
+          "Most Multimodal participants (5 of 7) rated the spatial audio cue as unhelpful; one was neutral and one found it somewhat helpful.",
         props: {
           unit: "",
           yDomain: [0, 4],

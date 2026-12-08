@@ -52,7 +52,7 @@ export const config = {
   },
   hero: {
     label: "Original Research",
-    titleHtml: 'Indepdent Thinking in a Digital World',
+    titleHtml: 'Independent Thinking in a Digital World',
     subtitleHtml:
       "Digital Media and AI effects on Cognitive Autonomy for Lonely Individuals",
     authorsHtml: "Emina Garcia",
@@ -148,7 +148,7 @@ export const config = {
         props: {
           nodes: [node("isel"), node("sm"), node("lon"), node("trust"), node("emo", "Emotional\nConnection to AI"), node("cog")],
           paths: [
-            { from: "isel", to: "lon", sig: false, coef: "", toSide: "top" as const },
+            { from: "isel", to: "lon", sig: false, coef: "", toSide: "top" as const, dotted: true },
             { from: "sm", to: "lon", sig: false, coef: "H1" },
             { from: "lon", to: "trust", sig: false, coef: "H2" },
             { from: "lon", to: "emo", sig: false, coef: "H3" },
@@ -156,7 +156,10 @@ export const config = {
             { from: "emo", to: "cog", sig: false, coef: "H4" },
           ],
           legend: {
-            items: [{ label: "Hypothesized path (untested)", color: "var(--ink-muted)", dashed: true }],
+            items: [
+              { label: "Hypothesized path (untested)", color: "var(--ink-muted)", dashed: true },
+              { label: "Added to the model (not hypothesized)", color: "var(--ink-muted)", dotted: true },
+            ],
           },
         },
       },
