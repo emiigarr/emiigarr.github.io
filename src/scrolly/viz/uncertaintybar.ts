@@ -109,95 +109,136 @@ export default function renderUncertaintyBar({ mountEl, legendEl, props }: Uncer
     grad.append("stop").attr("offset", "100%").attr("stop-color", s.color).attr("stop-opacity", 0.95);
   });
 
-  let delay = 0;
-  categories.forEach((cat) => {
-    series.forEach((s) => {
-      const cell = data[cat]?.[s.key];
-      if (!cell) return;
+  // Marks live in their own layer so region toggles can re-join them without
+  // touching the axes. The y scale is fixed (computed from every series above)
+  // so bar heights stay comparable whichever regions are showing.
+  const barsLayer = svg.append("g").attr("class", "ub-bars");
+  const seriesByKey = new Map(series.map((s) => [s.key, s]));
+  const visible = new Set(series.map((s) => s.key));
 
-      const bx = (x0(cat) || 0) + (x1(s.key) || 0);
-      const bw = x1.bandwidth();
-      const barTop = y(cell.value);
+  type Cell = { id: string; cat: string; s: SeriesSpec; v: CellValue };
 
-      svg
-        .append("rect")
-        .attr("x", bx)
-        .attr("y", iH)
-        .attr("width", bw)
-        .attr("height", 0)
-        .attr("fill", `url(#ub-grad-${s.key})`)
-        .attr("rx", 3)
-        .transition()
-        .delay(delay)
-        .duration(650)
-        .ease(d3.easeCubicOut)
-        .attr("y", barTop)
-        .attr("height", iH - barTop);
+  const drawBars = (animate: "intro" | "toggle") => {
+    const keys = series.map((s) => s.key).filter((k) => visible.has(k));
+    x1.domain(keys);
+    const bw = x1.bandwidth();
+    const cells: Cell[] = [];
+    categories.forEach((cat) =>
+      keys.forEach((k) => {
+        const v = data[cat]?.[k];
+        if (v) cells.push({ id: `${cat}|${k}`, cat, s: seriesByKey.get(k)!, v });
+      }),
+    );
+    const xOf = (d: Cell) => (x0(d.cat) || 0) + (x1(d.s.key) || 0);
+    const intro = animate === "intro";
+    const stagger = (i: number) => (intro ? i * 90 : 0);
+    const grow = intro ? 650 : 450;
 
-      const cx = bx + bw / 2;
+    barsLayer
+      .selectAll("g.ub-cell")
+      .data(cells, (d: Cell) => d.id)
+      .join(
+        (enter: any) => {
+          const g = enter
+            .append("g")
+            .attr("class", "ub-cell")
+            .attr("transform", (d: Cell) => `translate(${xOf(d)},0)`);
 
-      // Whisker + dot get a "casing" halo (a wider paper-colored line/stroke
-      // drawn underneath) so they stay visible regardless of the bar's own
-      // color — a plain same-hue marker disappears against its own bar.
-      const whiskerCasing = svg
-        .append("line")
-        .attr("x1", cx)
-        .attr("x2", cx)
-        .attr("y1", y(cell.value))
-        .attr("y2", y(cell.value))
-        .attr("stroke", "var(--paper)")
-        .attr("stroke-width", 3.5)
-        .attr("opacity", 0);
+          g.append("rect")
+            .attr("class", "ub-bar")
+            .attr("y", iH)
+            .attr("width", bw)
+            .attr("height", 0)
+            .attr("rx", 3)
+            .attr("fill", (d: Cell) => `url(#ub-grad-${d.s.key})`)
+            .transition()
+            .delay((_: Cell, i: number) => stagger(i))
+            .duration(grow)
+            .ease(d3.easeCubicOut)
+            .attr("y", (d: Cell) => y(d.v.value))
+            .attr("height", (d: Cell) => iH - y(d.v.value));
 
-      whiskerCasing
-        .transition()
-        .delay(delay + 500)
-        .duration(400)
-        .attr("y1", y(cell.ciLow))
-        .attr("y2", y(cell.ciHigh))
-        .attr("opacity", 0.9);
+          // Whisker + dots get a paper-colored "casing" underneath so they
+          // stay visible against their own same-hue bar.
+          const whisker = (cls: string, stroke: (d: Cell) => string, width: number, opacity: number) =>
+            g
+              .append("line")
+              .attr("class", cls)
+              .attr("x1", bw / 2)
+              .attr("x2", bw / 2)
+              .attr("y1", (d: Cell) => y(d.v.value))
+              .attr("y2", (d: Cell) => y(d.v.value))
+              .attr("stroke", stroke)
+              .attr("stroke-width", width)
+              .attr("opacity", 0)
+              .transition()
+              .delay((_: Cell, i: number) => stagger(i) + grow - 150)
+              .duration(400)
+              .attr("y1", (d: Cell) => y(d.v.ciLow))
+              .attr("y2", (d: Cell) => y(d.v.ciHigh))
+              .attr("opacity", opacity);
+          whisker("ub-casing", () => "var(--paper)", 3.5, 0.9);
+          whisker("ub-whisker", (d) => d.s.color, 1.5, 1);
 
-      const whisker = svg
-        .append("line")
-        .attr("x1", cx)
-        .attr("x2", cx)
-        .attr("y1", y(cell.value))
-        .attr("y2", y(cell.value))
-        .attr("stroke", s.color)
-        .attr("stroke-width", 1.5)
-        .attr("opacity", 0);
+          (["ciLow", "ciHigh"] as const).forEach((bound) => {
+            g.append("circle")
+              .attr("class", "ub-dot")
+              .attr("cx", bw / 2)
+              .attr("cy", (d: Cell) => y(d.v.value))
+              .attr("r", 0)
+              .attr("fill", (d: Cell) => d.s.color)
+              .attr("stroke", "var(--paper)")
+              .attr("stroke-width", 1.5)
+              .transition()
+              .delay((_: Cell, i: number) => stagger(i) + grow - 150)
+              .duration(400)
+              .attr("cy", (d: Cell) => y(d.v[bound]))
+              .attr("r", 4);
+          });
+          return g;
+        },
+        (update: any) => {
+          const t = update.transition().duration(400).ease(d3.easeCubicInOut);
+          t.attr("transform", (d: Cell) => `translate(${xOf(d)},0)`);
+          t.select("rect.ub-bar").attr("width", bw);
+          t.selectAll("line").attr("x1", bw / 2).attr("x2", bw / 2);
+          t.selectAll("circle").attr("cx", bw / 2);
+          return update;
+        },
+        (exit: any) => exit.transition().duration(250).attr("opacity", 0).remove(),
+      );
+  };
 
-      whisker
-        .transition()
-        .delay(delay + 500)
-        .duration(400)
-        .attr("y1", y(cell.ciLow))
-        .attr("y2", y(cell.ciHigh))
-        .attr("opacity", 1);
-
-      [cell.ciLow, cell.ciHigh].forEach((bound) => {
-        svg
-          .append("circle")
-          .attr("cx", cx)
-          .attr("cy", y(cell.value))
-          .attr("r", 0)
-          .attr("fill", s.color)
-          .attr("stroke", "var(--paper)")
-          .attr("stroke-width", 1.5)
-          .transition()
-          .delay(delay + 500)
-          .duration(400)
-          .attr("cy", y(bound))
-          .attr("r", 4);
-      });
-
-      delay += 90;
-    });
-  });
+  drawBars("intro");
 
   if (legendEl && series.length > 1) {
-    legendEl.innerHTML = series
-      .map((s) => `<div class="legend-item"><div class="legend-swatch" style="background:${s.color};height:10px;width:10px;border-radius:50%"></div><span>${s.label}</span></div>`)
-      .join("");
+    const renderLegend = () => {
+      legendEl.innerHTML = series
+          .map((s) => {
+            const on = visible.has(s.key);
+            return `<button type="button" class="legend-item legend-toggle" data-key="${s.key}" aria-pressed="${on}" style="--swatch:${s.color}"><span class="legend-swatch legend-swatch-dot"></span><span>${s.label}</span></button>`;
+          })
+          .join("");
+    };
+    renderLegend();
+
+    // Assigned (not added) so a re-render of this chart replaces the handler
+    // instead of stacking a second one on the reused legend element.
+    legendEl.onclick = (e: MouseEvent) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>("button[data-key]");
+      if (!btn) return;
+      const key = btn.dataset.key!;
+      if (visible.has(key)) {
+        if (visible.size === 1) return; // never leave the chart empty
+        visible.delete(key);
+      } else {
+        visible.add(key);
+      }
+      renderLegend();
+      legendEl.querySelector<HTMLButtonElement>(`button[data-key="${key}"]`)?.focus({ preventScroll: true });
+      drawBars("toggle");
+    };
+  } else if (legendEl) {
+    legendEl.onclick = null;
   }
 }

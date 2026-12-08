@@ -1,9 +1,48 @@
+// One grid shared by every path-model slide (hypothesized and results), so
+// boxes stay put from slide to slide. Columns at x = 10 / 240 / 480 / 700;
+// rows at y = 50 / 200 on the sem viz's 820×440 canvas; the space below
+// the middle row carries the Social Media → Cognitive Autonomy curve.
+const layout = {
+  isel: { label: "Perceived\nSocial Support", x: 10, y: 50, w: 130, h: 48, color: "#3A3F63" },
+  sm: { label: "Social\nMedia Use", x: 10, y: 200, w: 130, h: 48, color: "#3A3F63" },
+  lon: { label: "Loneliness", x: 240, y: 200, w: 120, h: 48, color: "#6C63FF" },
+  trust: { label: "AI Trust", x: 480, y: 50, w: 135, h: 48, color: "#3A3F63" },
+  emo: { label: "Emotional\nConnection", x: 480, y: 200, w: 135, h: 48, color: "#3A3F63" },
+  cog: { label: "Cognitive\nAutonomy", x: 700, y: 200, w: 110, h: 48, color: "#8A2E2E" },
+};
+type NodeId = keyof typeof layout;
+const node = (id: NodeId, label?: string) => ({ id, ...layout[id], ...(label ? { label } : {}) });
+
+// Results model shared by the four findings slides. Each path carries the
+// slide ("stage") where it is revealed; the sem viz lights that stage and
+// dims earlier ones, so the model builds up one piece at a time.
+const resultNodes = (["isel", "sm", "lon", "trust", "emo", "cog"] as NodeId[]).map((id) => node(id));
+
+const resultPaths = [
+  { from: "sm", to: "lon", sig: false, coef: "ns", stage: 1 },
+  { from: "lon", to: "trust", sig: true, coef: "β=.17*", stage: 1 },
+  { from: "lon", to: "emo", sig: true, coef: "β=.27***", stage: 1 },
+  { from: "trust", to: "cog", sig: true, coef: "β=−.21**", stage: 2 },
+  { from: "emo", to: "cog", sig: false, coef: "ns", stage: 2 },
+  { from: "sm", to: "cog", sig: true, coef: "β=.15* (direct)", stage: 3, fromSide: "bottom" as const, toSide: "bottom" as const },
+  { from: "isel", to: "lon", sig: true, coef: "β=−.78***", stage: 4, toSide: "top" as const },
+];
+
+const resultLegend = { sigLabel: "Significant (p<.05)", insigLabel: "Not significant" };
+
+const resultStep = (stage: number) => ({
+  nodes: resultNodes,
+  paths: resultPaths.map((p) => ({ ...p })),
+  legend: resultLegend,
+  stage,
+});
+
 export const config = {
   metadata: {
     title: "Social Media, Loneliness, and AI: Implications for Cognitive Autonomy Through A Structural Equation Modeling Lens",
     description:
       "A scrollytelling walkthrough of an original SEM study (N=254) testing whether social media use erodes cognitive autonomy through loneliness and AI engagement.",
-    brand: "Trusting the Machine",
+    brand: "Cognitive Autonomy in the Age of AI",
     homeNavUrl: "/",
   },
   theme: {
@@ -13,13 +52,13 @@ export const config = {
   },
   hero: {
     label: "Original Research",
-    titleHtml: 'Loneliness in a Digital World',
+    titleHtml: 'Indepdent Thinking in a Digital World',
     subtitleHtml:
-      "Digital Media and AI inventions effects on Cognitive Autonomy for Lonely Individuals",
+      "Digital Media and AI effects on Cognitive Autonomy for Lonely Individuals",
     authorsHtml: "Emina Garcia",
     courseHtml: "EDUC 326 Advanced Regression Analysis &middot; Spring 2026",
     teaserHtml:
-      "Social media used to be credited for the loneliness pandemic. However, the expansion of AI afffordances has introduced a new variable and question to the equation: How do these elements affect our cognitive autonomy?",
+      "Social media has been widely discussed as a contributor to modern-day loneliness. With AI now in the picture, concerns are rising about how it affects our independent thinking. So, how do social media, loneliness, and AI influence the ability to think for yourself?",
     ctaHref: "#section-hook",
     stats: [
       { target: 254, label: "Survey Respondents" },
@@ -35,7 +74,7 @@ export const config = {
       mobileLabel: "Epidemic",
       viz: {
         key: "uncertaintybar",
-        title: "Global prevalence of Loneliness by WHO region: 2014–2023",
+        title: "% of Lonely Individuals by the WHO (World Health Organization) Region: 2014–2023",
         mount: "svg",
         legend: true,
         captionHtml:
@@ -107,14 +146,9 @@ export const config = {
         captionHtml:
           " ",
         props: {
-          nodes: [
-            { id: "sm", label: "Social\nMedia Use", x: 20, y: 180, w: 110, h: 40, color: "#3A3F63" },
-            { id: "lon", label: "Loneliness", x: 205, y: 178, w: 110, h: 44, color: "#6C63FF" },
-            { id: "trust", label: "AI Trust", x: 390, y: 90, w: 100, h: 40, color: "#3A3F63" },
-            { id: "emo", label: "Emotional\nConnection to AI", x: 385, y: 268, w: 130, h: 40, color: "#3A3F63" },
-            { id: "cog", label: "Cognitive\nAutonomy", x: 500, y: 178, w: 90, h: 50, color: "#8A2E2E" },
-          ],
+          nodes: [node("isel"), node("sm"), node("lon"), node("trust"), node("emo", "Emotional\nConnection to AI"), node("cog")],
           paths: [
+            { from: "isel", to: "lon", sig: false, coef: "", toSide: "top" as const },
             { from: "sm", to: "lon", sig: false, coef: "H1" },
             { from: "lon", to: "trust", sig: false, coef: "H2" },
             { from: "lon", to: "emo", sig: false, coef: "H3" },
@@ -136,30 +170,8 @@ export const config = {
         title: "SEM Path Model",
         mount: "svg",
         captionHtml:
-          "The paths show inferred causal direction between variables.",
-        props: {
-          nodes: [
-            { id: "isel", label: "Perceived\nSocial Support", x: 1, y: 20, w: 120, h: 42, color: "#3A3F63" },
-            { id: "sm", label: "Social\nMedia Use", x: 1, y: 290, w: 120, h: 42, color: "#3A3F63" },
-            { id: "lon", label: "Loneliness", x: 160, y: 150, w: 100, h: 46, color: "#6C63FF" },
-            { id: "trust", label: "AI Trust", x: 330, y: 20, w: 95, h: 40, color: "#3A3F63" },
-            { id: "emo", label: "Emotional\nConnection", x: 330, y: 150, w: 105, h: 42, color: "#3A3F63" },
-            { id: "cog", label: "Cognitive\nAutonomy", x: 505, y: 200, w: 95, h: 50, color: "#8A2E2E" },
-          ],
-          paths: [
-            { from: "isel", to: "lon", sig: true, coef: "β=−.78***" },
-            { from: "sm", to: "lon", sig: false, coef: "ns" },
-            { from: "lon", to: "trust", sig: true, coef: "β=.17*" },
-            { from: "lon", to: "emo", sig: true, coef: "β=.27***" },
-            { from: "trust", to: "cog", sig: true, coef: "β=−.21**" },
-            { from: "emo", to: "cog", sig: false, coef: "ns" },
-            { from: "sm", to: "cog", sig: true, coef: "β=.15* (direct)" },
-          ],
-          legend: {
-            sigLabel: "Significant (p<.05)",
-            insigLabel: "Not significant",
-          },
-        },
+          "Social media use → loneliness (not significant); loneliness → AI trust (β = .17) and emotional connection to AI (β = .27).",
+        props: resultStep(1),
       },
     },
     {
@@ -167,40 +179,36 @@ export const config = {
       navLabel: "Finding 2",
       mobileLabel: "Trust vs. Bond",
       viz: {
-        key: "bars",
+        key: "sem",
         title: "Trust Erodes Autonomy. Emotional Bonds Don’t.",
         mount: "svg",
         captionHtml:
-          "Trusting AI’s answers over your own judgment predicted lower cognitive autonomy. Feeling emotionally attached to an AI did not.",
-        props: {
-          zeroLine: true,
-          yDomain: [-0.32, 0.32],
-          data: [
-            { label: "AI Trust →\nCognitive Autonomy", value: -0.21, sig: true, displayValue: "β = −.21**" },
-            { label: "Emotional Connection →\nCognitive Autonomy", value: 0.08, sig: false, displayValue: "β = .08 (n.s.)" },
-          ],
-        },
+          "AI trust → cognitive autonomy (β = −.21); emotional connection to AI → cognitive autonomy (not significant).",
+        props: resultStep(2),
+      },
+    },
+    {
+      id: "finding-direct",
+      navLabel: "Finding 3",
+      mobileLabel: "Social Media",
+      viz: {
+        key: "sem",
+        title: "Social Media’s Direct Link to Autonomy",
+        mount: "svg",
+        captionHtml: "Social media use → cognitive autonomy, direct effect (β = .15).",
+        props: resultStep(3),
       },
     },
     {
       id: "support",
-      navLabel: "Finding 3",
+      navLabel: "Finding 4",
       mobileLabel: "Social Support",
       viz: {
-        key: "matrix",
+        key: "sem",
         title: "What Actually Predicts Loneliness",
         mount: "svg",
-        captionHtml:
-          "Perceived social support correlates with loneliness more than twice as strongly as loneliness correlates with cognitive autonomy itself.",
-        props: {
-          parties: ["Loneliness", "Social Support", "Cognitive Autonomy"],
-          media: ["Loneliness", "Social Support", "Cognitive Autonomy"],
-          sigData: {
-            Loneliness: {"Social Support": "−.77***", "Cognitive Autonomy": "−.36***" },
-            "Social Support": { Loneliness: "−.77***", "Cognitive Autonomy": ".22*" },
-            "Cognitive Autonomy": { Loneliness: "−.36***", "Social Support": ".22*" },
-          },
-        },
+        captionHtml: "Perceived social support → loneliness (β = −.78), the strongest path in the model.",
+        props: resultStep(4),
       },
     },
     {
@@ -218,10 +226,11 @@ export const config = {
           vars: [
             { label: "Loneliness\n(−.36)", cat: "harm", angle: -90, dist: 168, r: 50, color: "#E8604F" },
             { label: "AI Trust\n(−.21)", cat: "harm", angle: -18, dist: 165, r: 44, color: "#E8604F" },
-            { label: "Social Media\n(+.15, surprising)", cat: "help", angle: 54, dist: 160, r: 40, color: "#FFD166" },
-            { label: "Emotional Connection\n(n.s.)", cat: "neutral", angle: 126, dist: 160, r: 28, color: "#7E8AB8" },
+            { label: "Social Media\n(+.15,\nsurprising)", cat: "help", angle: 54, dist: 160, r: 40, color: "#FFD166" },
+            { label: "Emotional\nConnection\n(n.s.)", cat: "neutral", angle: 126, dist: 160, r: 28, color: "#7E8AB8" },
             { label: "Social Support\n(+.22)", cat: "help", angle: 198, dist: 165, r: 44, color: "#2EE59D" },
           ],
+          fitText: true,
           cornerLabels: {
             media: "HARMFUL",
             socioEcon: "PROTECTIVE",

@@ -84,7 +84,7 @@ export default function renderBubbles({ mountEl, props }: BubblesArgs) {
     const vy = cy + Math.sin(toRad(v.angle)) * v.dist;
     const g = svg.append("g").attr("transform", `translate(${vx},${vy})`).attr("opacity", 0);
     g.transition().delay(i * 80 + 200).duration(500).attr("opacity", 1);
-    g.append("circle").attr("r", v.r).attr("fill", v.color).attr("opacity", 0.85);
+    const circle = g.append("circle").attr("r", v.r).attr("fill", v.color).attr("opacity", 0.85);
 
     const lines = v.label.split("\n");
     const textEl = g
@@ -105,8 +105,19 @@ export default function renderBubbles({ mountEl, props }: BubblesArgs) {
         .data(lines)
         .join("tspan")
         .attr("x", 0)
-        .attr("dy", (_: any, j: number) => (j === 0 ? "-0.4em" : "1.2em"))
+        // Center the block vertically whatever the line count.
+        .attr("dy", (_: any, j: number) => (j === 0 ? `${-(lines.length - 1) * 0.6}em` : "1.2em"))
         .text((d: string) => d);
+    }
+
+    // Opt-in: grow the bubble so its label sits fully inside, using the
+    // label's measured box (half its diagonal) plus a little padding.
+    if (props?.fitText) {
+      const bb = (textEl.node() as SVGTextElement).getBBox?.();
+      if (bb && bb.width) {
+        const need = Math.hypot(bb.width / 2, bb.height / 2) + 6;
+        if (need > v.r) circle.attr("r", need);
+      }
     }
   });
 

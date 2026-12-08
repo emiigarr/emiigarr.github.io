@@ -7,7 +7,7 @@ import ScrollySection from '../../components/scrolly/ScrollySection.astro';
 
 <ScrollySection id="hook">
   <div class="section-label">Section 01</div>
-  ## The Theoretical Bet
+  ## The Theoretical Hypothesis
 
   **Embodied cognition** theory argues that learning is deeply intertwined with both our brains and bodies. 
   Rich, higher levels of engagement with the sensory system during intial encoding support cognition in two ways:
@@ -35,51 +35,66 @@ import ScrollySection from '../../components/scrolly/ScrollySection.astro';
   Thirteen participants with four-year degrees in their twenties were recruited to play with **Number Nexus**, a self-made browser-based memory game.
   Both conditions saw single-digits appear one at a time, each in a fixed rainbow color (0 is always red, 1 orange, 2 yellow, and so on), and had to type them back in the exact order shown.
 
-  In the **Multimodal**, or treatment condition (n=8), each digit was spoken aloud from a specific point around the listener, moving clockwise in a fixed circular pattern, with a matching visual dot showing the direction. In the **Color Only** condition (n=5), the same digits were spoken in plain, non-spatial audio. Sequences got harder as the game went on — two 3-digit rounds, three 5-digit rounds, then three punishing 7-digit rounds — while color mapping, timing, and difficulty were held identical across both groups, so any difference in performance could only be attributed to the spatial audio itself.
+  In the Multimodal, or treatment condition (n=8), each digit was spoken aloud from a specific point around the listener, moving clockwise in a fixed circular pattern, with a matching visual dot showing the direction.
+  
+  In the Color Only condition (n=5), digits were spoken regular, non-spatial audio.
+  Sequences got harder as the game went on — two 3-digit rounds, three 5-digit rounds, then three 7-digit rounds.
 
   <div class="data-source-tag">Source: Methods — Participants, Materials &amp; Procedure</div>
 </ScrollySection>
 
 <ScrollySection id="accuracy">
   <div class="section-label">Finding 01</div>
-  ## The Hypothesis Failed — Clearly
+  ## Hypothesis Rejected
 
-  If spatial audio worked as a memory aid, the Multimodal line should sit *above* the Color Only line. It didn't. Across all eight rounds, the **Color Only condition scored higher on average (93.45%) than the Multimodal condition (85.66%)** — the opposite of the prediction.
+  Across all eight rounds, the Color Only condition scored higher on average (93.45%) than the Multimodal condition (85.56%).
 
-  The gap opens right where it should be theoretically meaningful: once sequences hit 7 digits in Round 6, Multimodal accuracy craters to 66%, recovers only slightly, and never returns to its earlier highs. Color Only dips too, but bounces back to a perfect 100% by the final round.
+  However, an interesting pattern emerges once sequences hit 7 digits in Round 6.
+  The Multimodal condition's accuracy craters to 66%, recovers slightly, and does not improve by the final round.
+  The Color Only condition also dips, but bounces back to a perfect 100% by the final round.
 
-  <div class="data-source-tag">Source: Table 4 — Average Recall Accuracy For Both Conditions</div>
+  I hypothesize (and strongly believe) that adding color as an additional cognitive anchor was a design error which led to cogntitive overload and failure to isolate the spatial audio mechanism.
+
+  <div class="data-source-tag"></div>
 </ScrollySection>
 
 <ScrollySection id="time">
   <div class="section-label">Finding 02</div>
-  ## Same Average, Opposite Shape
+  ## Same Response Averages, Different Patterns
 
-  Overall, the two conditions took almost exactly the same amount of time to respond — 5.70 seconds for Multimodal, 5.67 for Color Only. Averaging over the whole task hides the more interesting story, though.
+  Overall, the two conditions took almost exactly the same amount of time to respond — 5.70 seconds for Multimodal, 5.67 for Color Only.
+  Despite the identical averages, the patterns of response times is interesting to observe.
 
-  The Multimodal condition's recall time **climbs steadily and predictably** as sequences lengthen, gaining about 4 seconds from first round to last — consistent with participants accumulating extra processing demands round after round. The Color Only condition instead **swings unpredictably**: a sudden spike to 9.46 seconds in Round 4, a drop, another spike, then a decline — a pattern that looks more like inconsistent individual strategies than a systematic response to difficulty.
+  The Multimodal condition's recall time climbs steadily and predictably as sequences lengthen, gaining about 4 seconds from first round to last — consistent with participants accumulating extra processing demands round after round.
+  However, the Color Only condition swings unpredictably. There was a sudden spike to 9.46 seconds in Round 4, a drop, another spike, then a decline — a pattern that looks more like inconsistent individual strategies than a systematic response to difficulty.
 
-  <div class="data-source-tag">Source: Table 5 — Average Recall Time For Both Conditions</div>
+  <div class="data-source-tag"></div>
 </ScrollySection>
 
 <ScrollySection id="confidence">
   <div class="section-label">Finding 03</div>
   ## Confidence Collapses Right on Cue
 
-  Through the easier rounds (3- and 5-digit sequences), both groups stayed reliably confident — Multimodal ranged 4.38–4.88, Color Only 4.18–4.98. Then Round 6 arrives, sequences jump to 7 digits, and the Multimodal group's confidence **falls off a cliff**: from 4.375 to 2.875, a 1.5-point drop in a single round. Color Only declines too, but gradually — from 4.58 to 3.98 — and recovers to 4.38 by the final round, while Multimodal never gets back above 3.
+  Through the easier rounds (3- and 5-digit sequences), both groups stayed reliably confident.
+  Multimodal ranged from 4.38 – 4.88, and Color Only ranged from 4.18 – 4.98.
 
-  That's three separate measures — accuracy, time, and now self-reported confidence — all telling the same story at exactly the same inflection point.
+  Then the 7-digit sequence begins and the Multimodal group's confidence drops steeply from 4.375 to 2.875, a 1.5-point drop in a single round.
+  In contrast,The Color Only group gradually declines from 4.58 to 3.98, and recovers to 4.38 by the final round, while Multimodal never gets back above 3.
 
-  <div class="data-source-tag">Source: Table 6 — Average Confidence For Both Conditions</div>
+
+  <div class="data-source-tag"></div>
 </ScrollySection>
 
 <ScrollySection id="survey">
   <div class="section-label">Section 06</div>
-  ## Did Spatial Audio Actually Help? Ask the Participants
+  ## Spatial Audio was Not Helpful
 
-  The post-session survey explains *why*. Of the seven Multimodal participants who completed it, most rated the spatial audio cue as unhelpful — two said "not helpful at all," three "somewhat unhelpful." Several described tracking sound direction *while also* tracking color and digit order as its own source of interference, not a shortcut.
+  A post-activity survey was conducted to collect participant feedback.
+  Of the seven Multimodal participants who completed it, most rated the spatial audio cue as unhelpful.
+  Several mentioned tracking sound direction, color, and digit sequences was a lot to handle, and others said the sound was distracting or confusing.
 
-  But the picture isn't uniformly bleak: **three of the seven** described a genuinely useful strategy — using the sound's position to anchor a specific digit to a specific location. That's the theoretical mechanism working exactly as designed, just for fewer than half the group. The difference likely comes down to whether a participant figured out, on their own, an encoding scheme nobody explicitly taught them.
+ However, three of the seven mentioned using the sound's position to anchor a specific digit to a specific location. (I was quite pleased about this.)
+ I was left wondering whether participants would have performed better if the spatial audio mechanism was the only design element.
 
   <div class="data-source-tag">Source: Post-session Survey, Multimodal Condition</div>
 </ScrollySection>
@@ -88,7 +103,9 @@ import ScrollySection from '../../components/scrolly/ScrollySection.astro';
   <div class="section-label">Section 07</div>
   ## What Embodied Design Actually Requires
 
-  Put together, the results don't support the original hypothesis: participants who got spatial audio recalled less, took longer under pressure, and lost confidence faster than participants who didn't. But they're not really evidence *against* embodied learning either — they're a demonstration of exactly the boundary condition the theory already warned about. A sensory addition only pays off if it's congruent with the task, predictable, and — critically, and unmet here — clearly explained to the learner. Nobody told participants the color mapping followed rainbow order, or that the sound moved clockwise from the top. They had to reverse-engineer a code in real time while also trying to memorize digits, and for most people that traded a potential memory aid for extra cognitive load.
+  Put together, the results don't support the original hypothesis: participants who got spatial audio recalled less, took longer to answer, and lost confidence faster than participants who were in the Color Only group.
+  But they're not really evidence against embodied learning either — they're a demonstration of exactly the boundary condition the theory already warned about. A sensory addition only pays off if it's congruent with the task, predictable, and — critically, and unmet here — clearly explained to the learner.
+  Nobody told participants the color mapping followed rainbow order, or that the sound moved clockwise from the top. They had to reverse-engineer a code in real time while also trying to memorize digits, and for most people that traded a potential memory aid for extra cognitive load.
 
   The study is small (N=13, convenience-sampled from one social network) and uncontrolled in ways that matter for spatial audio specifically — headphone quality wasn't standardized, and the environment wasn't a lab. But the convergence across three independent measures, plus participants' own descriptions of feeling distracted, makes the core finding hard to dismiss as noise. Future versions of this study should explicitly *teach* the color and sound mappings before scoring begins, standardize the audio hardware, and see whether the mechanism three participants clearly found — using sound position as a digit anchor — becomes the norm rather than the exception once the instructions catch up to the design.
 

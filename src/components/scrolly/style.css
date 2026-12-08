@@ -738,6 +738,43 @@ body.scrollytelling-theme {
   border-radius: 2px;
 }
 
+/* Clickable legend chips (uncertaintybar region toggles) */
+.legend-toggle {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font: inherit;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  color: var(--ink);
+  cursor: pointer;
+  transition: opacity var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+}
+.legend-toggle:hover {
+  border-color: var(--ink-muted);
+  background: var(--paper-dark);
+}
+.legend-toggle:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+.legend-toggle[aria-pressed="false"] {
+  opacity: 0.45;
+}
+.legend-swatch-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--swatch);
+  border: 1.5px solid var(--swatch);
+  box-sizing: border-box;
+}
+.legend-toggle[aria-pressed="false"] .legend-swatch-dot {
+  background: transparent;
+}
+
 /* D3 Shared Styles */
 .axis text {
   font-family: var(--font-sans);

@@ -47,7 +47,7 @@ export const config = {
             { label: "Spatial\nAudio Cue", cat: "manipulation", angle: 126, dist: 160, r: 46, color: "#3E92CC" },
             { label: "Extraneous\nCognitive Load", cat: "risk", angle: 198, dist: 155, r: 42, color: "#D9822B" },
           ],
-          cornerLabels: { media: "THE HYPOTHESIS", socioEcon: "Barsalou 1999/2008 · Wilson 2002" },
+          cornerLabels: { media: "THE HYPOTHESIS", socioEcon: "" },
         },
       },
     },
@@ -178,14 +178,14 @@ export const config = {
       navLabel: "The Survey",
       mobileLabel: "Survey",
       viz: {
-        key: "lollipop",
+        key: "bars",
         title: "Did Spatial Audio Actually Help? (Multimodal Group, n=7)",
         mount: "svg",
         captionHtml:
           "Most Multimodal participants rated the spatial audio cue as unhelpful, but a meaningful minority (3 of 7) said it helped them anchor digits to locations.",
         props: {
           unit: "",
-          xDomain: [0, 4],
+          yDomain: [0, 4],
           data: [
             { label: "Not helpful\nat all (1)", value: 2, color: "#8657CC" },
             { label: "Somewhat\nunhelpful (2)", value: 3, color: "#8657CC" },
