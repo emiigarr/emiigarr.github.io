@@ -13,9 +13,9 @@ export const config = {
   },
   hero: {
     label: "Original Research",
-    titleHtml: 'Early-Warning Classifer for Actionable Instructor-Facing Insights',
+    titleHtml: 'Early-Warning Classifier for Actionable Instructor-Facing Insights',
     authorsHtml: "Marcos Rojas &amp; Emina Garcia",
-    courseHtml: "EDUC 423B: Introduction to Education Data Science: Data Analysis, Winter 2026",
+    courseHtml: "EDUC 423B: Introduction to Education Data Science: Data Analysis &middot; Stanford Graduate School of Education",
     subtitleHtml:
       "Predicting low performance on a final clinical case from early interaction traces in an AI-simulated patient platform",
     teaserHtml:

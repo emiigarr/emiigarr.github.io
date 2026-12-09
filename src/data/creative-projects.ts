@@ -64,7 +64,7 @@ export const creativeProjects: CreativeProject[] = [
     slug: "fruit-ninja",
     title: "Fruit Ninja",
     tagline: "A recreation of the popular game app, Fruit Ninja",
-    summary: ["My first project with MediaPipe :) It's exactly like Fruit Ninja, except your hands act as the blade to slice the fruits. Slice the friuts to earn points, and lose points if you slice the bomb! "
+    summary: ["My first project with MediaPipe :) It's exactly like Fruit Ninja, except your hands act as the blade to slice the fruits. Slice the fruits to earn points, and lose points if you slice the bomb! "
     ],
     accent: "#ff3355",
     secondary: "#ffcc00",

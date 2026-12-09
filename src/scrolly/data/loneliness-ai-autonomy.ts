@@ -54,9 +54,9 @@ export const config = {
     label: "Original Research",
     titleHtml: 'Independent Thinking in a Digital World',
     subtitleHtml:
-      "Digital Media and AI effects on Cognitive Autonomy for Lonely Individuals",
+      "Digital Media and AI Effects on Cognitive Autonomy for Lonely Individuals",
     authorsHtml: "Emina Garcia",
-    courseHtml: "EDUC 326 Advanced Regression Analysis &middot; Spring 2026",
+    courseHtml: "EDUC 326 Advanced Regression Analysis &middot; Stanford Graduate School of Education",
     teaserHtml:
       "Social media has been widely discussed as a contributor to modern-day loneliness. With AI now in the picture, concerns are rising about how it affects our independent thinking. So, how do social media, loneliness, and AI influence the ability to think for yourself?",
     ctaHref: "#section-hook",
@@ -170,7 +170,7 @@ export const config = {
       mobileLabel: "Real Driver",
       viz: {
         key: "sem",
-        title: "SEM Path Model",
+        title: "Loneliness to AI Engagement",
         mount: "svg",
         captionHtml:
           "Social media use → loneliness (not significant); loneliness → AI trust (β = .17) and emotional connection to AI (β = .27).",
@@ -183,7 +183,7 @@ export const config = {
       mobileLabel: "Trust vs. Bond",
       viz: {
         key: "sem",
-        title: "Trust Erodes Autonomy. Emotional Bonds Don’t.",
+        title: "AI Engagement to Cognitive Autonomy",
         mount: "svg",
         captionHtml:
           "AI trust → cognitive autonomy (β = −.21); emotional connection to AI → cognitive autonomy (not significant).",
@@ -196,7 +196,7 @@ export const config = {
       mobileLabel: "Social Media",
       viz: {
         key: "sem",
-        title: "Social Media’s Direct Link to Autonomy",
+        title: "Social Media’s Direct Path to Autonomy",
         mount: "svg",
         captionHtml: "Social media use → cognitive autonomy, direct effect (β = .15).",
         props: resultStep(3),
@@ -208,7 +208,7 @@ export const config = {
       mobileLabel: "Social Support",
       viz: {
         key: "sem",
-        title: "What Actually Predicts Loneliness",
+        title: "Perceived Social Support to Loneliness",
         mount: "svg",
         captionHtml: "Perceived social support → loneliness (β = −.78), the strongest path in the model.",
         props: resultStep(4),
@@ -220,7 +220,7 @@ export const config = {
       mobileLabel: "Verdict",
       viz: {
         key: "bubbles",
-        title: "Five Forces Converging on Cognitive Autonomy",
+        title: "Five Factors Converging on Cognitive Autonomy",
         mount: "svg",
         captionHtml:
           "Two of these forces came from the original hypotheses. Three emerged from the data, and one reversed the expected direction entirely.",
@@ -250,7 +250,7 @@ export const config = {
       </div>
       <div class="footer-meta">
         <p><strong>Research by:</strong> Emina Garcia</p>
-        <p><strong>Course:</strong> EDUC 326, Advanced Regression Analysis, Stanford University, Spring 2026</p>
+        <p><strong>Course:</strong> EDUC 326, Advanced Regression Analysis, Stanford Graduate School of Education</p>
       </div>
       <div class="footer-bottom">
         <p>Key sources: Office of the Surgeon General (2023) · WHO Commission on Social Connection (2025) · Cheng et al., <em>Science</em> (2026) · Gerlich, <em>Societies</em> (2025) · Zhang et al. (2025) · Cohen et al. (1985)</p>

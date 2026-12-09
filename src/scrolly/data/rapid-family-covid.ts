@@ -3,7 +3,7 @@ export const config = {
     title: "The Shape of a Pandemic Household: Family Dynamics, Material Hardship, and Well-Being Across Household Types (RAPID Survey)",
     description:
       "A scrollytelling walkthrough of an original RAPID Survey analysis (N=44,987 responses, 7,153 caregivers) comparing family conflict, social support, and emotional well-being across dual-parent, single-parent, and multigenerational households during COVID-19.",
-    brand: "The Shape of a Household",
+    brand: "The Shape of a Household During The Pandemic",
     homeNavUrl: "/scrolly",
   },
   theme: {
@@ -12,13 +12,14 @@ export const config = {
     secondary: "#D9A441",
   },
   hero: {
-    label: "Original Research · Stanford Graduate School of Education · EDUC 423A",
+    label: "Original Research",
     titleHtml: 'The Shape of a <span class="hero-accent">Pandemic Household</span>',
     subtitleHtml:
       "Family conflict, material hardship, and emotional well-being across different household structures using the RAPID Survey data",
     authorsHtml: "Greer Bizzell-Hatcher, Emina Garcia &amp; Victoria Varlack",
+    courseHtml: "EDUC 423A &middot; Stanford Graduate School of Education",
     teaserHtml:
-      "Nearly one in five U.S. households spans multiple generations under one roof. Five years of pandemic-era survey data show that household structure shape support resources, and quality of life.",
+      "Nearly one in five U.S. households spans multiple generations under one roof. Five years of pandemic-era survey data show that household structure shapes support resources and quality of life.",
     ctaHref: "#section-hook",
     stats: [
       { target: 44987, label: "Survey Responses" },
@@ -211,7 +212,7 @@ export const config = {
       </div>
       <div class="footer-meta">
         <p><strong>Research by:</strong> Greer Bizzell-Hatcher, Emina Garcia &amp; Victoria Varlack</p>
-        <p><strong>Course:</strong> EDUC 423A, Stanford Graduate School of Education &mdash; Dr. Sanne Smith, December 2025</p>
+        <p><strong>Course:</strong> EDUC 423A, Stanford Graduate School of Education &mdash; Dr. Sanne Smith</p>
       </div>
       <div class="footer-bottom">
         <p>Key sources: RAPID Survey Project, Stanford Center on Early Childhood &middot; Liu &amp; Fisher, <em>Developmental Cognitive Neuroscience</em> (2022) &middot; Liu et al., <em>Social Science &amp; Medicine</em> (2022) &middot; Cohn et al., Pew Research Center (2022) &middot; Sherbourne &amp; Stewart, RAND (1993)</p>

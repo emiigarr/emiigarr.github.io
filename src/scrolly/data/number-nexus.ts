@@ -17,7 +17,7 @@ export const config = {
     subtitleHtml:
       "A self-designed embodied-cognition experiment testing whether 3D spatial audio helps short-term digit memorization",
     authorsHtml: "Emina Garcia",
-    courseHtml: "EDUC 398 Core Mechanics for Learning &middot; Winter 2026",
+    courseHtml: "EDUC 398 Core Mechanics for Learning &middot; Stanford Graduate School of Education",
     teaserHtml:
       "How we absorb and retain information depends on the sensory and perceptual systems our bodies experience. Can spatial audio enrich our knowledge-construction process?",
     ctaHref: "#section-hook",
@@ -81,7 +81,7 @@ export const config = {
         mount: "svg",
         legend: true,
         captionHtml:
-          "The Color Only condition (93.45% overall) consistently outperformed the Multimodal condition (85.66% overall), the opposite of the hypothesis.",
+          "The Color Only condition (93.45% overall) consistently outperformed the Multimodal condition (85.56% overall), the opposite of the hypothesis.",
         props: {
           xKey: "round",
           unit: "%",
@@ -227,7 +227,7 @@ export const config = {
       </div>
       <div class="footer-meta">
         <p><strong>Research by:</strong> Emina Garcia</p>
-        <p><strong>Course:</strong> EDUC 398, Core Mechanics for Learning &mdash; Dr. Kristen Blair, Stanford Graduate School of Education, March 2026</p>
+        <p><strong>Course:</strong> EDUC 398, Core Mechanics for Learning &mdash; Dr. Kristen Blair, Stanford Graduate School of Education</p>
         <p><strong>Try the task:</strong> numbernexus.netlify.app</p>
       </div>
       <div class="footer-bottom">
