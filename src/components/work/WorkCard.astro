@@ -1,4 +1,6 @@
 ---
+import UnderConstructionSign from './UnderConstructionSign.astro';
+
 export interface WorkStat {
   target?: number | string;
   unit?: string;
@@ -27,30 +29,42 @@ export interface WorkItem {
   href?: string;
   /** Defaults to "Read the analysis". */
   cta?: string;
+  /** Shows an "Under Construction" sign and turns the link off. */
+  underConstruction?: boolean;
 }
 
 interface Props extends WorkItem {}
 
-const { slug, config, href = `/scrolly/${slug}`, cta = "Read the analysis" } = Astro.props;
+const {
+  slug,
+  config,
+  href = `/scrolly/${slug}`,
+  cta = "Read the analysis",
+  underConstruction = false,
+} = Astro.props;
+// A locked card renders as a plain <div>: no href, nothing to click.
+const Tag = underConstruction ? "div" : "a";
 // Each story's own bingata dye pair marks the card's two registration
 // corners, so the card previews the colors the story itself leads with.
 const accent = config.theme?.accent || "var(--persimmon)";
 const secondary = config.theme?.secondary || "var(--ochre)";
 ---
 
-<a
-  class="work-card"
-  href={href}
+<Tag
+  class:list={["work-card", { "is-locked": underConstruction }]}
+  href={underConstruction ? undefined : href}
+  aria-disabled={underConstruction ? "true" : undefined}
   style={`--card-accent: ${accent}; --card-secondary: ${secondary}`}
 >
+  {underConstruction && <UnderConstructionSign variant="card" />}
   <div class="work-card-body">
     <h2 class="work-card-title" set:html={config.hero?.titleHtml} />
     {config.hero?.subtitleHtml && <p class="work-card-sub" set:html={config.hero.subtitleHtml} />}
     {config.hero?.teaserHtml && <p class="work-card-teaser" set:html={config.hero.teaserHtml} />}
 
     <span class="work-card-cta">
-      {cta}
-      <svg
+      {underConstruction ? "Coming soon" : cta}
+      {!underConstruction && <svg
         viewBox="0 0 24 24"
         width="16"
         height="16"
@@ -62,10 +76,10 @@ const secondary = config.theme?.secondary || "var(--ochre)";
       >
         <line x1="5" y1="12" x2="19" y2="12"></line>
         <polyline points="12 5 19 12 12 19"></polyline>
-      </svg>
+      </svg>}
     </span>
   </div>
-</a>
+</Tag>
 
 <style>
   .work-card {
@@ -106,6 +120,24 @@ const secondary = config.theme?.secondary || "var(--ochre)";
     background:
       linear-gradient(var(--card-secondary), var(--card-secondary)) center / 13px 2px no-repeat,
       linear-gradient(var(--card-secondary), var(--card-secondary)) center / 2px 13px no-repeat;
+  }
+
+  .work-card.is-locked {
+    cursor: not-allowed;
+    overflow: visible;
+  }
+
+  .work-card.is-locked:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .work-card.is-locked .work-card-body {
+    opacity: 0.45;
+  }
+
+  .work-card.is-locked .work-card-cta {
+    color: var(--indigo-soft);
   }
 
   .work-card-body {

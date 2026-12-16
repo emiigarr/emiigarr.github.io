@@ -1,0 +1,558 @@
+---
+// Home scene: a computer floating on a lily pad in a foggy pond with
+// fireflies, rendered in 3D by src/scripts/pond3d.ts.
+// The computer's screen is real HTML: its files are the site navigation.
+// Without WebGL the same screen shows as a flat card, so navigation always works.
+import { Font } from "astro:assets";
+
+const files = [
+  { href: "/scrolly/", label: "My Work", kind: "folder", tint: "#f4b8c8" },
+  { href: "/creative-projects/", label: "Creative Projects", kind: "folder", tint: "#cdbdf0" },
+  { href: "/about", label: "About Me.txt", kind: "doc", tint: "#f7e7b4" },
+];
+
+const credits = [
+  { what: "computer", title: "Retro Style Computer", url: "https://sketchfab.com/3d-models/retro-style-computer-20f17bc0a1b6401cabb2d1f02ed363ff", by: "Matthew Grant Johnson", byUrl: "https://sketchfab.com/MatthewGrantJohnson", lic: "CC BY 4.0", licUrl: "https://creativecommons.org/licenses/by/4.0/" },
+  { what: "moss", title: "Moss", url: "https://sketchfab.com/3d-models/moss-db433baaa538419a8502c079b35c7229", by: "Game Piggs", byUrl: "https://sketchfab.com/GamePiggs", lic: "CC BY 4.0", licUrl: "https://creativecommons.org/licenses/by/4.0/", note: "simplified" },
+  { what: "geraniums", title: "Geranium flower", url: "https://sketchfab.com/TemurG", by: "MyVisoin", byUrl: "https://sketchfab.com/TemurG", lic: "CC BY 4.0", licUrl: "https://creativecommons.org/licenses/by/4.0/", note: "simplified" },
+  { what: "lily pad", title: "Lilypad", url: "https://sketchfab.com/NorahvanNimwegen", by: "NorahvanNimwegen", byUrl: "https://sketchfab.com/NorahvanNimwegen", lic: "CC BY 4.0", licUrl: "https://creativecommons.org/licenses/by/4.0/" },
+  { what: "lotus leaves", title: "GA Free_501_Modular Lotus Leaf Cluster", url: "https://sketchfab.com/galaxyabundant", by: "Galaxy Abundant", byUrl: "https://sketchfab.com/galaxyabundant", lic: "CC BY 4.0", licUrl: "https://creativecommons.org/licenses/by/4.0/", note: "simplified" },
+  { what: "pink lotus", title: "Pink Lotus Flower Cluster", url: "https://sketchfab.com/galaxyabundant", by: "Galaxy Abundant", byUrl: "https://sketchfab.com/galaxyabundant", lic: "CC BY 4.0", licUrl: "https://creativecommons.org/licenses/by/4.0/", note: "simplified" },
+  { what: "lotus blooms", title: "GA Free_401_Single Lotus Flower Cluster", url: "https://sketchfab.com/galaxyabundant", by: "Galaxy Abundant", byUrl: "https://sketchfab.com/galaxyabundant", lic: "CC BY 4.0", licUrl: "https://creativecommons.org/licenses/by/4.0/", note: "simplified" },
+  { what: "lotus clusters", title: "GA Free_401_Mature Lotus Flower Cluster", url: "https://sketchfab.com/galaxyabundant", by: "Galaxy Abundant", byUrl: "https://sketchfab.com/galaxyabundant", lic: "CC BY 4.0", licUrl: "https://creativecommons.org/licenses/by/4.0/", note: "simplified" },
+  { what: "blossoms", title: "GA Free_651_Mature Blossom Cluster", url: "https://sketchfab.com/galaxyabundant", by: "Galaxy Abundant", byUrl: "https://sketchfab.com/galaxyabundant", lic: "CC BY 4.0", licUrl: "https://creativecommons.org/licenses/by/4.0/", note: "simplified" },
+  { what: "mushrooms", title: "Mushrooms", url: "https://sketchfab.com/3d-models/mushrooms-c1918be1be1946709b54d71419599a0f", by: "Paulina", byUrl: "https://sketchfab.com/Byakko", lic: "CC BY-NC 4.0", licUrl: "https://creativecommons.org/licenses/by-nc/4.0/" },
+];
+---
+
+<Font cssVariable="--font-screen" preload />
+
+<section class="dream is-loading is-intro" data-dream aria-label="Home">
+  <h1 class="sr-only">Emina Garcia — Learning sciences, human–technology interaction, and design-based research</h1>
+
+  <div class="stage" data-stage aria-hidden="true"></div>
+  <div class="veil" aria-hidden="true"></div>
+
+  <!-- Intro: the scene opens wide; clicking the computer (or this bubble floating above it) sits you down -->
+  <button class="enter-btn" type="button" data-enter aria-label="Enter emina.os">click me</button>
+  <button class="back-btn" type="button" data-back>↩ step back</button>
+
+  <!-- The screen: real, focusable navigation pinned onto the 3D monitor -->
+  <nav class="screen" aria-label="Site sections" data-screen>
+    <div class="screen-inner">
+      <ul class="desktop">
+        {files.map((f) => (
+          <li>
+            <a class="file" href={f.href} data-file>
+              <svg class="icon" viewBox="0 0 48 40" aria-hidden="true">
+                {f.kind === "folder" ? (
+                  <>
+                    <path d="M3 8 Q3 5 6 5 L18 5 L22 9 L42 9 Q45 9 45 12 L45 34 Q45 37 42 37 L6 37 Q3 37 3 34Z" fill={f.tint} stroke="#6d5f7a" stroke-width="1.5" />
+                    <path d="M3 14 L45 14" stroke="#6d5f7a" stroke-width="1.2" opacity=".5" />
+                  </>
+                ) : (
+                  <>
+                    <path d="M12 2 L30 2 L38 10 L38 38 L12 38Z" fill="#fffaf0" stroke="#6d5f7a" stroke-width="1.5" />
+                    <path d="M30 2 L30 10 L38 10" fill={f.tint} stroke="#6d5f7a" stroke-width="1.2" />
+                    <path d="M17 17 H33 M17 23 H33 M17 29 H28" stroke="#9a8fa6" stroke-width="1.5" />
+                  </>
+                )}
+              </svg>
+              <span class="file-label">{f.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <!-- A window on the CRT: the opened section, browsable inside the computer -->
+      <div class="window" data-window hidden>
+        <div class="win-bar">
+          <span class="win-title" data-win-title>My Work</span>
+          <span class="win-actions">
+            <button class="win-full" type="button" data-win-full aria-label="Open this page full screen" title="Full screen">⤢</button>
+            <button class="win-close" type="button" data-win-close aria-label="Close window" title="Close">✕</button>
+          </span>
+        </div>
+        <iframe class="win-frame" data-win-frame title="Section opened on the computer screen" src="about:blank"></iframe>
+      </div>
+    </div>
+  </nav>
+
+  <details class="credit">
+    <summary>3D model credits</summary>
+    <ul>
+      {credits.map((c) => (
+        <li>
+          {c.what}: <a href={c.url} rel="noopener">“{c.title}”</a> by <a href={c.byUrl} rel="noopener">{c.by}</a>,
+          <a href={c.licUrl} rel="noopener">{c.lic}</a>{c.note && ` (${c.note})`}
+        </li>
+      ))}
+    </ul>
+  </details>
+</section>
+
+<script>
+  const scene = document.querySelector<HTMLElement>("[data-dream]");
+  if (scene) {
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Opening a file: inside the 3D computer it opens in a window on the screen
+    // (set up below once the scene is ready); otherwise a quick zoom, then navigate.
+    let openInScreen: ((a: HTMLAnchorElement) => boolean) | undefined;
+    scene.querySelectorAll<HTMLAnchorElement>("[data-file]").forEach((a) => {
+      a.addEventListener("click", (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        if (openInScreen?.(a)) {
+          e.preventDefault();
+          return;
+        }
+        if (still) return;
+        e.preventDefault();
+        a.classList.add("is-opening");
+        scene.classList.add("is-opening");
+        setTimeout(() => (location.href = a.href), 260);
+      });
+    });
+    addEventListener("pageshow", () => {
+      scene.classList.remove("is-opening");
+      scene.querySelectorAll(".is-opening").forEach((el) => el.classList.remove("is-opening"));
+    });
+
+    // The 3D greenhouse
+    const stage = scene.querySelector<HTMLElement>("[data-stage]");
+    const screenEl = scene.querySelector<HTMLElement>("[data-screen]");
+    const enterBtn = scene.querySelector<HTMLButtonElement>("[data-enter]");
+    const backBtn = scene.querySelector<HTMLButtonElement>("[data-back]");
+    const firstFile = scene.querySelector<HTMLAnchorElement>("[data-file]");
+    const KEY = "emina.os:entered";
+    const windowEl = scene.querySelector<HTMLElement>("[data-window]");
+    const frame = scene.querySelector<HTMLIFrameElement>("[data-win-frame]");
+    const winTitle = scene.querySelector<HTMLElement>("[data-win-title]");
+    const winClose = scene.querySelector<HTMLButtonElement>("[data-win-close]");
+    let opener: HTMLAnchorElement | undefined;
+    let closing = false;
+    let finishClose = () => {};
+    let keyboardEntry = false;
+    const fallback = () => {
+      scene.classList.remove("is-loading", "is-3d", "is-intro", "is-moving", "is-close", "is-screen");
+      scene.classList.add("is-fallback");
+    };
+    if (stage && screenEl) {
+      import("../../scripts/pond3d")
+        .then(async ({ webglAvailable, mountPond }) => {
+          if (!webglAvailable()) return fallback();
+          const view = await mountPond({
+            stage,
+            screen: screenEl,
+            still,
+            base: "/models",
+            startClose: sessionStorage.getItem(KEY) === "1",
+            onReady: () => {
+              scene.classList.add("is-3d");
+              requestAnimationFrame(() => scene.classList.remove("is-loading"));
+            },
+            onState: (s) => {
+              scene.classList.toggle("is-intro", s === "intro");
+              scene.classList.toggle("is-moving", s === "moving");
+              scene.classList.toggle("is-close", s === "close");
+              scene.classList.toggle("is-screen", s === "screen");
+              if (s === "screen" && windowEl && !windowEl.hidden) frame?.focus();
+              if (s === "close" && closing) finishClose();
+              if (s === "close") {
+                sessionStorage.setItem(KEY, "1");
+                if (keyboardEntry) firstFile?.focus();
+                keyboardEntry = false;
+              }
+              if (s === "intro") sessionStorage.removeItem(KEY);
+            },
+            tag: enterBtn ?? undefined,
+          });
+          enterBtn?.addEventListener("click", (e) => {
+            keyboardEntry = (e as PointerEvent).detail === 0; // keyboard "click"
+            view.enter();
+          });
+          // ---- the window on the screen ----
+          const small = () => Math.min(innerWidth, innerHeight) < 700;
+          openInScreen = (a) => {
+            if (small() || view.state !== "close" || !windowEl || !frame) return false;
+            opener = a;
+            if (winTitle) winTitle.textContent = a.querySelector(".file-label")?.textContent ?? "";
+            frame.src = a.href;
+            windowEl.hidden = false;
+            scene.classList.add("has-window");
+            view.zoomScreen();
+            return true;
+          };
+          const closeWindow = () => {
+            if (!windowEl || windowEl.hidden) return;
+            closing = true;
+            if (view.state === "screen") view.back();
+            else finishClose();
+          };
+          finishClose = () => {
+            closing = false;
+            if (!windowEl || !frame) return;
+            windowEl.hidden = true;
+            scene.classList.remove("has-window");
+            frame.src = "about:blank";
+            opener?.focus({ preventScroll: true });
+          };
+          winClose?.addEventListener("click", closeWindow);
+          // Full screen: leave the scene and open the page the window is showing.
+          scene.querySelector("[data-win-full]")?.addEventListener("click", () => {
+            let url = frame?.src || "";
+            try { url = frame?.contentWindow?.location.href || url; } catch (_) {}
+            if (url && url !== "about:blank") location.href = url;
+          });
+          frame?.addEventListener("load", () => {
+            try {
+              const w = frame.contentWindow!;
+              if (frame.src === "about:blank" || w.location.href === "about:blank") return;
+              // Never load the scene inside itself: a Home link closes the window.
+              if (w.location.pathname === "/" || w.location.pathname === "/index.html") return closeWindow();
+              const doc = frame.contentDocument!;
+              if (winTitle && opener) {
+                const section = opener.querySelector(".file-label")?.textContent ?? "";
+                const page = doc.title.split(/[|–—-]/)[0].trim();
+                winTitle.textContent = page && page !== section ? `${section} / ${page}` : section;
+              }
+              doc.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") closeWindow();
+              });
+            } catch {
+              /* a page from another site: leave it be */
+            }
+          });
+          backBtn?.addEventListener("click", () => {
+            if (windowEl && !windowEl.hidden) return closeWindow();
+            view.back();
+            enterBtn?.focus({ preventScroll: true });
+          });
+          addEventListener("keydown", (e) => {
+            if (e.key !== "Escape") return;
+            if (windowEl && !windowEl.hidden) closeWindow();
+            else if (view.state === "close") view.back();
+          });
+        })
+        .catch((err) => {
+          console.warn("3D scene unavailable, showing the flat screen", err);
+          fallback();
+        });
+    } else {
+      fallback();
+    }
+  }
+</script>
+
+<style>
+  .dream {
+    position: relative;
+    overflow: hidden;
+    height: 100svh;
+    min-height: 560px;
+    background:
+      radial-gradient(120% 70% at 50% 40%, #2f4f4c 0%, rgba(47, 79, 76, 0) 70%),
+      linear-gradient(180deg, #24403f 0%, #1a302e 60%, #0c1817 100%);
+    isolation: isolate;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .stage {
+    position: absolute;
+    inset: 0;
+  }
+  .stage :global(.greenhouse-canvas) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  /* soft cream fade while the models load */
+  .veil {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: #1c3331;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+  }
+  .dream.is-loading .veil { opacity: 1; }
+
+  /* ---- the screen ---- */
+  .screen {
+    position: absolute;
+    z-index: 3;
+    overflow: hidden;
+    container-type: inline-size;
+    color: #4a3f58;
+    background:
+      radial-gradient(120% 90% at 50% 40%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 70%),
+      linear-gradient(160deg, #e3efe6 0%, #ebe4f2 55%, #f3e2e4 100%);
+    box-shadow: inset 0 0 5cqi rgba(70, 95, 80, 0.35);
+    /* match the scene's faded film look */
+    filter: sepia(0.18) saturate(0.85) contrast(0.95);
+    opacity: 0;
+    transition: opacity 0.8s ease 0.3s;
+  }
+  .dream.is-3d .screen {
+    left: 0;
+    top: 0;
+    transform-origin: 0 0;
+    border-radius: 2.4cqi;
+  }
+  .dream.is-3d .screen {
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.6s ease, visibility 0s linear 0.6s;
+  }
+  .dream.is-3d.is-close:not(.is-loading) .screen,
+  .dream.is-3d.is-screen .screen,
+  .dream.is-3d.has-window .screen {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 0.6s ease, visibility 0s;
+  }
+
+  /* intro entry button: an oval "click me" bubble floating just above the computer
+     (pond3d keeps its left/top pinned to the computer's top); focusable for keyboards */
+  .enter-btn {
+    position: absolute;
+    z-index: 4;
+    left: 50%;
+    top: 40%;
+    transform: translate(-50%, -100%);
+    border: 0;
+    padding: 0.45rem 1.25rem 0.5rem;
+    border-radius: 50%;
+    font-family: var(--font-screen), monospace;
+    font-size: 1.25rem;
+    line-height: 1;
+    white-space: nowrap;
+    color: #fff1dc;
+    background: rgba(12, 26, 25, 0.62);
+    box-shadow: 0 0 0 1px rgba(255, 170, 90, 0.4), 0 0 18px rgba(255, 140, 50, 0.3);
+    backdrop-filter: blur(6px);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+  .dream.is-3d.is-intro:not(.is-loading) .enter-btn { opacity: 1; animation: hover-bob 2.8s ease-in-out infinite; }
+  .dream:not(.is-intro) .enter-btn { visibility: hidden; }
+  .enter-btn:hover { background: rgba(12, 26, 25, 0.82); }
+  .enter-btn:focus-visible { outline: 2px solid #ffb066; outline-offset: 3px; }
+  @keyframes hover-bob {
+    0%, 100% { transform: translate(-50%, -100%); box-shadow: 0 0 0 1px rgba(255, 170, 90, 0.4), 0 0 14px rgba(255, 140, 50, 0.25); }
+    50% { transform: translate(-50%, calc(-100% - 8px)); box-shadow: 0 0 0 1px rgba(255, 170, 90, 0.6), 0 0 24px rgba(255, 150, 60, 0.45); }
+  }
+
+  .back-btn {
+    position: absolute;
+    z-index: 4;
+    left: 1rem;
+    top: 1rem;
+    border: 0;
+    padding: 0.3rem 0.9rem;
+    border-radius: 999px;
+    font-family: var(--font-screen), monospace;
+    font-size: 1.15rem;
+    color: #f6ead6;
+    background: rgba(12, 26, 25, 0.55);
+    box-shadow: 0 0 0 1px rgba(255, 170, 90, 0.2);
+    backdrop-filter: blur(6px);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease, visibility 0s linear 0.5s;
+  }
+  .dream.is-close .back-btn,
+  .dream.is-screen .back-btn {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.5s ease 0.2s, visibility 0s;
+  }
+  .back-btn:hover,
+  .back-btn:focus-visible { background: rgba(12, 26, 25, 0.8); box-shadow: 0 0 0 1px rgba(255, 170, 90, 0.6), 0 0 18px rgba(255, 150, 60, 0.35); }
+
+  .dream.is-fallback .enter-btn,
+  .dream.is-fallback .back-btn { display: none; }
+  .dream.is-fallback .screen {
+    opacity: 1;
+    left: 50%;
+    top: 50%;
+    width: min(92vw, 560px);
+    aspect-ratio: 420 / 310;
+    transform: translate(-50%, -50%);
+    border-radius: 18px;
+    border: 14px solid #ece3cb;
+    box-shadow: 0 20px 50px rgba(40, 60, 40, 0.25), inset 0 0 22px rgba(70, 95, 80, 0.35);
+  }
+  .screen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(180deg, rgba(80, 70, 90, 0.06) 0 1px, transparent 1px 3px);
+    mix-blend-mode: multiply;
+  }
+  .screen-inner {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-screen), monospace;
+    font-size: 6.6cqi;
+  }
+  .desktop {
+    list-style: none;
+    margin: 0;
+    padding: 9cqi 4.9cqi 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.9cqi;
+    flex: 1;
+    align-content: start;
+  }
+  .file {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2cqi;
+    padding: 2.3cqi 1.2cqi;
+    min-height: 44px;
+    border-radius: 3.1cqi;
+    color: inherit;
+    text-decoration: none;
+    text-align: center;
+    line-height: 1.05;
+    transition: background 0.2s ease;
+  }
+  .icon {
+    width: 21cqi;
+    height: auto;
+    filter: drop-shadow(0 1.2cqi 1.6cqi rgba(109, 95, 122, 0.25));
+    transition: transform 0.2s ease;
+  }
+  .file-label {
+    padding: 0.2cqi 1.6cqi;
+    border-radius: 1.2cqi;
+  }
+  .file:hover,
+  .file:focus-visible {
+    background: rgba(255, 255, 255, 0.55);
+    outline: none;
+  }
+  .file:hover .icon,
+  .file:focus-visible .icon { transform: translateY(-1.2cqi); }
+  .file:hover .file-label,
+  .file:focus-visible .file-label {
+    background: #6d5f7a;
+    color: #fffaf2;
+  }
+  .file:focus-visible { box-shadow: 0 0 0 2px #6d5f7a; }
+  .file.is-opening .icon { transform: scale(1.25); }
+
+  /* ---- the window on the screen ---- */
+  .window {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #fffdf8;
+    animation: win-open 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .window[hidden] { display: none; }
+  @keyframes win-open {
+    from { opacity: 0; }
+  }
+  .screen-inner { position: relative; }
+  .win-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2cqi;
+    padding: 0.5cqi 1.2cqi 0.5cqi 2cqi;
+    font-size: 2.6cqi;
+    background: linear-gradient(180deg, #f4eef6, #e9e1ee);
+    border-bottom: 1px solid rgba(109, 95, 122, 0.3);
+  }
+  .win-title {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .win-actions { display: flex; align-items: center; gap: 1.2cqi; flex: none; }
+  .win-close,
+  .win-full {
+    border: 0;
+    width: 3.6cqi;
+    height: 3.6cqi;
+    border-radius: 1cqi;
+    font: inherit;
+    font-size: 2.4cqi;
+    line-height: 1;
+    color: #6d5f7a;
+    background: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+  }
+  .win-close:hover,
+  .win-close:focus-visible { background: #f4b8c8; outline: none; }
+  .win-full:hover,
+  .win-full:focus-visible { background: #d9cdea; outline: none; }
+  .win-frame {
+    flex: 1;
+    width: 100%;
+    border: 0;
+    background: #fffdf8;
+  }
+  /* while a window is open, the desktop steps back and the colours stay true */
+  .dream.has-window .desktop,
+  .dream.has-window .screen { filter: none; }
+
+  /* ---- credits and scroll cue ---- */
+  .credit {
+    position: absolute;
+    z-index: 4;
+    left: 1rem;
+    bottom: 0.9rem;
+    max-width: min(80vw, 30rem);
+    font-size: 0.72rem;
+    line-height: 1.4;
+    color: #f4f1e8;
+    text-shadow: 0 1px 2px rgba(20, 30, 20, 0.5);
+  }
+  .credit summary {
+    cursor: pointer;
+    opacity: 0.85;
+  }
+  .credit[open] {
+    padding: 0.6rem 0.8rem;
+    border-radius: 12px;
+    background: rgba(30, 42, 32, 0.6);
+    backdrop-filter: blur(8px);
+    text-shadow: none;
+  }
+  .credit ul { margin: 0.4rem 0 0; padding-left: 1rem; }
+  .credit a { color: inherit; }
+
+  @media (max-width: 640px) {
+    .screen-inner { font-size: 7.4cqi; }
+    .icon { width: 25cqi; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .veil, .screen, .file, .icon, .back-btn, .enter-btn { transition: none; }
+    .window { animation: none; }
+    .dream.is-3d.is-intro:not(.is-loading) .enter-btn { animation: none; }
+  }
+</style>

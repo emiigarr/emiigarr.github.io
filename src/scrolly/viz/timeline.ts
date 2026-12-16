@@ -11,6 +11,14 @@ type TimelineArgs = {
     unit?: string;
     xTickPrefix?: string;
     annotation?: { x: number; label: string };
+    /** Label each line at its right end (default true). Turn off when a legend carries the names. */
+    endLabels?: boolean;
+    dotRadius?: number;
+    /** Max number of x-axis ticks (default: one per integer step, up to 10). */
+    xTicks?: number;
+    xDomain?: [number, number];
+    /** "linear" draws straight segments between points (default: smooth monotone curve). */
+    curve?: "linear" | "monotone";
   };
 };
 
@@ -22,7 +30,8 @@ export default function renderTimeline({ mountEl, legendEl, props }: TimelineArg
 
   const W = 600;
   const H = 400;
-  const M = { top: 20, right: 74, bottom: 50, left: 50 };
+  const endLabels = props?.endLabels ?? true;
+  const M = { top: 20, right: endLabels ? 74 : 24, bottom: 50, left: 50 };
   const iW = W - M.left - M.right;
   const iH = H - M.top - M.bottom;
 
@@ -48,7 +57,7 @@ export default function renderTimeline({ mountEl, legendEl, props }: TimelineArg
   const allVals = series.flatMap((s) => data.map((d) => d[s.key]).filter((v) => typeof v === "number"));
   const yDomain = props?.yDomain || [Math.min(0, d3.min(allVals) ?? 0), (d3.max(allVals) ?? 1) * 1.1];
 
-  const x = d3.scaleLinear().domain([minX, maxX]).range([0, iW]);
+  const x = d3.scaleLinear().domain(props?.xDomain || [minX, maxX]).range([0, iW]);
   const y = d3.scaleLinear().domain(yDomain).range([iH, 0]).nice();
 
   svg.append("g").attr("class", "grid").call(d3.axisLeft(y).ticks(5).tickSize(-iW).tickFormat(""));
@@ -60,7 +69,7 @@ export default function renderTimeline({ mountEl, legendEl, props }: TimelineArg
     .call(
       d3
         .axisBottom(x)
-        .ticks(Math.min(maxX - minX + 1, 10))
+        .ticks(props?.xTicks ?? Math.min(maxX - minX + 1, 10))
         .tickFormat((d: number) => `${props?.xTickPrefix || ""}${d}`),
     );
   svg
@@ -72,10 +81,14 @@ export default function renderTimeline({ mountEl, legendEl, props }: TimelineArg
     .line()
     .x((d: any) => x(d.v))
     .y((d: any) => y(d.value))
-    .curve(d3.curveMonotoneX);
+    .curve(props?.curve === "linear" ? d3.curveLinear : d3.curveMonotoneX);
 
   series.forEach((s, i) => {
-    const lineData = data.map((d) => ({ v: d[xKey], value: d[s.key] }));
+    // Series may start late or skip waves: drop rows without a value.
+    const lineData = data
+      .map((d) => ({ v: d[xKey], value: d[s.key] }))
+      .filter((d) => typeof d.v === "number" && typeof d.value === "number");
+    if (!lineData.length) return;
     const path = svg
       .append("path")
       .datum(lineData)
@@ -99,7 +112,7 @@ export default function renderTimeline({ mountEl, legendEl, props }: TimelineArg
         .append("circle")
         .attr("cx", x(d.v))
         .attr("cy", y(d.value))
-        .attr("r", 3)
+        .attr("r", props?.dotRadius ?? 3)
         .attr("fill", s.color)
         .attr("opacity", 0)
         .transition()
@@ -108,6 +121,7 @@ export default function renderTimeline({ mountEl, legendEl, props }: TimelineArg
         .attr("opacity", 1);
     });
 
+    if (!endLabels) return;
     const last = lineData[lineData.length - 1];
     svg
       .append("text")

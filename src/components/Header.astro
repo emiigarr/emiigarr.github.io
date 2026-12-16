@@ -3,11 +3,22 @@ import { SITE_TITLE } from '../consts';
 import HeaderLink from './HeaderLink.astro';
 ---
 
+<!-- Inside the home page's 3D computer, pages run in a frame and the only way out
+     is the computer's own controls; opened as a full page, Home comes back. -->
+<script is:inline>
+	if (window.self !== window.top) document.documentElement.classList.add('in-computer');
+	// Home from a full page starts the scene from its opening view, not the close-up.
+	document.addEventListener('click', function (e) {
+		if (e.target.closest && e.target.closest('.home-link')) {
+			try { sessionStorage.removeItem('emina.os:entered'); } catch (_) {}
+		}
+	});
+</script>
 <header>
 	<nav>
-		<h2><a href="/">{SITE_TITLE}</a></h2>
+		<h2><span class="site-name">{SITE_TITLE}</span></h2>
 		<div class="internal-links">
-			<HeaderLink href="/">Home</HeaderLink>
+			<HeaderLink href="/" class="home-link">Home</HeaderLink>
 			<HeaderLink href="/scrolly">My Work</HeaderLink>
 			<HeaderLink href="/creative-projects">Creative Projects</HeaderLink>
 			<HeaderLink href="/about">About</HeaderLink>
@@ -26,8 +37,7 @@ import HeaderLink from './HeaderLink.astro';
 		font-size: 1.15em;
 		font-family: var(--font-display), serif;
 	}
-	h2 a,
-	h2 a.active {
+	h2 .site-name {
 		text-decoration: none;
 		color: var(--indigo);
 	}
@@ -43,6 +53,9 @@ import HeaderLink from './HeaderLink.astro';
 		color: var(--indigo-soft);
 		text-decoration: none;
 		font-size: 0.95em;
+	}
+	:global(html.in-computer) .internal-links :global(.home-link) {
+		display: none;
 	}
 	@media (max-width: 640px) {
 		header {

@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/ArticleLayout.astro';
+import PersonalCorner from '../components/about/PersonalCorner.astro';
 ---
 
 <Layout
@@ -7,7 +8,7 @@ import Layout from '../layouts/ArticleLayout.astro';
 	description="Emina Garcia's story — Okinawan, Korean, and Mexican heritage, and what shapes her work in education research."
 >
 	<p>
-		I come from a tiny but mighty island called Okinawa. My home is consistently ranked the poorest prefecture in Japan, and simultaneously the happiest with one of the highest longevity rates in the world.
+		I come from a tiny but mighty island called Okinawa. My home is consistently ranked the poorest prefecture in Japan and simultaneously the happiest, with one of the highest longevity rates in the world.
 	</p>
 
 	<p>
@@ -27,42 +28,35 @@ import Layout from '../layouts/ArticleLayout.astro';
 	</p>
 
 	<p>
-		This phrase captures the soul of Okinawan resilience grounded in joy, community, and deep respect for the spirits of nature.
-		These values are woven into the way I see the world - not as something to dominate or decode, but as something to relate to with care, humility, and patience.
+		This ethos is the epitome of Okinawan spirit, grounded in resilience, community, and deep respect for nature's spirits, passed down through generations that survived subjugation and assimilation by both mainland Japan and the United States.
+		It shapes how I exist within the world. Not as something to subdue, but as something to relate to with care, humility, and patience.
 	</p>
 
 	<p>
-		I am proud to come from a lineage of people who have survived colonization, assimilation, and military occupation by both mainland Japan and the United States.
-		However, claiming that pride has been a journey marked through turmoil.
-		As an Okinawan, Korean, Mexican, and neurodivergent woman, I never fit into the communities around me.
-		In Tokyo, I wasn't Japanese enough because I spoke the language with an Okinawan dialect.
-		In America, I wasn't American enough.
-		In Korea, I was too Japanese.
-		And in Mexico, I was told, "You're not really Latino" because I was too Asian to be associated with a Latino last name - Garcia - passed down from my Aztec grandfather.
-		You would think that being discriminated against by every single community that makes up who I am would make me inconspicuous. 
-		Lucky for me, it was quite the opposite! I stood out, often in uncomfortable or misunderstood ways.
+		I am proud to come from a lineage of resolute Ryukyu heritage, but claiming that pride required years of self-authorship.
+		As an Okinawan, Korean, Mexican, and neurodivergent woman, I learned early on that my diverse background prompted others to project their discomfort, often viewing my identity in fragments and deciding which parts were acceptable.
+		While living in Tokyo, I was deemed insufficiently Japanese because my Okinawan indigenous language influenced my Japanese accent.
+		Within my Mexican community, I was told, “You’re not really Latino,” because I was considered too Asian to carry my Latino last name, Garcia, passed down from my Aztec grandfather.
+		Each experience of ostracism made belonging feel conditional, as if acceptance required me to diminish parts of myself.
 	</p>
 
 	<p>
-		These experiences taught me at a young age that being different made people project their discomfort onto you.
-		And yet, during those challenging times, Okinawan values never left me.
-		I learned how to adapt, carry contradiction with grace, and to find small joys even in spaces where I didn't feel fully at home.
-		It wasn't until high school, when my dearest teacher Mr. Palmer helped me realize that my uniqueness wasn't something to hide, but a gift to offer.
-		He helped me reframe my story: I wasn't a "mutt". I was a bridge.
+		During these tumultuous times, Okinawan values became my anchor.
+		They taught me to adapt with resilience, shaped my capacious character, and empowered me to stay sanguine even when I didn't feel fully at home.
+		My high school teacher, Mr. Palmer, bridged these values to self-actualization by showing me that my uniqueness wasn’t something to hide, but an empowering gift.
+		I stopped viewing myself as a “mutt” and began to see myself as a tether to build a more inclusive world.
 	</p>
 
 	<p>
-		Today, I carry that lesson forward with purpose.
-		I aspire to become an educator and researcher to become a leader in education reform and drive innovations through interdisciplinary practices.
-		And those ambitions are shaped by my worldview rooted in my lived experiences and Okinawan resilience:
-		That everything will work out not because it's easy, but because we persevere together.
-		That liberation comes from connection, not through erasure.
-		And that joy, even in hardship, is a radical act of resistance and healing.
+		Today, my lived experiences fuel my academic and professional ambitions to build a brighter future through the power of education, because I believe education is the catalyst for human flourishing.
+		I aspire to become an educator and researcher, a leader in education reform, and a driver of innovative change through interdisciplinary, student-centered missions.
 	</p>
 
 	<p>
-		I truly believe that authentically showing up to this work is crucial to heal the current education system and empower future generations to come.
-		This is what future education should be striving for, nothing less, and I commit to continue acting as a bridge to be that change for this important work ahead.
+		I truly believe that authentically showing up for this work is crucial to uplifting the current education system and empowering future generations.
+		This is what the future of education should strive for, nothing less, and I commit to continuing to act as a bridge to foster equitable change for this important work ahead, not because transformation is easy, but because we persevere together; that liberation comes from connection, not dominance; and that joy, even in hardship, is a radical act of resistance and healing.
 	</p>
 
+	{/* Personal Corner hidden for now. To show it again, change false to true. */}
+	{false && <PersonalCorner />}
 </Layout>

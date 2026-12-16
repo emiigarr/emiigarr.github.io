@@ -39,7 +39,7 @@ const resultStep = (stage: number) => ({
 
 export const config = {
   metadata: {
-    title: "Social Media, Loneliness, and AI: Implications for Cognitive Autonomy Through A Structural Equation Modeling Lens",
+    title: "Social Media, Loneliness, and AI: Implications for Cognitive Autonomy Through a Structural Equation Modeling Lens",
     description:
       "A scrollytelling walkthrough of an original SEM study (N=254) testing whether social media use erodes cognitive autonomy through loneliness and AI engagement.",
     brand: "Cognitive Autonomy in the Age of AI",
@@ -74,7 +74,7 @@ export const config = {
       mobileLabel: "Epidemic",
       viz: {
         key: "uncertaintybar",
-        title: "% of Lonely Individuals by the WHO (World Health Organization) Region: 2014–2023",
+        title: "% of People Experiencing Loneliness by WHO (World Health Organization) Region, 2014–2023",
         mount: "svg",
         legend: true,
         captionHtml:
@@ -246,7 +246,7 @@ export const config = {
     <div class="footer-inner">
       <div class="footer-thesis">
         <div class="footer-label">Full Report</div>
-        <p><em>Social Media, Loneliness, and AI Trust: Implications for Cognitive Autonomy Through A Structural Equation Modeling Lens</em></p>
+        <p><em>Social Media, Loneliness, and AI Trust: Implications for Cognitive Autonomy Through a Structural Equation Modeling Lens</em></p>
       </div>
       <div class="footer-meta">
         <p><strong>Research by:</strong> Emina Garcia</p>

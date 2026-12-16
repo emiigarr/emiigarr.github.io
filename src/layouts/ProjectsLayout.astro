@@ -8,11 +8,13 @@ import type { ProjectItem } from '../components/projects/ProjectCard.astro';
 interface Props {
   title: string;
   description: string;
-  intro?: string;
+  /** One string, or a list of strings: each item becomes its own paragraph. */
+  intro?: string | string[];
   projects: ProjectItem[];
 }
 
 const { title, description, intro, projects } = Astro.props;
+const introParas = (Array.isArray(intro) ? intro : intro ? [intro] : []).filter((p) => p.trim());
 ---
 
 <html lang="en">
@@ -30,8 +32,9 @@ const { title, description, intro, projects } = Astro.props;
 
       .project-intro p {
         color: var(--indigo-soft);
-        max-width: 640px;
+        max-width: none;
         font-size: 1.05rem;
+        margin: 0 0 0.9em;
       }
 
       .project-grid {
@@ -59,7 +62,7 @@ const { title, description, intro, projects } = Astro.props;
     <main>
       <div class="project-intro">
         <h1>{title}</h1>
-        {intro && <p>{intro}</p>}
+        {introParas.map((para) => <p>{para}</p>)}
       </div>
 
       <div class="project-grid">

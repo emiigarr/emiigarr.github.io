@@ -1,0 +1,625 @@
+---
+// "A Personal Corner" at the bottom of the About page: a bookshelf, a record
+// crate, a gallery wall, postcards and a moodboard. Content lives in
+// src/data/personal-corner.ts; empty lists show dashed placeholder slots.
+import {
+  intro,
+  books,
+  music,
+  paintings,
+  architecture,
+  fashion,
+} from '../../data/personal-corner';
+
+// Dye palette the shelf cycles through, with a readable ink for each.
+const DYES = [
+  { bg: 'var(--indigo)', ink: 'var(--cloth)' },
+  { bg: 'var(--persimmon)', ink: 'var(--cloth)' },
+  { bg: 'var(--ochre)', ink: 'var(--indigo)' },
+  { bg: 'var(--indigo-soft)', ink: 'var(--cloth)' },
+  { bg: 'var(--persimmon-deep)', ink: 'var(--cloth)' },
+  { bg: 'var(--ochre-deep)', ink: 'var(--cloth)' },
+];
+const dye = (i: number) => DYES[i % DYES.length];
+const swatch = (i: number) =>
+  `linear-gradient(135deg, ${dye(i).bg}, ${dye(i + 2).bg})`;
+
+const SPINE_W = { thin: 30, medium: 40, thick: 54 } as const;
+const SPINE_H = [168, 184, 158, 176, 192, 162, 180];
+
+const empty = (n: number) => Array.from({ length: n }, (_, i) => i);
+---
+
+<section class="corner" aria-labelledby="corner-title">
+  <div class="corner-head">
+    <span class="corner-rule" aria-hidden="true"></span>
+    <h2 id="corner-title">A Personal Corner</h2>
+    <span class="corner-rule" aria-hidden="true"></span>
+  </div>
+  {intro && <p class="corner-intro">{intro}</p>}
+
+  <!-- Books: a shelf of spines -->
+  <div class="block">
+    <h3 class="block-title">Books</h3>
+    <div class="bookshelf" data-bookshelf>
+      <div class="spines">
+        {
+          books.length
+            ? books.map((b, i) => {
+                const d = b.color ? { bg: b.color, ink: 'var(--cloth)' } : dye(i);
+                return (
+                  <button
+                    type="button"
+                    class="spine"
+                    style={`--spine:${d.bg};--spine-ink:${d.ink};width:${SPINE_W[b.thickness ?? 'medium']}px;height:${SPINE_H[i % SPINE_H.length]}px`}
+                    data-title={b.title}
+                    data-author={b.author}
+                    data-note={b.note ?? ''}
+                    aria-label={`${b.title} by ${b.author}`}
+                  >
+                    <span class="spine-title">{b.title}</span>
+                    {b.nowReading && <span class="ribbon" title="Currently reading" />}
+                  </button>
+                );
+              })
+            : empty(7).map((i) => (
+                <div
+                  class="spine is-empty"
+                  style={`width:${[40, 30, 54, 40, 30, 46, 36][i]}px;height:${SPINE_H[i]}px`}
+                  aria-hidden="true"
+                />
+              ))
+        }
+      </div>
+      <div class="shelf-board" aria-hidden="true"></div>
+      <div class="book-note" aria-live="polite" data-book-note>
+        {
+          books.length ? (
+            <span class="hint">Pick a book off the shelf.</span>
+          ) : (
+            <span class="hint">Books coming soon.</span>
+          )
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Music: a crate of records -->
+  <div class="block">
+    <h3 class="block-title">Music</h3>
+    <div class="crate">
+      {
+        music.length
+          ? music.map((m, i) => (
+              <figure class="record" tabindex="0" style={`--label:${dye(i).bg}`}>
+                <div class="disc" aria-hidden="true"><span class="hole" /></div>
+                <figcaption>
+                  <strong>{m.artist}</strong>
+                  {m.favorite && <span class="sub">♪ {m.favorite}</span>}
+                  {m.note && <span class="sub">{m.note}</span>}
+                </figcaption>
+              </figure>
+            ))
+          : empty(4).map(() => (
+              <div class="record is-empty" aria-hidden="true">
+                <div class="disc" />
+              </div>
+            ))
+      }
+    </div>
+  </div>
+
+  <!-- Paintings: a gallery wall -->
+  <div class="block">
+    <h3 class="block-title">Paintings</h3>
+    <div class="gallery">
+      {
+        paintings.length
+          ? paintings.map((p, i) => (
+              <figure class="frame">
+                <div class="canvas" style={p.image ? '' : `background:${swatch(i)}`}>
+                  {p.image && <img src={p.image} alt={`${p.title} by ${p.artist}`} loading="lazy" />}
+                </div>
+                <figcaption class="plate">
+                  <strong>{p.title}</strong>
+                  <span>
+                    {p.artist}
+                    {p.year && `, ${p.year}`}
+                  </span>
+                  {p.note && <span class="sub">{p.note}</span>}
+                </figcaption>
+              </figure>
+            ))
+          : empty(4).map(() => (
+              <div class="frame is-empty" aria-hidden="true">
+                <div class="canvas" />
+              </div>
+            ))
+      }
+    </div>
+  </div>
+
+  <!-- Architecture: postcards -->
+  <div class="block">
+    <h3 class="block-title">Architecture</h3>
+    <div class="postcards">
+      {
+        architecture.length
+          ? architecture.map((a, i) => (
+              <figure class="postcard">
+                <span class="stamp" style={`--stamp:${dye(i + 1).bg}`} aria-hidden="true" />
+                <div class="photo" style={a.image ? '' : `background:${swatch(i + 1)}`}>
+                  {a.image && <img src={a.image} alt={a.name} loading="lazy" />}
+                </div>
+                <figcaption>
+                  <strong>{a.name}</strong>
+                  {a.place && <span>{a.place}</span>}
+                  {a.architect && <span class="sub">{a.architect}</span>}
+                </figcaption>
+              </figure>
+            ))
+          : empty(3).map(() => (
+              <div class="postcard is-empty" aria-hidden="true">
+                <div class="photo" />
+              </div>
+            ))
+      }
+    </div>
+  </div>
+
+  <!-- Fashion: a moodboard of polaroids -->
+  <div class="block">
+    <h3 class="block-title">Fashion</h3>
+    <div class="moodboard">
+      {
+        fashion.length
+          ? fashion.map((f, i) => (
+              <figure class="polaroid">
+                <div class="photo" style={f.image ? '' : `background:${swatch(i + 3)}`}>
+                  {f.image && <img src={f.image} alt={f.label} loading="lazy" />}
+                </div>
+                <figcaption>
+                  <strong>{f.label}</strong>
+                  {f.note && <span class="sub">{f.note}</span>}
+                </figcaption>
+              </figure>
+            ))
+          : empty(4).map(() => (
+              <div class="polaroid is-empty" aria-hidden="true">
+                <div class="photo" />
+              </div>
+            ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  // Bookshelf: hovering, focusing or tapping a spine pulls it out and shows
+  // its title, author and note in the card under the shelf.
+  document.querySelectorAll<HTMLElement>('[data-bookshelf]').forEach((shelf) => {
+    const note = shelf.querySelector<HTMLElement>('[data-book-note]');
+    if (!note) return;
+    const pick = (spine: HTMLElement) => {
+      shelf.querySelectorAll('.spine.is-picked').forEach((s) => s.classList.remove('is-picked'));
+      spine.classList.add('is-picked');
+      const { title = '', author = '', note: why = '' } = spine.dataset;
+      note.replaceChildren();
+      const t = document.createElement('strong');
+      t.textContent = title;
+      const a = document.createElement('span');
+      a.className = 'by';
+      a.textContent = ` by ${author}`;
+      note.append(t, a);
+      if (why) {
+        const w = document.createElement('p');
+        w.textContent = why;
+        note.append(w);
+      }
+    };
+    shelf.querySelectorAll<HTMLElement>('button.spine').forEach((spine) => {
+      spine.addEventListener('mouseenter', () => pick(spine));
+      spine.addEventListener('focus', () => pick(spine));
+      spine.addEventListener('click', () => pick(spine));
+    });
+  });
+</script>
+
+<style>
+  .corner {
+    margin-top: 4em;
+    padding-top: 1em;
+  }
+
+  .corner-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .corner-head h2 {
+    margin: 0;
+    white-space: nowrap;
+    font-family: var(--font-display), serif;
+    color: var(--indigo);
+  }
+  .corner-rule {
+    flex: 1;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--persimmon) 0 10px, transparent 10px 16px);
+    opacity: 0.6;
+  }
+  .corner-intro {
+    text-align: center;
+    color: var(--indigo-soft);
+    margin: 0.8em 0 0;
+  }
+
+  .block {
+    margin-top: 2.6em;
+  }
+  .block-title {
+    font-family: var(--font-body), sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--persimmon);
+    margin: 0 0 1em;
+    text-align: left;
+  }
+
+  .sub {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--indigo-muted);
+  }
+
+  /* placeholders */
+  .is-empty {
+    border: 1.5px dashed var(--cloth-line) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  /* ── Books ─────────────────────────────────────────────── */
+  .bookshelf {
+    overflow-x: auto;
+    padding-top: 20px;
+  }
+  .spines {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    padding: 0 16px;
+    min-height: 200px;
+  }
+  .spine {
+    position: relative;
+    flex: none;
+    border: none;
+    padding: 10px 0;
+    border-radius: 3px 3px 1px 1px;
+    background:
+      linear-gradient(90deg, rgba(0, 0, 0, 0.18), transparent 22%, transparent 78%, rgba(0, 0, 0, 0.2)),
+      var(--spine);
+    color: var(--spine-ink);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    transform-origin: bottom center;
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .spine::before,
+  .spine::after {
+    content: '';
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    height: 2px;
+    background: currentColor;
+    opacity: 0.45;
+  }
+  .spine::before {
+    top: 8px;
+  }
+  .spine::after {
+    bottom: 8px;
+  }
+  .spine.is-empty::before,
+  .spine.is-empty::after {
+    display: none;
+  }
+  .spine-title {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: var(--font-display), serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.1;
+    max-height: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .spine:hover,
+  .spine:focus-visible,
+  .spine.is-picked {
+    transform: translateY(-14px) rotate(-2deg);
+  }
+  .spine:focus-visible {
+    outline: 2px solid var(--persimmon);
+    outline-offset: 3px;
+  }
+  .ribbon {
+    position: absolute;
+    top: 0;
+    right: 6px;
+    width: 7px;
+    height: 34px;
+    background: var(--persimmon);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+    transform: translateY(-6px);
+  }
+  .shelf-board {
+    height: 12px;
+    border-radius: 2px;
+    background: linear-gradient(var(--ochre-deep), #8a6420);
+    box-shadow: 0 6px 10px rgba(29, 41, 51, 0.18);
+  }
+  .book-note {
+    margin-top: 14px;
+    min-height: 3.2em;
+    padding: 12px 16px;
+    border-left: 3px solid var(--persimmon);
+    background: var(--cloth-deep);
+    font-size: 0.95rem;
+  }
+  .book-note :global(strong) {
+    font-family: var(--font-display), serif;
+    font-style: italic;
+  }
+  .book-note :global(.by) {
+    color: var(--indigo-soft);
+  }
+  .book-note :global(p) {
+    margin: 0.3em 0 0;
+    color: var(--indigo-soft);
+  }
+  .hint {
+    color: var(--indigo-muted);
+    font-style: italic;
+  }
+
+  /* ── Music ─────────────────────────────────────────────── */
+  .crate {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 24px;
+  }
+  .record {
+    margin: 0;
+    text-align: center;
+    outline: none;
+  }
+  .record.is-empty {
+    border: none !important;
+  }
+  .disc {
+    position: relative;
+    width: 120px;
+    aspect-ratio: 1;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle, var(--label) 0 18%, var(--cloth) 18% 19.5%, transparent 19.5%),
+      repeating-radial-gradient(circle, #1d2933 0 2px, #2b3a47 2px 3px);
+    box-shadow: 0 6px 14px rgba(29, 41, 51, 0.25);
+    animation: spin 3.2s linear infinite paused;
+  }
+  .record.is-empty .disc {
+    border: 1.5px dashed var(--cloth-line);
+    background: transparent;
+    box-shadow: none;
+  }
+  .hole {
+    position: absolute;
+    inset: 48%;
+    border-radius: 50%;
+    background: var(--cloth);
+  }
+  .record:hover .disc,
+  .record:focus-visible .disc {
+    animation-play-state: running;
+  }
+  .record:focus-visible .disc {
+    outline: 2px solid var(--persimmon);
+    outline-offset: 4px;
+  }
+  .record figcaption,
+  .plate,
+  .postcard figcaption,
+  .polaroid figcaption {
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+  .record strong,
+  .plate strong,
+  .postcard strong,
+  .polaroid strong {
+    display: block;
+    font-family: var(--font-display), serif;
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* ── Paintings ─────────────────────────────────────────── */
+  .gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 22px;
+    padding: 10px 0;
+  }
+  .frame {
+    margin: 0;
+    width: 150px;
+  }
+  .frame:nth-child(2n) {
+    margin-top: 26px;
+  }
+  .frame:nth-child(3n) {
+    margin-top: 12px;
+  }
+  .canvas {
+    aspect-ratio: 4 / 5;
+    border: 9px solid var(--ochre-deep);
+    outline: 1px solid rgba(0, 0, 0, 0.25);
+    padding: 8px;
+    background-clip: content-box !important;
+    box-shadow: 0 8px 16px rgba(29, 41, 51, 0.2);
+    overflow: hidden;
+  }
+  .canvas img,
+  .photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .frame.is-empty {
+    border: none !important;
+  }
+  .frame.is-empty .canvas {
+    border: 1.5px dashed var(--cloth-line);
+    outline: none;
+    box-shadow: none;
+  }
+  .plate {
+    margin-top: 10px;
+    padding: 6px 8px;
+    background: var(--cloth-deep);
+    border: 1px solid var(--cloth-line);
+    text-align: center;
+  }
+
+  /* ── Architecture ──────────────────────────────────────── */
+  .postcards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 22px;
+  }
+  .postcard {
+    position: relative;
+    margin: 0;
+    padding: 10px 10px 12px;
+    background: #fbf6ec;
+    box-shadow: 0 6px 14px rgba(29, 41, 51, 0.15);
+    transform: rotate(-1.5deg);
+    transition: transform 0.3s ease;
+  }
+  .postcard:nth-child(2n) {
+    transform: rotate(1.5deg);
+  }
+  .postcard:hover {
+    transform: rotate(0) translateY(-4px);
+  }
+  .postcard .photo {
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+  }
+  .postcard figcaption {
+    padding-top: 8px;
+  }
+  .stamp {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 30px;
+    height: 36px;
+    z-index: 1;
+    background: var(--stamp);
+    border: 3px dotted #fbf6ec;
+    outline: 1px solid rgba(0, 0, 0, 0.15);
+  }
+  .postcard.is-empty {
+    transform: none;
+  }
+  .postcard.is-empty .photo {
+    border: none;
+  }
+
+  /* ── Fashion ───────────────────────────────────────────── */
+  .moodboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 26px 20px;
+    padding-top: 8px;
+  }
+  .polaroid {
+    position: relative;
+    margin: 0;
+    padding: 10px 10px 14px;
+    background: #fffdf8;
+    box-shadow: 0 6px 14px rgba(29, 41, 51, 0.16);
+    transform: rotate(2deg);
+    transition: transform 0.3s ease;
+  }
+  .polaroid:nth-child(2n) {
+    transform: rotate(-2.5deg);
+  }
+  .polaroid:nth-child(3n) {
+    transform: rotate(1deg);
+  }
+  .polaroid:hover {
+    transform: rotate(0) scale(1.03);
+  }
+  .polaroid::before {
+    content: '';
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    width: 64px;
+    height: 20px;
+    transform: translateX(-50%) rotate(-3deg);
+    background: color-mix(in srgb, var(--ochre) 60%, transparent);
+  }
+  .polaroid .photo {
+    aspect-ratio: 1;
+    overflow: hidden;
+  }
+  .polaroid figcaption {
+    padding-top: 10px;
+    text-align: center;
+  }
+  .polaroid.is-empty {
+    transform: none;
+    min-height: 170px;
+  }
+  .polaroid.is-empty::before {
+    opacity: 0.35;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spine,
+    .postcard,
+    .polaroid {
+      transition: none;
+    }
+    .spine:hover,
+    .spine:focus-visible,
+    .spine.is-picked {
+      transform: translateY(-14px);
+    }
+    .disc {
+      animation: none;
+    }
+    .postcard:hover,
+    .polaroid:hover {
+      transform: none;
+    }
+  }
+</style>

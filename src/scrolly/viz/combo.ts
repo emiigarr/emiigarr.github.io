@@ -9,6 +9,8 @@ type ComboArgs = {
     lineLabel?: string;
     barUnit?: string;
     lineUnit?: string;
+    barAxisTitle?: string;
+    lineAxisTitle?: string;
     barColor?: string;
     lineColor?: string;
     barDomain?: [number, number];
@@ -30,7 +32,13 @@ export default function renderCombo({ mountEl, legendEl, props }: ComboArgs) {
 
   const W = 600;
   const H = 400;
-  const M = { top: 24, right: 50, bottom: 40, left: 46 };
+  // Room at the sides for the sideways axis titles, when there are any.
+  const M = {
+    top: 24,
+    right: props?.lineAxisTitle ? 68 : 50,
+    bottom: 40,
+    left: props?.barAxisTitle ? 66 : 46,
+  };
   const iW = W - M.left - M.right;
   const iH = H - M.top - M.bottom;
 
@@ -86,6 +94,22 @@ export default function renderCombo({ mountEl, legendEl, props }: ComboArgs) {
     .attr("transform", `translate(${iW},0)`)
     .call(d3.axisRight(yLine).ticks(5).tickFormat((d: number) => `${d}${lineUnit}`))
     .call((g: any) => g.selectAll("text").attr("fill", lineColor));
+
+  // Axis titles, set sideways along each vertical axis to save width.
+  const axisTitle = (text: string, xPos: number, angle: number, color: string) =>
+    svg
+      .append("text")
+      .attr("class", "axis-title")
+      .attr("transform", `translate(${xPos},${iH / 2}) rotate(${angle})`)
+      .attr("text-anchor", "middle")
+      .attr("dominant-baseline", "middle")
+      .attr("fill", color)
+      .attr("font-size", 13)
+      .style("font-family", "var(--font-sans)")
+      .attr("font-weight", 600)
+      .text(text);
+  if (props?.barAxisTitle) axisTitle(props.barAxisTitle, -M.left + 12, -90, barColor);
+  if (props?.lineAxisTitle) axisTitle(props.lineAxisTitle, iW + M.right - 12, 90, lineColor);
 
   const sortedX = [...xVals].sort((a, b) => a - b);
   const minGap = sortedX.reduce((min, v, i) => (i === 0 ? min : Math.min(min, v - sortedX[i - 1])), Infinity);

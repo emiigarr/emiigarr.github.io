@@ -1,0 +1,52 @@
+---
+// Stand-in page for a scrolly story that isn't ready yet (production build only).
+import BaseHead from '../BaseHead.astro';
+import Footer from '../Footer.astro';
+import Header from '../Header.astro';
+import UnderConstructionSign from './UnderConstructionSign.astro';
+---
+
+<html lang="en">
+  <head>
+    <BaseHead title="Under Construction" description="This story is still being built." />
+    <meta name="robots" content="noindex" />
+    <style>
+      .uc-wrap {
+        max-width: 620px;
+        margin: 4em auto;
+        text-align: center;
+      }
+      .uc-wrap h1 {
+        margin: 1.2em 0 0.4em;
+      }
+      .uc-wrap p {
+        color: var(--indigo-soft);
+        margin: 0 auto 1.6em;
+      }
+      .uc-back {
+        font-family: var(--font-body), sans-serif;
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--persimmon);
+        text-decoration: none;
+      }
+      .uc-back:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <Header />
+    <main>
+      <div class="uc-wrap">
+        <UnderConstructionSign variant="page" />
+        <h1>Under Construction</h1>
+        <p>This story is still being built. Check back soon.</p>
+        <a class="uc-back" href="/scrolly">← Back to My Work</a>
+      </div>
+    </main>
+    <Footer />
+  </body>
+</html>

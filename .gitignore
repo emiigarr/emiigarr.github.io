@@ -28,3 +28,12 @@ scrolly-reference/
 
 # ad-hoc verification screenshots
 scratchpad_*.png
+
+# Sketchfab "Standard"-licence models: kept locally, never published
+grass.glb
+green_bush.glb
+
+# local reference images
+/Screenshot *.png
+/Free wallpaper _3.jpeg
+/_ (2).jpeg

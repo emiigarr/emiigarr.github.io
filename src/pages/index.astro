@@ -1,7 +1,6 @@
 ---
 import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
-import Header from '../components/Header.astro';
+import DreamScene from '../components/home/DreamScene.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 ---
 
@@ -11,37 +10,16 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
 	</head>
 	<body>
-		<Header />
-		<main>
-			<div class="dye-panel">
-				<h1>Hi, I'm Emina!</h1>
-				<p>
-					I'm a master's student studying Education Data Science at Stanford, building my research and academic career towards the intersection of learning sciences, human-technology interaction, and design-based research.
-				</p>
-				<p>
-					I am particularly interested in how students learn and sensemake in technology-mediated learning experiences during STEM education, and translating those findings to support research practices and the design of student-centered technologies.
-				</p>
-				<p>
-					As a purpose driven researcher, I am passionate about expanding equitable learning experiences through community-centered research, mixed methods, and responsible, reflective use of data.
-					My goal is to research the cognitive and educational contingencies involved in implementing technology in classrooms and co-creating sustainable, scalable interventions with all stakeholders, particularly in diverse and disadvantaged contexts.
-				</p>
-			</div>
-		</main>
-		<Footer />
+		<DreamScene />
 	</body>
 </html>
 
-<style>
-	main {
-		padding-top: 4em;
-		padding-bottom: 4em;
-	}
-	h1 {
-		font-size: clamp(2.4rem, 6vw, 3.4rem);
-	}
-	@media (max-width: 640px) {
-		main {
-			padding-top: 2em;
-		}
+<style is:global>
+	/* The home page is only the scene: one full screen, no scrolling. */
+	html:has(body > .dream),
+	body:has(> .dream) {
+		margin: 0;
+		height: 100%;
+		overflow: hidden;
 	}
 </style>

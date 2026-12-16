@@ -9,7 +9,15 @@ import react from '@astrojs/react';
 // https://astro.build/config
 export default defineConfig({
     site: 'https://emiigarr.github.io',
-    integrations: [mdx(), sitemap(), react()],
+    integrations: [
+        mdx(),
+        sitemap({
+            // Stories marked underConstruction stay out of the sitemap.
+            // Remove a slug here when its story goes live.
+            filter: (page) => !/scrolly\/(rapid-family-covid|clinical-mind-ai)\//.test(page),
+        }),
+        react(),
+    ],
     fonts: [
         {
             // Display/headline voice — warm, soft-serif with real character
@@ -28,6 +36,14 @@ export default defineConfig({
             name: 'Inter',
             cssVariable: '--font-body',
             fallbacks: ['system-ui', 'sans-serif'],
+        },
+        {
+            // Retro terminal face for the home page's computer screen.
+            provider: fontProviders.google(),
+            name: 'VT323',
+            cssVariable: '--font-screen',
+            weights: [400],
+            fallbacks: ['ui-monospace', 'monospace'],
         },
     ],
 });

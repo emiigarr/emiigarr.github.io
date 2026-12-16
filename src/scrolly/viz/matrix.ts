@@ -9,7 +9,10 @@ export default function renderMatrix({ mountEl, props }: MatrixArgs) {
 
   const W = 600;
   const H = 400;
-  const M = { top: 60, right: 20, bottom: 20, left: 100 };
+  const heat = props?.heat as
+    | { max?: number; low?: string; high?: string; legendLabel?: string }
+    | undefined;
+  const M = { top: 60, right: 20, bottom: heat ? 64 : 20, left: 110 };
   const iW = W - M.left - M.right;
   const iH = H - M.top - M.bottom;
 
@@ -64,6 +67,13 @@ export default function renderMatrix({ mountEl, props }: MatrixArgs) {
     .attr("dominant-baseline", "middle")
     .text((d: string) => d);
 
+  // Heatmap mode: shade each cell by its numeric value on a single-hue ramp.
+  const num = (v: string | null) => (v ? parseFloat(v.replace(/[^0-9.\-]/g, "")) : NaN);
+  const heatMax = heat?.max ?? 100;
+  const heatColor = heat
+    ? d3.scaleSequential(d3.interpolateRgb(heat.low ?? "#F7EBDD", heat.high ?? "#9E3B25")).domain([0, heatMax])
+    : null;
+
   // Matrix Cells
   parties.forEach((party, pi) => {
     media.forEach((m, mi) => {
@@ -80,6 +90,7 @@ export default function renderMatrix({ mountEl, props }: MatrixArgs) {
         .attr("width", x.bandwidth())
         .attr("height", y.bandwidth())
         .attr("class", `matrix-cell-rect ${isSig ? "sig" : "not-sig"}`);
+      if (heatColor && isSig) cellG.select("rect").style("fill", heatColor(Math.min(num(val), heatMax)));
 
       // Cell Text
       cellG
@@ -88,9 +99,17 @@ export default function renderMatrix({ mountEl, props }: MatrixArgs) {
         .attr("y", y.bandwidth() / 2)
         .attr("class", `matrix-cell-text ${isSig ? "sig" : "not-sig"}`)
         .text(val || "—");
+      if (heatColor && isSig) {
+        cellG
+          .select("text")
+          .style("fill", num(val) > heatMax * 0.45 ? "#fff" : "var(--ink)")
+          .style("font-size", "13px");
+      }
 
       // Tooltip (using SVG title)
-      cellG.append("title").text(val ? `β=${val}, p<0.05` : "Not significant");
+      cellG
+        .append("title")
+        .text(heat ? (val ? `${party}: ${val} at ${m}` : "No data") : val ? `β=${val}, p<0.05` : "Not significant");
 
       // Animate reveal
       cellG
@@ -100,4 +119,33 @@ export default function renderMatrix({ mountEl, props }: MatrixArgs) {
         .attr("opacity", 1);
     });
   });
+
+  // Heatmap legend: a gradient bar from 0 to the max value.
+  if (heat && heatColor) {
+    const lw = Math.min(220, iW);
+    const lx = M.left + (iW - lw) / 2;
+    const ly = H - 34;
+    const gradId = "matrix-heat-grad";
+    const grad = svg
+      .append("defs")
+      .append("linearGradient")
+      .attr("id", gradId);
+    [0, 0.5, 1].forEach((t) =>
+      grad.append("stop").attr("offset", `${t * 100}%`).attr("stop-color", heatColor(t * heatMax)),
+    );
+    const lg = svg.append("g").attr("transform", `translate(${lx},${ly})`);
+    lg.append("rect").attr("width", lw).attr("height", 8).attr("rx", 4).attr("fill", `url(#${gradId})`);
+    const tick = (x: number, anchor: string, label: string, yPos = 22) =>
+      lg
+        .append("text")
+        .attr("x", x)
+        .attr("y", yPos)
+        .attr("text-anchor", anchor)
+        .attr("class", "matrix-label")
+        .style("font-weight", "500")
+        .text(label);
+    tick(0, "start", "0%");
+    tick(lw, "end", `${heatMax}%`);
+    if (heat.legendLabel) tick(lw / 2, "middle", heat.legendLabel, -8);
+  }
 }

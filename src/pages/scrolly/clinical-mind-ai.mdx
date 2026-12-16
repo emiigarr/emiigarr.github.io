@@ -1,6 +1,9 @@
 ---
 layout: ../../layouts/ScrollyLayout.astro
 configId: clinical-mind-ai
+# Hidden on the live site while still being written. Delete this line
+# (and underConstruction in src/pages/scrolly/index.astro) to publish it.
+underConstruction: true
 ---
 
 import ScrollySection from '../../components/scrolly/ScrollySection.astro';
@@ -45,7 +48,7 @@ import ScrollySection from '../../components/scrolly/ScrollySection.astro';
   We then compared logistic regression, Naive Bayes, and a decision tree classifier on each window's held-out set (80/20).
 
   Logistic regression achieved the highest single-window result after Case 4, with a balanced accuracy of 0.649.
-  However, Naive Bayes showed a more consistent pattern across windows, and was ultimately treated as the preferred model family for interpretation as the goal of the study was not only to identify the best single peak, but to also identify a model that would remain useful as information accumulated.
+  However, Naive Bayes showed a more consistent pattern across windows and was ultimately treated as the preferred model family for interpretation, as the goal of the study was not only to identify the best single peak but also to identify a model that would remain useful as information accumulated.
   Meanwhile, the decision tree performed poorly throughout and did not meaningfully discriminate between low- and non-low-performing students in several windows.
 
   Taken together, these results suggest that early interaction traces became more informative as more cases accumulated, with the clearest predictive value appearing by the end of Case 4.

@@ -155,6 +155,31 @@ body.scrollytelling-theme {
   transform: scale(1.1);
 }
 
+.nav-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.35em 0.8em;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--scholarly-blue);
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.nav-back:hover,
+.nav-back:focus-visible {
+  background: var(--scholarly-blue);
+  color: var(--paper, #fff);
+  outline: none;
+}
+
 .nav-logo {
   font-family: var(--font-sans);
   font-weight: 600;
@@ -517,13 +542,15 @@ body.scrollytelling-theme {
   margin-bottom: 0;
 }
 
-.scroll-section strong {
-  color: var(--ink);
-  font-weight: 600;
+/* Emphasis in the story text stays plain: no bold, no colour (italics only). */
+.scroll-section strong,
+.scroll-section b {
+  color: inherit;
+  font-weight: inherit;
 }
 
 .scroll-section em {
-  color: var(--accent-blue);
+  color: inherit;
   font-style: italic;
 }
 
@@ -620,7 +647,7 @@ body.scrollytelling-theme {
 }
 
 .finding-callout.highlight-red strong {
-  color: var(--political-red);
+  color: inherit;
 }
 
 .callout-icon {
@@ -1481,3 +1508,40 @@ body.scrollytelling-theme {
   }
 }
 
+
+/* ═══════════════════════════════════════════════
+   INSIDE THE 3D COMPUTER
+   The page is shown on the CRT, a little smaller than life. The charts scale to
+   fill their panel, so the chart side gets more of the width and less padding
+   (the text keeps the same reading width), and its labels are set larger.
+═══════════════════════════════════════════════ */
+@media (min-width: 901px) {
+  html.in-computer #text-column {
+    width: 36%;
+    padding: 0 28px 0 32px;
+  }
+  html.in-computer #viz-column {
+    width: 64%;
+  }
+  html.in-computer .viz-panel {
+    padding: 50px 22px 18px;
+  }
+  html.in-computer .viz-title {
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+  }
+  html.in-computer .viz-caption {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-top: 8px;
+    padding-top: 8px;
+  }
+  html.in-computer .legend-item {
+    font-size: 0.9rem;
+  }
+  /* axis numbers and years */
+  html.in-computer .viz-panel .tick text {
+    font-size: 13px;
+  }
+}

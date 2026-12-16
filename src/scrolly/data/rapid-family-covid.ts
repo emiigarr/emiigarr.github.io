@@ -1,9 +1,161 @@
+// Most cited sources of family conflict, by household type and survey wave
+// (% of caregivers). Read off the per-source trend panels in the final
+// report; points are [decimal year, percent].
+// Sources of social support by household type, 2020-2025 (RAPID Survey; the
+// team's Figure 11). Values were read off that figure's plotted points: % of
+// caregivers in each household type naming each source, per survey wave.
+const supportByHousehold = {
+  family: {
+    dual: [[2020.53,83.9], [2020.61,78.6], [2020.68,79.8], [2020.91,79.1], [2021.09,78.0], [2021.28,81.0], [2021.40,74.0], [2021.55,73.5], [2021.67,77.0], [2021.82,80.7], [2021.83,72.2], [2022.03,83.2], [2022.35,80.4], [2022.68,79.1], [2023.03,69.4], [2023.26,72.7], [2023.50,63.6], [2023.75,66.4], [2024.10,61.2], [2024.17,62.2], [2024.35,56.2], [2024.59,54.1], [2024.85,59.7], [2025.02,55.5], [2025.09,47.6], [2025.18,58.0], [2025.25,67.8], [2025.34,57.0], [2025.42,37.7]] as Array<[number, number]>,
+    multi: [[2020.61,50.0], [2020.91,100.0], [2021.09,83.3], [2021.40,57.1], [2021.67,50.0], [2021.82,85.7], [2022.03,45.7], [2022.35,77.3], [2022.68,59.3], [2023.03,61.2], [2023.26,69.0], [2023.50,62.5], [2023.75,82.1], [2024.10,68.9], [2024.17,56.8], [2024.35,55.2], [2024.59,61.6], [2024.85,72.8], [2025.02,66.7], [2025.18,69.3]] as Array<[number, number]>,
+    single: [[2020.53,81.3], [2020.61,83.9], [2020.68,80.1], [2020.91,99.9], [2021.09,99.9], [2021.28,71.4], [2021.40,54.7], [2021.55,61.5], [2021.67,87.5], [2021.82,95.8], [2022.03,79.0], [2022.35,76.5], [2022.68,71.4], [2023.03,64.2], [2023.26,46.2], [2023.50,52.6], [2023.75,66.6], [2024.10,76.4], [2024.17,57.3], [2024.35,76.9], [2024.59,68.9], [2024.85,61.0], [2025.02,77.2], [2025.09,50.1], [2025.18,76.3], [2025.34,80.0], [2025.42,35.5]] as Array<[number, number]>,
+  },
+  friends: {
+    dual: [[2020.53,56.5], [2020.61,64.9], [2020.68,59.5], [2020.91,64.5], [2021.09,59.4], [2021.28,68.1], [2021.40,62.2], [2021.55,70.7], [2021.67,65.5], [2021.82,64.9], [2022.03,67.2], [2022.35,72.2], [2022.68,71.7], [2023.03,67.6], [2023.26,63.3], [2023.50,64.0], [2023.75,55.9], [2024.10,50.9], [2024.17,54.8], [2024.35,50.4], [2024.59,54.6], [2024.85,51.7], [2025.02,57.6], [2025.09,42.6], [2025.18,53.8], [2025.25,68.0], [2025.34,66.6], [2025.42,34.9]] as Array<[number, number]>,
+    multi: [[2020.61,40.1], [2020.91,49.9], [2021.09,83.2], [2021.40,43.1], [2021.67,66.7], [2021.82,42.9], [2022.03,54.6], [2022.35,61.2], [2022.68,48.2], [2023.03,72.2], [2023.26,48.3], [2023.50,71.8], [2023.75,60.8], [2024.10,65.6], [2024.17,64.4], [2024.35,48.3], [2024.59,53.8], [2024.85,63.6], [2025.02,33.5], [2025.18,55.9]] as Array<[number, number]>,
+    single: [[2020.53,56.3], [2020.61,68.0], [2020.68,70.0], [2020.91,50.1], [2021.09,50.0], [2021.28,57.2], [2021.40,90.7], [2021.55,69.1], [2021.67,37.6], [2021.82,62.4], [2022.03,63.2], [2022.35,64.8], [2022.68,78.5], [2023.03,50.1], [2023.26,53.8], [2023.50,47.5], [2023.75,50.0], [2024.10,52.9], [2024.17,64.1], [2024.35,53.8], [2024.59,43.8], [2024.85,60.9], [2025.02,63.6], [2025.09,50.2], [2025.18,63.1], [2025.25,63.4], [2025.34,60.0], [2025.42,44.5]] as Array<[number, number]>,
+  },
+  other: {
+    dual: [[2020.53,68.8], [2020.61,72.7], [2020.68,70.4], [2020.91,72.5], [2021.09,79.7], [2021.28,75.3], [2021.40,76.4], [2021.55,72.9], [2021.67,78.8], [2021.82,80.6], [2021.83,78.2], [2022.03,78.3], [2022.35,84.3], [2022.68,76.1], [2023.03,66.4], [2023.26,68.9], [2023.50,70.8], [2023.75,74.0], [2024.10,72.1], [2024.17,73.9], [2024.35,73.2], [2024.59,70.2], [2024.85,69.2], [2025.02,77.3], [2025.09,82.3], [2025.18,74.1], [2025.25,66.7], [2025.34,73.9], [2025.42,71.9]] as Array<[number, number]>,
+    multi: [[2020.61,29.9], [2020.91,83.2], [2021.09,66.5], [2021.40,28.6], [2021.67,83.2], [2021.82,42.9], [2022.03,72.6], [2022.35,72.2], [2022.68,55.5], [2023.03,61.0], [2023.26,62.0], [2023.50,68.6], [2023.75,64.2], [2024.10,58.7], [2024.17,70.2], [2024.35,65.4], [2024.59,50.0], [2024.85,54.5], [2025.02,88.7], [2025.18,55.8]] as Array<[number, number]>,
+    single: [[2020.53,37.5], [2020.61,63.9], [2020.68,69.9], [2020.91,66.6], [2021.09,79.8], [2021.28,85.5], [2021.40,72.9], [2021.55,84.4], [2021.67,74.9], [2021.82,66.6], [2022.03,78.9], [2022.35,82.2], [2022.68,78.5], [2023.03,64.2], [2023.26,53.9], [2023.50,78.7], [2023.75,61.1], [2024.10,76.2], [2024.17,49.9], [2024.35,53.8], [2024.59,62.4], [2024.85,52.2], [2025.02,63.6], [2025.09,87.2], [2025.18,81.5], [2025.34,79.8], [2025.42,60.1]] as Array<[number, number]>,
+  },
+  partner: {
+    dual: [[2020.53,88.8], [2020.61,87.8], [2020.68,89.0], [2020.91,88.6], [2021.09,84.8], [2021.28,91.6], [2021.40,88.7], [2021.55,88.0], [2021.67,87.5], [2021.82,85.9], [2021.83,74.0], [2022.03,85.8], [2022.35,88.7], [2022.68,86.3], [2023.03,83.7], [2023.26,77.9], [2023.50,76.2], [2023.75,62.7], [2024.10,62.1], [2024.17,62.3], [2024.35,59.7], [2024.59,61.1], [2024.85,61.6], [2025.02,77.0], [2025.09,65.0], [2025.18,66.7], [2025.25,78.0], [2025.34,71.5], [2025.42,70.2]] as Array<[number, number]>,
+    multi: [[2020.61,60.0], [2020.91,83.2], [2021.09,83.2], [2021.40,100.0], [2021.67,83.2], [2021.82,71.3], [2022.03,45.5], [2022.35,77.6], [2022.68,55.5], [2023.03,38.9], [2023.26,58.5], [2023.50,53.1], [2023.75,49.9], [2024.10,48.3], [2024.17,53.9], [2024.35,48.2], [2024.59,46.2], [2024.85,63.6], [2025.02,44.6], [2025.18,53.8]] as Array<[number, number]>,
+    single: [[2020.53,37.5], [2020.61,16.1], [2020.68,29.7], [2020.91,16.7], [2021.09,29.9], [2021.28,28.5], [2021.40,0.0], [2021.55,22.9], [2021.67,18.7], [2021.82,8.5], [2022.03,42.0], [2022.35,41.2], [2022.68,42.8], [2023.03,21.4], [2023.26,15.4], [2023.50,31.5], [2023.75,33.2], [2024.10,35.2], [2024.17,21.6], [2024.35,38.3], [2024.59,25.0], [2024.85,30.3], [2025.02,4.8], [2025.09,12.5], [2025.18,18.3], [2025.25,16.3], [2025.34,10.1], [2025.42,13.4]] as Array<[number, number]>,
+  },
+};
+
+// Sources of material hardship over time, by household type (RAPID Survey;
+// the team's figure). Values were read off that figure's plotted points: % of
+// families in each household type reporting each hardship, per survey wave.
+const hardshipByHousehold = {
+  childCare: {
+    dual: [[2020.43, 4.8], [2020.62, 5.6], [2020.92, 8.1], [2021.10, 11.3], [2021.31, 4.7], [2021.51, 5.5], [2021.67, 6.2], [2021.82, 6.8], [2022.52, 5.6], [2022.68, 9.2], [2023.03, 7.5], [2023.25, 6.2], [2023.75, 8.9], [2024.09, 7.9], [2024.35, 6.2], [2024.60, 6.8], [2024.84, 5.1], [2025.01, 9.8], [2025.17, 6.6], [2025.25, 8.9]] as Array<[number, number]>,
+    multi: [[2020.54, 0.6], [2020.62, 9.8], [2021.51, 12.1], [2021.67, 16.5], [2021.82, 14.7], [2022.03, 8.9], [2022.35, 5.8], [2022.52, 15.6], [2023.03, 16.0], [2023.50, 6.5], [2023.75, 14.1], [2024.09, 20.0], [2024.17, 15.4], [2024.35, 10.7], [2024.84, 9.3], [2025.01, 0.9]] as Array<[number, number]>,
+    single: [[2020.43, 6.6], [2020.62, 12.3], [2020.69, 1.4], [2020.81, 11.6], [2020.92, 16.7], [2021.10, 20.1], [2021.31, 18.9], [2021.51, 15.1], [2021.67, 1.6], [2021.82, 11.2], [2022.03, 14.4], [2022.35, 11.8], [2022.52, 23.5], [2022.68, 19.6], [2023.03, 1.1], [2023.25, 13.3], [2023.50, 19.8], [2023.75, 5.5], [2024.09, 16.1], [2024.17, 7.4], [2024.35, 1.2], [2024.60, 13.0], [2024.84, 13.6], [2025.01, 40.6], [2025.08, 12.8], [2025.17, 17.4], [2025.33, 1.2]] as Array<[number, number]>,
+  },
+  food: {
+    dual: [[2020.43, 9.4], [2020.54, 11.6], [2020.69, 10.5], [2020.81, 14.4], [2021.10, 13.4], [2021.31, 8.4], [2021.51, 8.6], [2021.82, 5.5], [2022.03, 13.1], [2022.52, 24.3], [2022.68, 18.5], [2023.03, 18.2], [2023.25, 13.7], [2023.50, 15.7], [2023.75, 16.4], [2024.09, 14.3], [2024.35, 13.1], [2024.84, 10.4], [2025.08, 16.7], [2025.17, 13.0], [2025.25, 10.1], [2025.33, 5.5], [2025.42, 37.5]] as Array<[number, number]>,
+    multi: [[2020.43, 50.1], [2020.54, 38.4], [2020.81, 1.2], [2020.92, 33.2], [2021.10, 33.5], [2021.51, 13.5], [2021.67, 49.5], [2021.82, 42.8], [2022.03, 33.6], [2022.35, 17.7], [2022.52, 38.4], [2022.68, 48.1], [2023.03, 37.2], [2023.50, 28.4], [2023.75, 31.4], [2024.09, 42.2], [2024.17, 16.7], [2024.35, 17.7], [2024.60, 23.3], [2024.84, 23.1], [2025.17, 27.1]] as Array<[number, number]>,
+    single: [[2020.43, 23.9], [2020.62, 18.7], [2020.92, 16.9], [2021.10, 20.6], [2021.31, 15.7], [2021.51, 4.5], [2021.67, 13.0], [2021.82, 18.5], [2022.03, 23.2], [2022.35, 11.8], [2022.52, 41.4], [2022.68, 25.8], [2023.03, 14.9], [2023.25, 20.1], [2023.50, 35.0], [2023.75, 41.6], [2024.17, 6.6], [2024.35, 37.9], [2024.60, 12.6], [2024.84, 30.5], [2025.01, 55.1], [2025.08, 86.5], [2025.17, 19.0], [2025.33, 29.6]] as Array<[number, number]>,
+  },
+  healthcare: {
+    dual: [[2020.69, 10.3], [2020.81, 9.9], [2021.10, 10.2], [2021.82, 8.2], [2022.03, 6.5], [2022.68, 14.7], [2023.25, 9.6], [2024.17, 10.2], [2024.35, 9.2], [2024.84, 8.3], [2025.08, 30.5], [2025.25, 17.6], [2025.33, 14.4], [2025.42, 33.9]] as Array<[number, number]>,
+    multi: [[2020.62, 29.0], [2020.81, 4.0], [2020.92, 17.1], [2021.10, 16.8], [2021.51, 13.5], [2021.67, 16.7], [2021.82, 14.7], [2022.03, 16.9], [2022.52, 8.2], [2022.68, 10.6], [2023.03, 11.7], [2023.25, 20.8], [2024.17, 17.9], [2024.35, 4.2], [2024.84, 22.3], [2025.01, 1.5], [2025.17, 13.7]] as Array<[number, number]>,
+    single: [[2020.54, 7.3], [2021.31, 8.8], [2021.51, 4.2], [2021.67, 6.1], [2021.82, 3.9], [2022.03, 9.8], [2022.35, 5.5], [2022.52, 11.2], [2022.68, 1.2], [2023.03, 7.0], [2023.25, 1.2], [2023.50, 10.3], [2023.75, 11.0], [2024.09, 11.6], [2024.17, 5.3], [2024.35, 0.6], [2024.60, 6.7], [2024.84, 13.4], [2025.01, 14.6], [2025.08, 23.5], [2025.17, 8.0], [2025.33, 29.3], [2025.42, 25.1]] as Array<[number, number]>,
+  },
+  housing: {
+    dual: [[2020.43, 12.7], [2020.62, 10.6], [2020.81, 13.0], [2020.92, 15.7], [2021.10, 17.7], [2021.31, 6.7], [2021.51, 7.2], [2021.67, 9.5], [2021.82, 2.4], [2022.03, 9.9], [2022.35, 8.3], [2022.68, 16.3], [2023.25, 10.3], [2023.50, 8.9], [2024.17, 10.5], [2024.35, 10.3], [2024.60, 9.9], [2024.84, 6.8], [2025.01, 9.5], [2025.08, 19.2], [2025.33, 7.8], [2025.42, 24.5]] as Array<[number, number]>,
+    multi: [[2020.43, 36.4], [2020.54, 27.1], [2020.62, 29.0], [2020.92, 47.8], [2021.10, 32.5], [2021.82, 14.0], [2022.03, 32.2], [2022.35, 21.6], [2022.52, 17.2], [2022.68, 19.8], [2023.03, 15.1], [2023.50, 27.4], [2024.09, 22.6], [2024.17, 18.2], [2024.35, 29.7], [2024.60, 18.7], [2025.01, 21.5], [2025.17, 11.2]] as Array<[number, number]>,
+    single: [[2020.43, 29.2], [2020.54, 35.1], [2020.69, 19.6], [2020.81, 21.6], [2020.92, 0.5], [2021.10, 39.1], [2021.31, 34.2], [2021.51, 10.3], [2021.67, 17.3], [2021.82, 24.6], [2022.03, 19.1], [2022.35, 15.9], [2022.52, 39.9], [2022.68, 36.8], [2023.03, 20.7], [2023.25, 19.3], [2023.50, 23.9], [2023.75, 15.1], [2024.09, 25.9], [2024.17, 13.2], [2024.35, 15.4], [2024.60, 23.5], [2024.84, 16.4], [2025.01, 39.2], [2025.08, 13.8], [2025.17, 25.3], [2025.25, 32.2], [2025.33, 37.3], [2025.42, 63.2]] as Array<[number, number]>,
+  },
+  utilities: {
+    dual: [[2020.43, 12.0], [2020.54, 11.4], [2020.62, 15.4], [2020.69, 10.6], [2020.81, 16.1], [2020.92, 12.5], [2021.10, 20.2], [2021.31, 10.6], [2021.67, 10.9], [2021.82, 13.1], [2022.03, 10.3], [2022.35, 11.8], [2022.52, 22.6], [2022.68, 15.8], [2023.03, 19.4], [2023.25, 11.8], [2023.50, 12.4], [2023.75, 14.5], [2024.17, 12.7], [2024.35, 10.3], [2024.60, 11.6], [2024.84, 8.4], [2025.08, 38.4], [2025.25, 20.5], [2025.33, 17.3], [2025.42, 52.1]] as Array<[number, number]>,
+    multi: [[2020.43, 48.5], [2020.54, 26.7], [2020.62, 37.9], [2020.81, 0.5], [2021.51, 23.2], [2021.67, 15.9], [2021.82, 0.3], [2022.03, 15.9], [2022.52, 32.4], [2023.03, 24.8], [2023.25, 16.9], [2023.50, 36.3], [2024.09, 35.2], [2024.17, 21.3], [2024.60, 18.6], [2024.84, 17.6], [2025.01, 31.5], [2025.17, 10.6]] as Array<[number, number]>,
+    single: [[2020.43, 34.6], [2020.54, 30.9], [2020.62, 27.4], [2020.69, 29.1], [2020.81, 32.0], [2020.92, 17.1], [2021.10, 28.8], [2021.31, 31.7], [2021.51, 11.4], [2021.67, 28.3], [2021.82, 25.3], [2022.03, 23.0], [2022.35, 15.1], [2022.52, 28.8], [2022.68, 36.2], [2023.03, 27.8], [2023.25, 26.1], [2023.50, 29.0], [2023.75, 25.4], [2024.17, 26.6], [2024.35, 30.0], [2024.60, 36.2], [2024.84, 29.9], [2025.01, 48.5], [2025.08, 73.5], [2025.17, 48.0], [2025.33, 49.1], [2025.42, 78.8]] as Array<[number, number]>,
+  },
+  wellness: {
+    dual: [[2020.43, 6.2], [2020.62, 8.1], [2020.92, 4.6], [2021.31, 5.5], [2021.51, 5.5], [2021.67, 6.9], [2021.82, 8.2], [2022.35, 7.1], [2022.52, 13.5], [2022.68, 8.8], [2023.50, 13.4], [2023.75, 13.4], [2024.17, 13.1], [2024.84, 7.8], [2025.01, 28.1], [2025.08, 34.2], [2025.17, 10.9], [2025.25, 18.2], [2025.33, 15.6], [2025.42, 36.8]] as Array<[number, number]>,
+    multi: [[2020.43, 12.0], [2020.54, 17.7], [2020.62, 28.6], [2020.81, 20.6], [2020.92, 31.7], [2021.10, 0.5], [2021.51, 24.3], [2021.67, 48.2], [2021.82, 28.1], [2022.03, 0], [2022.52, 22.1], [2022.68, 23.5], [2023.03, 15.5], [2023.25, 16.4], [2023.50, 27.0], [2023.75, 34.2], [2024.09, 32.6], [2024.17, 22.7], [2024.35, 23.3], [2024.60, 3.9], [2024.84, 12.3], [2025.01, 32.3]] as Array<[number, number]>,
+    single: [[2020.43, 20.7], [2020.54, 10.8], [2020.62, 14.7], [2020.92, 16.0], [2021.10, 9.4], [2021.31, 19.4], [2021.51, 0.8], [2022.03, 4.1], [2022.35, 14.2], [2022.52, 28.2], [2023.03, 6.6], [2023.25, 12.6], [2023.50, 43.1], [2023.75, 30.6], [2024.09, 37.5], [2024.17, 26.4], [2024.35, 6.8], [2024.60, 12.1], [2024.84, 17.0], [2025.01, 48.2], [2025.17, 23.1], [2025.33, 28.7], [2025.42, 63.2]] as Array<[number, number]>,
+  },
+};
+
+// Mean caregiver emotional distress (0–100) by household type at each survey
+// wave, with the shaded uncertainty band from the RAPID figure. Values were
+// read off the R chart image; replace with the exact estimates when available.
+const distressByHousehold = {
+  dual: [[2020.42, 37.4], [2020.53, 40.8], [2020.61, 39.9], [2020.69, 36.9], [2020.8, 42.9], [2020.92, 36.5], [2021.09, 40.3], [2021.28, 37.7], [2021.33, 35.0], [2021.51, 34.0], [2021.67, 39.0], [2021.82, 38.6], [2021.84, 43.9], [2022.03, 40.6], [2022.35, 35.0], [2022.51, 32.6], [2022.68, 34.0], [2023.03, 35.1], [2023.26, 33.0], [2023.5, 33.2], [2023.75, 32.9], [2024.1, 30.1], [2024.17, 30.4], [2024.35, 30.4], [2024.59, 30.6], [2024.84, 29.7], [2025.02, 28.1], [2025.09, 42.3], [2025.17, 27.0], [2025.25, 22.0], [2025.33, 18.1], [2025.41, 32.3]] as Array<[number, number]>,
+  multi: [[2020.42, 68.5], [2020.53, 52.1], [2020.61, 47.3], [2020.8, 29.6], [2020.92, 49.0], [2021.09, 36.3], [2021.4, 40.8], [2021.51, 41.3], [2021.67, 46.2], [2021.82, 46.5], [2022.03, 56.5], [2022.35, 48.0], [2022.52, 38.9], [2022.68, 43.1], [2023.03, 43.0], [2023.26, 30.7], [2023.51, 40.3], [2023.75, 45.1], [2024.1, 42.6], [2024.17, 43.4], [2024.34, 41.6], [2024.6, 37.4], [2024.84, 33.5], [2025.02, 34.6], [2025.17, 32.2]] as Array<[number, number]>,
+  single: [[2020.42, 45.3], [2020.53, 53.2], [2020.61, 52.2], [2020.68, 53.5], [2020.8, 48.2], [2020.92, 55.7], [2021.09, 57.4], [2021.29, 47.8], [2021.34, 46.0], [2021.51, 42.9], [2021.67, 40.6], [2021.82, 43.0], [2022.03, 38.4], [2022.35, 35.4], [2022.52, 41.6], [2022.68, 36.2], [2023.02, 41.8], [2023.25, 43.8], [2023.51, 43.9], [2023.75, 31.8], [2024.1, 29.0], [2024.17, 30.5], [2024.35, 21.0], [2024.59, 18.9], [2024.84, 26.6], [2025.02, 43.2], [2025.09, 52.2], [2025.17, 32.6], [2025.34, 45.3], [2025.42, 44.3]] as Array<[number, number]>,
+};
+const distressBands = {
+  dual: [[2020.42, 37.3, 39.3], [2020.53, 37.3, 41.8], [2020.61, 36.2, 41.8], [2020.69, 36.7, 42.9], [2020.8, 35.7, 43.9], [2020.92, 34.3, 43.0], [2021.09, 35.8, 42.5], [2021.28, 34.4, 39.3], [2021.33, 33.7, 38.3], [2021.51, 32.9, 36.8], [2021.67, 35.7, 39.9], [2021.82, 36.5, 44.7], [2021.84, 40.7, 45.9], [2022.03, 37.5, 43.5], [2022.35, 32.6, 37.1], [2022.51, 30.3, 36.0], [2022.68, 31.0, 36.0], [2023.03, 32.0, 37.4], [2023.26, 31.0, 35.3], [2023.5, 31.5, 34.9], [2023.75, 31.2, 34.2], [2024.1, 29.1, 32.1], [2024.17, 29.8, 32.0], [2024.35, 28.7, 32.1], [2024.59, 28.7, 32.2], [2024.84, 27.7, 31.4], [2025.02, 26.8, 30.1], [2025.09, 38, 45], [2025.17, 23.5, 27.2], [2025.25, 18.6, 23.4], [2025.33, 17.1, 21.6], [2025.41, 29, 35]] as Array<[number, number, number]>,
+  multi: [[2020.42, 45, 81], [2020.53, 39.4, 70.1], [2020.61, 30.3, 62.4], [2020.8, 20.6, 51.8], [2020.92, 24.5, 59.2], [2021.09, 26.1, 51.1], [2021.4, 26.1, 54.9], [2021.51, 27.2, 56.4], [2021.67, 34.1, 56.8], [2021.82, 34.6, 61.7], [2022.03, 42.5, 66.7], [2022.35, 35.8, 58.6], [2022.52, 33.6, 48.9], [2022.68, 34.4, 50.9], [2023.03, 31.5, 51.4], [2023.26, 25.9, 40.4], [2023.51, 32.4, 47.2], [2023.75, 36.1, 53.0], [2024.1, 34.9, 51.3], [2024.17, 34.8, 51.0], [2024.34, 32.3, 50.8], [2024.6, 30.1, 44.9], [2024.84, 25.3, 42.9], [2025.02, 23.0, 44.8], [2025.17, 27.6, 36.8]] as Array<[number, number, number]>,
+  single: [[2020.42, 40, 52], [2020.53, 41.8, 59.8], [2020.61, 40.9, 65.0], [2020.68, 39.0, 66.2], [2020.8, 34.9, 68.4], [2020.92, 36.3, 72.7], [2021.09, 38.3, 73.7], [2021.29, 35.2, 60.9], [2021.34, 35.0, 58.4], [2021.51, 31.2, 54.7], [2021.67, 30.7, 52.4], [2021.82, 31.0, 53.0], [2022.03, 27.8, 49.7], [2022.35, 24.9, 48.6], [2022.52, 26.3, 52.7], [2022.68, 25.4, 49.8], [2023.02, 26.4, 56.7], [2023.25, 29.1, 58.1], [2023.51, 29.8, 55.6], [2023.75, 22.1, 43.8], [2024.1, 18.1, 41.4], [2024.17, 16.9, 40.2], [2024.35, 13.3, 30.5], [2024.59, 12.6, 27.3], [2024.84, 17.8, 37.1], [2025.02, 30.4, 56.3], [2025.09, 33, 72], [2025.17, 29.7, 53.4], [2025.34, 33.8, 50.8], [2025.42, 39.9, 49.3]] as Array<[number, number, number]>,
+};
+
+const conflictByHousehold = {
+  insurance: {
+    dual: [[2020.41, 2.3], [2020.55, 2.5], [2020.81, 2.5], [2021.31, 2.2], [2021.49, 1], [2021.65, 0.5], [2021.79, 2], [2021.82, 0], [2022.02, 1.8], [2022.35, 1.8], [2022.67, 2], [2022.99, 0], [2023.24, 1], [2023.50, 2.3], [2023.76, 2.2], [2024.08, 4.2], [2024.35, 4.5], [2024.58, 5.5], [2024.85, 8], [2025.21, 7]],
+    multi: [[2021.82, 0], [2022.02, 11], [2022.35, 13.4], [2022.99, 0], [2023.24, 7], [2023.50, 3], [2023.76, 7], [2024.08, 0], [2024.35, 0], [2024.58, 0], [2025.21, 2]],
+    single: [[2020.41, 0], [2020.55, 5], [2020.81, 0], [2021.31, 0], [2021.49, 0], [2021.65, 14.3], [2021.79, 5], [2022.02, 6.7], [2022.35, 0], [2022.67, 0], [2022.99, 0], [2023.24, 0], [2023.50, 10.5], [2023.76, 5.5], [2024.08, 16.7], [2024.35, 7.8], [2024.58, 0], [2024.85, 0], [2025.21, 3]],
+  },
+  isolation: {
+    dual: [[2020.40, 34.5], [2020.53, 22.2], [2020.77, 22], [2021.31, 28.2], [2021.48, 16], [2021.65, 24.2], [2021.81, 14.3], [2022.01, 24], [2022.33, 18.5], [2022.66, 10], [2022.99, 8], [2023.23, 10.5], [2023.47, 9], [2023.74, 8], [2024.07, 11.7], [2024.32, 10.7], [2024.58, 13.3], [2024.85, 12.8], [2025.18, 10]],
+    multi: [[2021.81, 43], [2022.01, 11], [2022.33, 20], [2022.66, 3.5], [2022.99, 10.5], [2023.23, 13.8], [2023.47, 12.5], [2023.74, 0], [2024.07, 10], [2024.32, 7], [2024.58, 4], [2024.85, 0], [2025.18, 11.8]],
+    single: [[2020.40, 15.3], [2020.53, 40], [2020.77, 43], [2021.31, 25], [2021.48, 16.7], [2021.65, 14.3], [2021.81, 25], [2022.01, 20], [2022.33, 12.5], [2022.66, 12.5], [2022.99, 0], [2023.23, 6.7], [2023.47, 0], [2023.74, 0], [2024.07, 11.1], [2024.32, 15.4], [2024.58, 0], [2024.85, 17.4], [2025.18, 0]],
+  },
+  stress: {
+    dual: [[2020.38, 28.3], [2020.53, 36.6], [2020.77, 48.8], [2021.31, 36.4], [2021.49, 45], [2021.65, 40.5], [2021.79, 45.5], [2021.82, 55], [2022.01, 47], [2022.33, 49], [2022.66, 40.5], [2023.00, 45.2], [2023.24, 44.7], [2023.49, 41.5], [2023.74, 36.5], [2024.08, 28], [2024.32, 31], [2024.58, 30.5], [2024.84, 38], [2025.16, 32]],
+    multi: [[2021.82, 14.3], [2022.01, 55.6], [2022.33, 46.6], [2022.66, 27.6], [2023.00, 42], [2023.24, 31], [2023.49, 34.4], [2023.74, 34.4], [2024.08, 23.3], [2024.32, 24.2], [2024.58, 23.1], [2024.84, 22.7], [2025.16, 27.4]],
+    single: [[2020.38, 34], [2020.53, 45], [2020.77, 57.1], [2021.31, 66.7], [2021.49, 25], [2021.65, 35.7], [2021.79, 25], [2022.01, 53.6], [2022.33, 56.3], [2022.66, 12.5], [2023.00, 43], [2023.24, 33.3], [2023.49, 26.4], [2023.74, 31.6], [2024.08, 22.2], [2024.32, 38.5], [2024.58, 37.6], [2024.84, 21.7], [2025.16, 30.4]],
+  },
+  job: {
+    dual: [[2020.38, 5], [2020.50, 8], [2020.77, 2.5], [2021.28, 6.8], [2021.48, 7.6], [2021.64, 6.6], [2021.78, 6.5], [2021.81, 2.5], [2021.98, 7.3], [2022.30, 2.2], [2022.63, 2], [2022.96, 4.4], [2023.21, 3.1], [2023.47, 4.2], [2023.73, 7], [2024.04, 10.3], [2024.30, 8], [2024.55, 5], [2024.82, 5], [2025.16, 8.2]],
+    multi: [[2021.78, 0], [2021.98, 0], [2022.30, 6.7], [2022.63, 6.9], [2022.96, 10.5], [2023.21, 3.5], [2023.47, 6.3], [2023.73, 6.8], [2024.04, 6.7], [2024.30, 10.5], [2024.55, 3.8], [2024.82, 9.1], [2025.16, 13.8]],
+    single: [[2020.38, 10.3], [2020.50, 5], [2020.77, 0], [2021.28, 0], [2021.48, 16.7], [2021.64, 7.1], [2021.78, 5.3], [2021.98, 0], [2022.30, 0], [2022.63, 6.3], [2022.96, 7.4], [2023.21, 6.7], [2023.47, 5.3], [2023.73, 10.5], [2024.04, 0], [2024.30, 0], [2024.55, 12.5], [2024.82, 4.4], [2025.16, 5.6]],
+  },
+  childNeeds: {
+    dual: [[2020.41, 25.2], [2020.55, 24.4], [2020.81, 19.6], [2021.31, 19.2], [2021.49, 23.4], [2021.65, 20.2], [2021.79, 21.6], [2021.82, 19], [2022.02, 15.6], [2022.35, 19.6], [2022.67, 22], [2022.99, 20.5], [2023.24, 21.5], [2023.50, 23.5], [2023.76, 20.5], [2024.08, 21], [2024.35, 19], [2024.58, 17.5], [2024.85, 17.2], [2025.21, 18.6]],
+    multi: [[2021.82, 43], [2022.02, 22.2], [2022.35, 13.6], [2022.67, 31.1], [2022.99, 5.3], [2023.24, 17.4], [2023.50, 22.2], [2023.76, 20.7], [2024.08, 16.7], [2024.35, 17.2], [2024.58, 19.4], [2024.85, 36.4], [2025.21, 27.3]],
+    single: [[2020.41, 37.5], [2020.55, 5], [2020.81, 0], [2021.31, 8.3], [2021.49, 41.7], [2021.65, 28.6], [2021.79, 25], [2022.02, 13.3], [2022.35, 31.3], [2022.67, 6.3], [2022.99, 14.3], [2023.24, 40], [2023.50, 15.8], [2023.76, 10.5], [2024.08, 22.2], [2024.35, 23.1], [2024.58, 25], [2024.85, 17.4], [2025.21, 22.2]],
+  },
+  childCare: {
+    dual: [[2020.40, 5], [2020.53, 6.4], [2020.77, 4.8], [2021.31, 7.6], [2021.48, 7], [2021.65, 8.3], [2021.81, 9.5], [2022.01, 4.7], [2022.33, 9.6], [2022.66, 4.5], [2022.99, 5.3], [2023.23, 4], [2023.47, 2.2], [2023.74, 5.8], [2024.07, 6], [2024.32, 4.3], [2024.58, 5], [2024.85, 2.6], [2025.18, 6.5]],
+    multi: [[2021.81, 0], [2022.01, 0], [2022.33, 0], [2022.66, 6.9], [2022.99, 0], [2023.23, 3.8], [2023.47, 3], [2023.74, 0], [2024.07, 6.7], [2024.32, 7], [2024.58, 11.5], [2024.85, 4.3], [2025.18, 0]],
+    single: [[2020.40, 3.4], [2020.53, 0], [2020.77, 0], [2021.31, 0], [2021.48, 0], [2021.65, 0], [2021.81, 15], [2022.01, 6.3], [2022.33, 0], [2022.66, 6.3], [2022.99, 14.3], [2023.23, 0], [2023.47, 10.5], [2023.74, 5.3], [2024.07, 0], [2024.32, 0], [2024.58, 6.3], [2024.85, 0], [2025.18, 2.6]],
+  },
+  basicNeeds: {
+    dual: [[2021.79, 0], [2022.66, 19.6], [2023.00, 17], [2023.24, 15.6], [2023.49, 18], [2023.74, 20.8], [2024.08, 19.2], [2024.32, 22.7], [2024.58, 23.6], [2024.84, 17.2], [2025.16, 18.2]],
+    multi: [[2022.66, 24.2], [2023.00, 31.6], [2023.24, 24.2], [2023.49, 18.8], [2023.74, 31.1], [2024.08, 36.7], [2024.32, 34.5], [2024.58, 38.6], [2024.84, 27.3], [2025.16, 17.7]],
+    single: [[2020.38, 0], [2020.53, 0], [2020.77, 0], [2021.31, 0], [2021.49, 0], [2021.65, 0], [2021.79, 0], [2022.01, 0], [2022.33, 0], [2022.66, 56.3], [2023.00, 21.5], [2023.24, 13.3], [2023.49, 31.6], [2023.74, 36.8], [2024.08, 27.8], [2024.32, 15.4], [2024.58, 18.8], [2024.84, 39.1], [2025.16, 36.2]],
+  },
+
+};
+
+// Most cited sources of family conflict (7 panels, by household type).
+const conflictViz = {
+    key: "facets",
+    title: "Most Cited Sources of Family Conflict by Household Type, 2020–2025",
+    mount: "svg",
+    legend: true,
+    captionHtml:
+      "Share of caregivers citing each source of family conflict, by survey wave and household type. High worry and stress led for every household type; single-parent and multigenerational households swung far more from wave to wave than dual-parent households.",
+    props: {
+      unit: "%",
+      columns: 3,
+      plotHeight: 120,
+      xLabelStyle: "full",
+      xDomain: [2020.2, 2025.3],
+      xTicks: [2021, 2022, 2023, 2024, 2025],
+      yDomain: [0, 70],
+      yTicks: [0, 20, 40, 60],
+      series: [
+        { key: "dual", label: "Dual Parent", color: "#2E8B8B" },
+        { key: "multi", label: "Multigenerational", color: "#8B5FBF" },
+        { key: "single", label: "Single Parent", color: "#D9822B" },
+      ],
+      panels: [
+        { key: "insurance", title: "Lack of Secure\nHealth Insurance", data: conflictByHousehold.insurance },
+        { key: "isolation", title: "Social Isolation", data: conflictByHousehold.isolation },
+        { key: "stress", title: "High Worry & Stress", data: conflictByHousehold.stress },
+        { key: "job", title: "Lack of Job Security", data: conflictByHousehold.job },
+        { key: "childNeeds", title: "Not Meeting Child's\nSocial/Emotional Needs", data: conflictByHousehold.childNeeds },
+        { key: "childCare", title: "Lack of Access\nto Child Care", data: conflictByHousehold.childCare },
+        { key: "basicNeeds", title: "Inability to Pay\nfor Basic Needs", data: conflictByHousehold.basicNeeds },
+      ],
+    },
+  };
+
 export const config = {
   metadata: {
     title: "The Shape of a Pandemic Household: Family Dynamics, Material Hardship, and Well-Being Across Household Types (RAPID Survey)",
     description:
       "A scrollytelling walkthrough of an original RAPID Survey analysis (N=44,987 responses, 7,153 caregivers) comparing family conflict, social support, and emotional well-being across dual-parent, single-parent, and multigenerational households during COVID-19.",
-    brand: "The Shape of a Household During The Pandemic",
+    brand: "The Shape of a Household During the Pandemic",
     homeNavUrl: "/scrolly",
   },
   theme: {
@@ -13,13 +165,13 @@ export const config = {
   },
   hero: {
     label: "Original Research",
-    titleHtml: 'The Shape of a <span class="hero-accent">Pandemic Household</span>',
+    titleHtml: 'The Shape of a Pandemic Household',
     subtitleHtml:
-      "Family conflict, material hardship, and emotional well-being across different household structures using the RAPID Survey data",
+      "Family conflict, material hardship, and emotional well-being across different household structures using RAPID Survey data",
     authorsHtml: "Greer Bizzell-Hatcher, Emina Garcia &amp; Victoria Varlack",
     courseHtml: "EDUC 423A &middot; Stanford Graduate School of Education",
     teaserHtml:
-      "Nearly one in five U.S. households spans multiple generations under one roof. Five years of pandemic-era survey data show that household structure shapes support resources and quality of life.",
+      "A descriptive analysis that investigates the complex interconnections between family dynamics, household structure, external conditions, and emotional well-being",
     ctaHref: "#section-hook",
     stats: [
       { target: 44987, label: "Survey Responses" },
@@ -44,9 +196,11 @@ export const config = {
           barLabel: "Number living in multigenerational households, in millions",
           lineLabel: "Multigenerational living rate",
           lineUnit: "%",
+          barAxisTitle: "People (millions)",
+          lineAxisTitle: "Share of U.S. population",
           xTicks: [1971, 1981, 1991, 2001, 2011, 2021],
           barDomain: [0, 70],
-          lineDomain: [0, 20],
+          lineDomain: [4, 20],
           data: [
             { x: 1971, bar: 14.4, line: 7.2 },
             { x: 1981, bar: 18.6, line: 8.3 },
@@ -88,33 +242,45 @@ export const config = {
         captionHtml:
           "The RAPID Survey has tracked households with young children since April 2020; this analysis draws on responses through March 2025.",
         props: {
-          centers: [{ id: "study", label: "RAPID\nSurvey", dx: 0, dy: 10, r: 58, color: "#2E8B8B" }],
+          centers: [{ id: "study", label: "RAPID\nSurvey", dx: 0, dy: 10, r: 64, color: "#2E8B8B" }],
           vars: [
-            { label: "Q1\nFamily dynamics by\nhousehold structure", cat: "q1", angle: -90, dist: 165, r: 48, color: "#2E8B8B" },
-            { label: "Q2\nConflict &\nmaterial hardship", cat: "q2", angle: 35, dist: 165, r: 48, color: "#D9822B" },
-            { label: "Q3\nCaregiver emotional\nwell-being", cat: "q3", angle: 155, dist: 165, r: 48, color: "#8B5FBF" },
+            { label: "Q1\nFamily dynamics by\nhousehold structure", cat: "q1", angle: -90, dist: 152, r: 66, color: "#1c6d4a" },
+            { label: "Q2\nConflict &\nmaterial hardship", cat: "q2", angle: 30, dist: 172, r: 66, color: "#D9822B" },
+            { label: "Q3\nCaregiver emotional\nwell-being", cat: "q3", angle: 150, dist: 172, r: 66, color: "#8B5FBF" },
           ],
           cornerLabels: { media: "RAPID SURVEY, 2020–2025", socioEcon: "44,987 responses · 7,153 caregivers" },
         },
       },
     },
     {
-      id: "sample",
-      navLabel: "The Sample",
-      mobileLabel: "Sample",
+      id: "social-support",
+      navLabel: "Social Support",
+      mobileLabel: "Support",
       viz: {
-        key: "donut",
-        title: "Household Types in the Sample",
+        key: "facets",
+        title: "Sources of Social Support Over Time, by Household Type",
         mount: "svg",
+        legend: true,
         captionHtml:
-          "Among the 4,494 respondents with a known household type. A further 37% of the full sample had missing household-type data but were still included in descriptive analyses.",
+          "Share of caregivers naming each source of social support, 2020–2025 (Figure 11). Single parents rarely name a romantic partner; dual-parent households lean on one most.",
         props: {
-          centerValue: "4,494",
-          centerLabel: "known household type",
-          segments: [
-            { label: "Dual\nParent", value: 88, color: "#2E8B8B" },
-            { label: "Single\nParent", value: 7.2, color: "#D9822B" },
-            { label: "Multi-\ngenerational", value: 4.8, color: "#8B5FBF" },
+          columns: 2,
+          xDomain: [2020.45, 2025.5],
+          xTicks: [2021, 2022, 2023, 2024, 2025],
+          yDomain: [0, 100],
+          yTicks: [0, 25, 50, 75, 100],
+          unit: "%",
+          plotHeight: 150,
+          series: [
+            { key: "dual", label: "Dual Parent", color: "#2E8B8B" },
+            { key: "multi", label: "Multigenerational", color: "#8B5FBF" },
+            { key: "single", label: "Single Parent", color: "#D9822B" },
+          ],
+          panels: [
+            { key: "family", title: "Family Members", data: supportByHousehold.family },
+            { key: "friends", title: "Friends", data: supportByHousehold.friends },
+            { key: "other", title: "Other Adults", data: supportByHousehold.other },
+            { key: "partner", title: "Romantic Partner", data: supportByHousehold.partner },
           ],
         },
       },
@@ -122,40 +288,52 @@ export const config = {
     {
       id: "composition",
       navLabel: "Who's in the Home",
-      mobileLabel: "Income Gap",
-      viz: {
-        key: "matrix",
-        title: "Income Disparities by Household Type",
-        mount: "svg",
-        captionHtml:
-          "Dual-parent households cluster at the high end of the income spectrum. Multigenerational households split almost evenly between the bottom and top, giving them the widest income range of any household type.",
-        props: {
-          parties: ["Dual Parent", "Multigenerational", "Single Parent"],
-          media: ["≤200% FPL", "≥400% FPL"],
-          sigData: {
-            "Dual Parent": { "≤200% FPL": null, "≥400% FPL": "79%" },
-            Multigenerational: { "≤200% FPL": "41.5%", "≥400% FPL": "40.1%" },
-            "Single Parent": { "≤200% FPL": "~33%", "≥400% FPL": "46.7%" },
-          },
-        },
-      },
+      mobileLabel: "Who's Home",
+      viz: conflictViz,
     },
     {
       id: "conflict",
       navLabel: "Conflict",
       mobileLabel: "Conflict",
       viz: {
-        key: "lollipop",
-        title: "What's Actually Causing Household Conflict",
+        key: "boxplot",
+        title: "Average Weekly Conflict & Experience of Material Hardship",
         mount: "svg",
-        captionHtml: "Stress was the single most cited source of household conflict, more than the next two combined.",
+        captionHtml:
+          "Distribution and mean family conflict score, by household type and whether the caregiver reported any material hardship. Numbers are group means; the line in each box is the median.",
+        // Box summaries read off the team's box-plot figure (family conflict
+        // score, 0–5); means are the reported values.
         props: {
-          unit: "%",
-          xDomain: [0, 40],
-          data: [
-            { label: "Stress", value: 35, color: "#D9822B" },
-            { label: "Unmet Child\nEmotional Needs", value: 19.4, color: "#D9822B" },
-            { label: "Social\nIsolation", value: 15, color: "#D9822B" },
+          yDomain: [0, 5],
+          yTicks: [0, 1, 2, 3, 4, 5],
+          yLabel: "Family Conflict Score",
+          xLabel: "Whether Experienced Material Hardship",
+          conditions: [
+            { key: "none", label: "No Hardship", color: "#7B9AC4" },
+            { key: "some", label: "1+ Hardships", color: "#C98236" },
+          ],
+          panels: [
+            {
+              title: "Dual Parent Household",
+              boxes: {
+                none: { whiskerLow: 0, q1: 0.78, median: 1.44, q3: 2.22, whiskerHigh: 4.33, mean: 1.5, outliers: [4.4, 4.44, 4.78] },
+                some: { whiskerLow: 0, q1: 0.78, median: 1.56, q3: 2.22, whiskerHigh: 4.33, mean: 1.57, outliers: [4.44, 4.5, 4.56, 5] },
+              },
+            },
+            {
+              title: "Multigenerational Household",
+              boxes: {
+                none: { whiskerLow: 0, q1: 0.67, median: 1.25, q3: 2.05, whiskerHigh: 3.6, mean: 1.39 },
+                some: { whiskerLow: 0, q1: 0.78, median: 1.67, q3: 2.56, whiskerHigh: 4.5, mean: 1.77 },
+              },
+            },
+            {
+              title: "Single Parent Household",
+              boxes: {
+                none: { whiskerLow: 0, q1: 0.42, median: 1.0, q3: 1.75, whiskerHigh: 3.75, mean: 1.23, outliers: [4.2, 4.5, 5] },
+                some: { whiskerLow: 0, q1: 0.67, median: 1.5, q3: 2.25, whiskerHigh: 4.33, mean: 1.54 },
+              },
+            },
           ],
         },
       },
@@ -165,18 +343,71 @@ export const config = {
       navLabel: "Hardship",
       mobileLabel: "Hardship Gap",
       viz: {
-        key: "dumbbell",
-        title: "Material Hardship Widens the Conflict Gap",
+        key: "facets",
+        title: "Sources of Material Hardship Over Time, by Household Type",
         mount: "svg",
+        legend: true,
         captionHtml:
-          "Across the full sample, the overall gap (1.58 vs. 1.48) was not statistically significant, but for multigenerational and single-parent households, hardship tracked with a meaningfully bigger weekly-conflict gap.",
+          "Share of families in each household type reporting each kind of material hardship, by survey wave, 2020–2025. Single-parent and multigenerational households report hardship more often and swing more from wave to wave than dual-parent households.",
         props: {
-          domain: [0, 2.1],
-          fromLabel: "Without hardship",
-          toLabel: "With hardship",
-          pairs: [
-            { label: "Multigenerational", from: 1.39, to: 1.77, color: "#8B5FBF" },
-            { label: "Single Parent", from: 1.23, to: 1.54, color: "#D9822B" },
+          unit: "%",
+          columns: 3,
+          plotHeight: 130,
+          xLabelStyle: "full",
+          xDomain: [2020.3, 2025.5],
+          xTicks: [2021, 2022, 2023, 2024, 2025],
+          yDomain: [0, 90],
+          yTicks: [0, 25, 50, 75],
+          series: [
+            { key: "dual", label: "Dual Parent", color: "#2E8B8B" },
+            { key: "multi", label: "Multigenerational", color: "#8B5FBF" },
+            { key: "single", label: "Single Parent", color: "#D9822B" },
+          ],
+          panels: [
+            { key: "childCare", title: "Child Care", data: hardshipByHousehold.childCare },
+            { key: "food", title: "Food", data: hardshipByHousehold.food },
+            { key: "healthcare", title: "Healthcare", data: hardshipByHousehold.healthcare },
+            { key: "housing", title: "Housing", data: hardshipByHousehold.housing },
+            { key: "utilities", title: "Utilities", data: hardshipByHousehold.utilities },
+            { key: "wellness", title: "Wellness Activities", data: hardshipByHousehold.wellness },
+          ],
+        },
+      },
+    },
+    {
+      id: "distress",
+      navLabel: "Distress",
+      mobileLabel: "Distress",
+      viz: {
+        key: "facets",
+        title: "Caregiver Emotional Distress Over Time by Household Type",
+        mount: "svg",
+        legend: true,
+        captionHtml:
+          "Mean caregiver emotional distress (0–100) at each survey wave, 2020–2025. Shaded bands show the uncertainty around each household type's mean.",
+        props: {
+          columns: 1,
+          plotHeight: 330,
+          xLabelStyle: "full",
+          xDomain: [2020.3, 2025.55],
+          xTicks: [2021, 2022, 2023, 2024, 2025],
+          yDomain: [10, 85],
+          yTicks: [20, 40, 60, 80],
+          yLabel: "Mean Caregiver Distress (0–100)",
+          xLabel: "Date",
+          dotRadius: 3,
+          series: [
+            { key: "dual", label: "Dual Parent", color: "#2E8B8B" },
+            { key: "multi", label: "Multigenerational", color: "#8B5FBF" },
+            { key: "single", label: "Single Parent", color: "#D9822B" },
+          ],
+          panels: [
+            {
+              key: "distress",
+              title: "",
+              data: distressByHousehold,
+              bands: distressBands,
+            },
           ],
         },
       },

@@ -77,6 +77,8 @@ async function initViz(panelEl: HTMLElement) {
     geomercator: () => import("./viz/geomercator"),
     uncertaintybar: () => import("./viz/uncertaintybar"),
     combo: () => import("./viz/combo"),
+    facets: () => import("./viz/facets"),
+    boxplot: () => import("./viz/boxplot"),
   };
 
   const load = loaders[vizKey];
@@ -98,6 +100,8 @@ async function initViz(panelEl: HTMLElement) {
   if (vizKey === "geomercator" && mount.svg) return render({ mountEl: mount.svg, props });
   if (vizKey === "uncertaintybar" && mount.svg) return render({ mountEl: mount.svg, legendEl: mount.legend, props });
   if (vizKey === "combo" && mount.svg) return render({ mountEl: mount.svg, legendEl: mount.legend, props });
+  if (vizKey === "facets" && mount.svg) return render({ mountEl: mount.svg, legendEl: mount.legend, props });
+  if (vizKey === "boxplot" && mount.svg) return render({ mountEl: mount.svg, props });
 }
 
 function switchViz(nextVizId: string) {
@@ -309,28 +313,44 @@ function initScrollTracking(sections: Array<{ textId: string; vizId: string; nav
     updateHash(active.textId);
   }
 
-  const observerOptions = { root: null, rootMargin: "-10% 0px -50% 0px", threshold: 0 };
-  const observer = new IntersectionObserver((entries) => {
-    if (isMobile()) return;
-    entries.forEach((entry) => {
-      const section = sections.find((s) => s.textId === (entry.target as HTMLElement).id);
-      if (!section) return;
-      const textEl = document.getElementById(section.textId);
-      if (entry.isIntersecting) {
-        textEl?.classList.add("is-active");
-        switchViz(section.vizId);
-        updateNavDots(section.navIndex);
-        updateHash(section.textId);
-      } else {
-        textEl?.classList.remove("is-active");
-      }
+  // Desktop: which section is showing is decided from scroll position with a
+  // dead zone, so a small nudge near a boundary doesn't flip the chart back and
+  // forth. A section takes over once its top rises above 40% of the screen, and
+  // only hands back once you scroll up until its top is below 65% again.
+  const ENTER = 0.4;
+  const LEAVE = 0.65;
+  let currentIdx = -1;
+  const sectionEls = sections.map((s) => document.getElementById(s.textId));
+  function updateActiveSectionDesktop() {
+    const vh = window.innerHeight;
+    const tops = sectionEls.map((el) => (el ? el.getBoundingClientRect().top : Infinity));
+    let idx = currentIdx;
+    if (idx < 0) {
+      idx = 0;
+      tops.forEach((t, k) => {
+        if (t <= vh * 0.5) idx = k;
+      });
+    }
+    while (idx + 1 < sections.length && tops[idx + 1] <= vh * ENTER) idx++;
+    while (idx > 0 && tops[idx] > vh * LEAVE) idx--;
+    if (idx === currentIdx) return;
+    currentIdx = idx;
+    const active = sections[idx];
+    sectionEls.forEach((el, k) => el?.classList.toggle("is-active", k === idx));
+    switchViz(active.vizId);
+    updateNavDots(active.navIndex);
+    updateHash(active.textId);
+  }
+  let pendingFrame = 0;
+  const scheduleDesktopUpdate = () => {
+    if (isMobile() || pendingFrame) return;
+    pendingFrame = requestAnimationFrame(() => {
+      pendingFrame = 0;
+      updateActiveSectionDesktop();
     });
-  }, observerOptions);
-
-  sections.forEach((s) => {
-    const el = document.getElementById(s.textId);
-    if (el) observer.observe(el);
-  });
+  };
+  window.addEventListener("scroll", scheduleDesktopUpdate, { passive: true });
+  window.addEventListener("resize", scheduleDesktopUpdate);
 
   window.addEventListener(
     "scroll",
@@ -345,6 +365,7 @@ function initScrollTracking(sections: Array<{ textId: string; vizId: string; nav
   );
 
   if (!isMobile()) lastActiveSectionId = sections[0]?.textId || null;
+  if (!isMobile()) updateActiveSectionDesktop();
 
   if (isMobile()) updateActiveSectionMobile();
 }

@@ -1,0 +1,60 @@
+---
+// Hazard-tape "Under Construction" sign, used on locked work cards and on the
+// placeholder page that stands in for a locked story on the live site.
+interface Props {
+  /** "card" lays the tape diagonally across a card; "page" shows it flat. */
+  variant?: "card" | "page";
+}
+const { variant = "page" } = Astro.props;
+---
+
+<div class={`uc-sign uc-${variant}`} role="img" aria-label="Under construction">
+  <span class="uc-text"><span aria-hidden="true">🚧</span> Under Construction</span>
+</div>
+
+<style>
+  .uc-sign {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: repeating-linear-gradient(
+      -45deg,
+      #e8a317 0 18px,
+      #1d2933 18px 36px
+    );
+    box-shadow: 0 6px 18px rgba(29, 41, 51, 0.22);
+    pointer-events: none;
+  }
+
+  .uc-text {
+    background: #e8a317;
+    color: #1d2933;
+    font-family: var(--font-body, Inter), sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border: 2px solid #1d2933;
+    white-space: nowrap;
+  }
+
+  .uc-card {
+    position: absolute;
+    left: -2%;
+    right: -2%;
+    top: 50%;
+    height: 46px;
+    transform: translateY(-50%) rotate(-4deg);
+    z-index: 2;
+  }
+
+  .uc-page {
+    height: 56px;
+    width: 100%;
+  }
+
+  .uc-page .uc-text {
+    font-size: 1rem;
+  }
+</style>
